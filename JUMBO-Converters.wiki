@@ -6,7 +6,7 @@ Primary site: [[https://bitbucket.org/wwmm/jumboconverters-compchem]]
 
 = Running the converters =
 
-This page is concerned with the philosophy and design of the converters. If you are just interested in running them, please go the the [[http://quixote.wikispot.org/Tutorials_and_problems#head-3f3979152d76625356b090db3fc81300f47cf760|Tutorials and problems]] page.
+This page is concerned with the philosophy and design of the converters. If you are just interested in running them, please go the the [[Tutorials_and_problems|Tutorials and problems]] page.
 
 = Overview of the parsing philosophy =
 
@@ -49,6 +49,7 @@ See [[Declarative_parsing_syntax]] for a complete list of the rules followed by 
 The structure of a typical template is shown below with comments to explain the various sections.
 
 {{{
+#!xml
 <!-- The template is contained in an XML element, with the behaviour controlled by various attributes
 of the form ATTRIBUTE="VALUE". See the 'Template Attributes' section below for more information -->
 <template id="foo" pattern="…">
@@ -91,9 +92,12 @@ PARSED OUTPUT
 The possible ATTRIBUTES on a template are:
 
  * **id** - this should be a unique identifier. The text that is parsed by the template will be extracted into a cml module with a templateRef (in the cmlx namespace) of the id. In other words the text parsed by the template with id="foo" will end up in a module as shown below:
-{{{<module xmlns="http://www.xml-cml.org/schema" xmlns:cmlx="http://www.xml-cml.org/schema/cmlx" cmlx:templateRef="foo">
+{{{
+#!xml
+<module xmlns="http://www.xml-cml.org/schema" xmlns:cmlx="http://www.xml-cml.org/schema/cmlx" cmlx:templateRef="foo">
 PARSED TEXT
-</module>}}}
+</module>
+}}}
  * **name** - used to give a name to the template and is currently unused.
  * **repeat** - the number of times that a template will be matched within the file. If repeat="1" then the template will only be matched once, regardless how many times the **pattern** is matched in the file. repeat="*" means the template will be matched as many times as the **pattern** is matched.
  * **newline** - the character that is used to indicate a new line in the regular expression used in the pattern or endPattern. The default is  the dollar character, i.e. newline="$"
@@ -129,6 +133,7 @@ A simple example to read the XYZ format geometry printed in an NWChem output is 
 The records to parse this are:
 
 {{{
+#!xml
   <!-- Read 2 lines. The record has no content, so the lines are discarded. -->
   <record repeat="2"/>
 
@@ -148,6 +153,7 @@ The records to parse this are:
 
 This result of this parsing is as follows:
 {{{
+#!xml
 <list cmlx:templateRef="atoms">
    <scalar dataType="xsd:integer" dictRef="compchem:numAtoms">11</scalar>
 </list>
@@ -171,6 +177,7 @@ A comment block with the **class** attribute "example.input" should contain a sm
 An input comment is shown below:
 
 {{{
+#!xml
   <comment class="example.input" id="l601.fermi">
                           Isotropic Fermi Contact Couplings
         Atom                 a.u.       MegaHertz       Gauss      10(-4) cm-1
@@ -199,6 +206,7 @@ An input comment is shown below:
 The matching example.output comment is below:
 
 {{{
+#!xml
    <comment class="example.output" id="l601.fermi">
     <module cmlx:templateRef="l601.fermi" xmlns="http://www.xml-cml.org/schema" xmlns:cmlx="http://www.xml-cml.org/schema/cmlx">
       <list cmlx:lineCount="3" cmlx:templateRef="fermi.atom">
@@ -246,7 +254,8 @@ mvn -Dtest="log.TemplateUnitTests" test
 
 If you are developing a template, the first time this is run, it will fail. However, it will print out the output of running the test, and something like the following:
 
-{{{==============template===================
+{{{
+==============template===================
 Error: template expected:<3> but was:<4>
     XMLDIFF reference
 
@@ -280,6 +289,7 @@ The philosophy of the transforms is very similar to the idea of templates in [[h
 The transforms are carried out by elements like the following:
 
 {{{
+#!xml
 <transform process="addAttribute" xpath="./cml:module[[@cmlx:templateRef='job']]" name="id" value="job" />
 }}}
 
@@ -298,6 +308,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **addAttribute** - add an attribute of type **name** and value **value** to all nodes in the **xpath** nodeset. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by **xpath**, in string or number form. If **name** consists of two strings separated by a colon, SOMETHING EXCITING HAPPENS...
 
 {{{
+#!xml
   <transform process="addAttribute"
                    xpath=".//cml:molecule"
                    name="formalCharge"
@@ -307,6 +318,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **addChild** - this will create a child element of the nodes specified by the **xpath**. The only required argument is **elementName**, which specifies the type of element to create. Other supported arguments are: **id**, **dictRef** and **value**. The **position** argument specifies where the child will be created in the list of children. position="0" creates it as the first child, "1", the second etc. With no position argument, the child is added as the last child. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by **xpath**, in string or number form.
 
 {{{
+#!xml
  <transform process="addChild"
                  xpath="."
                  elementName="cml:module"
@@ -319,6 +331,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **addDictRef** - this will add a **dictRef** attribute with the specified value to the nodes defined by **xpath**.
 
 {{{
+#!xml
 <transform process="addDictRef"
                  xpath="//cml:property[cml:module[@cmlx:templateRef='l601.popanal']]"
                  value="cc:popanal "/>
@@ -327,6 +340,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **addId** - this adds an **id**with the value specified by the **value** argument to the nodeset specified in the **xpath**.
 
 {{{
+#!xml
   <transform process="addId"
                   value="mol9999"
                   xpath=".//cml:molecule[[starts-with(@id,'a')]]" />
@@ -335,6 +349,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **addMap** - for every node in the nodeset specified by **xpath**, this creates a **cml:map** with the specified **id** that links the **values** of the nodes in the **from** nodeset to that in the **to** nodeset.
 
 {{{
+#!xml
   <transform process="addMap"
                    xpath="."
                    id="variableConstantMap"
@@ -345,6 +360,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **addNamespace** - this will add a namespace element of the form xmlns:**name**="**value**" to every element in the nodeset returned by **xpath**.
 
 {{{
+#!xml
   <transform process="addNamespace"
                   xpath="."
                  name="convention"
@@ -355,6 +371,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **addSibling** - this will add a sibling element to each node in the **xpath** nodeset, with the type of element being that specified in **elementName** and the elements id attribute as specified by **id** argument. The **position** argument indicates where the element will be created, "0" creates the element before node, "1" creates it after the current node. If there are multiple siblings to the current node, "-2" would create it 2 nodes down from the current node, "2", one up from it etc. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by **xpath**, in string or number form.
 
 {{{
+#!xml
   <transform process="addSibling"
                   xpath="./cml:module[[@id='calculation']]/cml:module[[@cmlx:templateRef='l202.rotconst']]"
                   elementName="cml:module"
@@ -365,6 +382,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **addUnits** - this will add a **units** attribute to the element with the value specified in the **value** argument. The value should be of the form **namespace:id**, where namespace refers to one of the [[http://www.xml-cml.org/dictionary/|units dictionaries]] and the id points to the actual unit. In the example below, the namespace refers to the [[http://www.xml-cml.org/unit/nonSi/|non-si unit dictionary]] and the id links to the entry for the [[http://www.xml-cml.org/unit/nonSi/#hartree|hartree]].
 
 {{{
+#!xml
   <transform process="addUnits"
   xpath=".//cml:scalar[[@dictRef='compchem:total_energy']]"
   value="nonsi:hartree"
@@ -374,6 +392,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **copy** - this copies the nodes defined by **xpath** to the xpath defined by the **to** argument, which is relative to the element being copied. e.g. if **to** is ".", then the element and its children will be copied to become children of itself. If the element has an **id** attribute, this will have the string ".copy" appended to it, if not, an id of "n.copy" will be created, where n is the index of the node in the original xpath.
 
 {{{
+#!xml
 <transform process="copy"
                 xpath="(//cml:list[[@cmlx:templateRef='l914_excit2']])[[1]]"
                  to="."/>
@@ -382,6 +401,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createAngle** - TODO
 
 {{{
+#!xml
 <transform process="createAngle"
                  xpath=".//cml:list/cml:list[[cml:atom]]"
                 atomRefs="$string(cml:scalar[[3]]) $string(cml:scalar[[1]]) $string(cml:atom/@id)" value="$string(cml:scalar[[4]])" />
@@ -390,6 +410,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createArray** - this will create a cml:array at each of the nodes in the **xpath** query from the cml:scalar nodes generated by the **from** xpath query. If only one node is supplied, the contents of the node will be separated by whitespace and the array created from these. Arrays can only be created for integer or double data types. The scalar nodes with then be discarded.
 
 {{{
+#!xml
    <transform process="createArray"
                    xpath="."
                   from="./cml:list[[@cmlx:templateRef='length']]/cml:scalar[[@dictRef='g:symbol']]"/>
@@ -398,6 +419,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createAtom** - TODO
 
 {{{
+#!xml
   <transform process="createAtom"
                   xpath=".//cml:scalar[[@dictRef='cc:elementType']]" />
 }}}
@@ -405,6 +427,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createDate** - TODO
 
 {{{
+#!xml
  <transform process="createDate"
                  xpath=".//cml:list[[@dictRef='g:archive1']]/cml:scalar[[9]]"
                  format="dd-MMM-yyyy"
@@ -414,6 +437,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createDouble** - TODO
 
 {{{
+#!xml
  <transform process="createDouble"
                  xpath=".//cml:list[[@dictRef='g:archive.namevalue']]/cml:scalar[[@dictRef='x:HF']]"
                  dictRef="cc:hfenergy" />
@@ -422,6 +446,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createForumla** - TODO
 
 {{{
+#!xml
   <transform process="createFormula"
                   xpath=".//cml:list[[@dictRef='g:archive1']]/cml:scalar[[7]]"/>
 }}}
@@ -429,6 +454,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createLength** - TODO
 
 {{{
+#!xml
   <transform process="createLength"
                   xpath=".//cml:list/cml:list[[cml:atom]]"
                   atomRefs="$string(cml:scalar[[1]]) $string(cml:atom/@id)" value="$string(cml:scalar[[2]])"/>
@@ -437,6 +463,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createList** - this will take a list of nodes from the **xpath** and, if they are cml modules, it will convert them to cml lists.
 
 {{{
+#!xml
    <transform process="createList"
                     xpath=".//cml:module[[@cmlx:templateRef='multipole']]"/>
 }}}
@@ -444,6 +471,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createMatrix** - TODO
 
 {{{
+#!xml
       <transform process="createMatrix33"
                       xpath="." dictRef="g:axis"
                       from=".//cml:scalar[[contains(@dictRef,':x.')|or contains(@dictRef,':y.') or contains(@dictRef,':z.')]]" />
@@ -452,6 +480,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createMatrix33** - TODO
 
 {{{
+#!xml
       <transform process="createMatrix33" xpath="."
                        dictRef="g:axis"
                        from=".//cml:scalar[[contains(@dictRef,':x.')|or contains(@dictRef,':y.') or contains(@dictRef,':z.')]]" />
@@ -460,6 +489,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createMolecule** - this will create a molecule from the list of cml:arrays generated by the 'xpath' query. The length of the arrays indicates the number of atoms, and the **dictRef** attribute of each array determines the property of the atom it will be used for. Supported types are: **x3**, **y3**, **z3** for the coordinates, **id**, **elementType**, **label** and **atomTypeRef**. The molecule will be created as a child of the parent of the first array, and the arrays will then be discarded. The gaussian template [[https://bitbucket.org/wwmm/jumbo-converters/src/9aa183a356dd/jumbo-converters-compchem/jumbo-converters-compchem-gaussian/src/main/resources/org/xmlcml/cml/converters/compchem/gaussian/log/templates/l202/l202.orient.xml|l202.orient.xml]] is shown below as an example.
 
 {{{
+#!xml
 <template id="l202.orient" name="input or standard orientation" repeat="*"
     pattern="\s*(Input|Standard)\s*orientation:\s*$\s*\-+\s*"
     endPattern="\s*\d.*$\s*\-+\s*" endOffset="2">
@@ -536,6 +566,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createNameValue** - TODO
 
 {{{
+#!xml
   <transform process="createNameValue"
                   xpath="./cml:list/cml:list"
                   name=".//cml:scalar[[@dictRef='x:name']]"
@@ -545,6 +576,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createString** - if **xpath** returns a list arrays, then each array will be converted into a cml:scalar with a dataType xsd:string, with the value of the scalar being the values in the array, concatentated as strings and separated by whitespace. If **xpath** returns a list of cml:scalars, the the first scalar will be converted to type xsd:string, the value of which will be the concatenation of all the values in the remaining scalar nodes. The remaining scalar nodes will then be deleted. If a single node is returned by **xpath** and it is of instance text, then  a new cml:scalar node will be created in its place with an optional id attribute as specified in the **id** argument.
 
 {{{
+#!xml
   <transform process="createString"
                   xpath="./cml:list/cml:scalar"/>
 }}}
@@ -552,6 +584,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createTable** - TODO
 
 {{{
+#!xml
   <transform process="createTable"
                    xpath=".//cml:list[[@cmlx:templateRef='symmadapt']]" />
 }}}
@@ -559,6 +592,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createTorsion** - TODO
 
 {{{
+#!xml
  <transform process="createTorsion"
                  xpath=".//cml:list/cml:list[[cml:atom]]"
                 atomRefs="$string(cml:scalar[[5]]) $string(cml:scalar[[3]]) $string(cml:scalar[[1]]) $string(cml:atom/@id)" value="$string(cml:scalar[[6]])" />
@@ -567,6 +601,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createVector3** - for each node specified in the **xpath** this will take the nodes listed in the **to** argument and create a cml:vector from them, and give it the specified **dictRef**. The **to** argument must return 3 cml:scalar nodes for this to work.
 
 {{{
+#!xml
 <transform process="createVector3"
                  xpath="."
                 dictRef="g:coupling.ten"
@@ -576,6 +611,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createWrapper** - for each node in the **xpath** nodeset, this will create an enveloping element of type **elementName** that will become the child of the node's parent, and hold the node and all of its children. **id** and **dictRef** arguments are supported.
 
 {{{
+#!xml
 <transform process="createWrapper"
                 xpath=".//cml:module/text()"
                 elementName="UNPARSED"/>
@@ -584,12 +620,14 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createWrapperMetadata** - for each node in the **xpath** nodelist, if the node is one of a cml:scalar, cml:array, cml:list, cml:table or cml:matrix, and has a "dictRef" attribute, it will remove the dictRef attribute and instead wrap the element in a cml:metadata element, so that, e.g. **{{{<scalar dataType="xsd:string" dictRef="n:basis_type">ao basis</scalar>}}}** becomes:
 
 {{{
+#!xml
 <metadata name="n:basis_type">
   <scalar dataType="xsd:string">ao basis</scalar>
 </metadata>
 }}}
 
 {{{
+#!xml
  <transform process="createWrapperMetadata"
                   xpath=".//cml:scalar[@dictRef='cc:version' or
                            @dictRef='cc:date' or
@@ -599,6 +637,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createWrapperParameter** - this performs the same operation as createWrapperMetadata, but wraps the element in a cml:parameter with the dictRef of the target element.
 
 {{{
+#!xml
   <transform process="createWrapperParameter"
                   xpath=".//cml:scalar[@dictRef='cc:hostname' or
                            @dictRef='cc:jobname' or
@@ -609,6 +648,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createWrapperProperty** - - this performs the same operation as createWrapperMetadata, but wraps the element in a cml:property with the dictRef of the target element.
 
 {{{
+#!xml
   <transform process="createWrapperProperty"
                    xpath=".//*[@dictRef='cc:electronicstate' or
                            @dictRef='cc:hfenergy' or
@@ -623,6 +663,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **createZMatrix** - TODO
 
 {{{
+#!xml
  <transform process="createZMatrix"
                  xpath="." id="zinitial"/>
 }}}
@@ -630,6 +671,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **delete** - this will delete the list of nodes defined by the xpath, along with all of their child nodes.
 
 {{{
+#!xml
   <transform process="delete"
                    xpath="(//cml:list[[@cmlx:templateRef='l914_excit2']])[[1]]"/>
 }}}
@@ -637,6 +679,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **debugNodes** - this just prints out the nodes selected by the xpath and is only useful for developing and debugging the transforms.
 
 {{{
+#!xml
   <transform process="debugNodes"
                    xpath=".//cml:module[[not(cml:array)]]"/>
 }}}
@@ -644,6 +687,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **groupSiblings** - TODO
 
 {{{
+#!xml
  <transform process="groupSiblings"
                  xpath=".//cml:module[[@id='l202.group']]" />
 }}}
@@ -651,6 +695,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **joinArrays** - with a single **xpath** argument, this will take the first array in the nodelist and join all the others to it, deleting the other arrays and leaving a single array with the dictRef of the original array. With an additional **key** argument, SOMETHING ELSE HAPPENS. With an additional **from** argument, SOMETHING ELSE HAPPENS.
 
 {{{
+#!xml
  <transform process="joinArrays"
                  xpath=".//cml:list[[@cmlx:templateRef='atom']]/cml:array"   />
 }}}
@@ -658,6 +703,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **move** - this takes one or more nodes, and moves them into the node defined by the **to** argument. The **to** argument is an xpath that must just return a single element. The **position** argument indicates where in the children of the target, the element will be moved to. "1" makes the element the first, "2" makes it the second etc.
 
 {{{
+#!xml
 <transform process="move"
                  to="."
                  xpath=".//*[[contains(@dictRef,':serial')|or contains(@dictRef,':elementType') or contains(@dictRef,':isotop') or contains(@dictRef,':coupling')]]" />
@@ -666,6 +712,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **moveRelative** - this is similar to move, but the **to** argument is a xpath that is relative to the element being moved, so that if the **xpath** returns a list of elements scattered from throughout the document, each will be moved to the **to** relative to itself.
 
 {{{
+#!xml
 <transform process="moveRelative"
                  xpath="//cml:module[[@cmlx:templateRef='l4601.virtual']]"
                  to="parent::*/parent::*/parent::*"/>
@@ -674,6 +721,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **pullup** - this takes one or more elements defined by an xpath and moves them up out of their current containing element, so that they become children of their current grandparent. The only argument required is the xpath of the nodes to be pulled up.
 
 {{{
+#!xml
 <transform process="pullup"
                 xpath=".//cml:module[[@cmlx:templateRef='l1.version']]/cml:*"/>
 }}}
@@ -681,6 +729,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **pullupSingleton** - this takes one or more elements defined by an xpath and, if the element only has one child, replaces the element with the child, thereby deleting the original element and "pulling up" the child.
 
 {{{
+#!xml
   <transform process="pullupSingleton"
                   xpath=".//cml:list"/>
 }}}
@@ -688,6 +737,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **reparse** - TODO
 
 {{{
+#!xml
  <transform process="reparse"
                   xpath=".//cml:scalar[[@id='scraped']]"
                   regexPath=".//record[[@id='natoms']]"/>
@@ -696,6 +746,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **setDataType** - sets the dataType attribute of the nodes in the **xpath** to the string given as **value**. This can be useful if {{{<record>}}} initially extracted data as {{{xsd:string}}}, that should actually contains data of type {{{xsd:integer}}} or {{{xsd:double}}}.
 
 {{{
+#!xml
   <transform process="setDataType" value="xsd:integer"
     xpath=".//cml:scalar[[@dictRef='x:formalCharge']]" />
 }}}
@@ -703,6 +754,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **setValue** - with just a simple string as an argument (e.g. value="foo") to the value argument, this will set the value of all nodes in the **xpath** to be equal to this string. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by **xpath**, in string or number form. With a map argument ...TODO
 
 {{{
+#!xml
  <transform process="setValue"
                  xpath=".//cml:list/cml:scalar[[2]] |
                             .//cml:list/cml:scalar[[4]] |
@@ -714,6 +766,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * **split** - this will take the nodes in the **xpath** and split them (in places) according to their type - a scalar will be split by whitespace and turned into a list, a 1D array will be split into a cml list, and 2D arrays will be split into a list of separate arrays.
 
 {{{
+#!xml
  <transform process="split" xpath=".//cml:array[[@dictRef='cc:mulliken']]"/>
 }}}
 
@@ -723,6 +776,7 @@ Various miscellaneous notes will be added in the section below, which will be me
  * where possible, **id**'s should always be added to nodesets to facilitate later operations.
  * the < and > symbols should not be used in xpath comparisons, however &lt; and &gt; can be used, as shown below:
 {{{
+#!xml
 <transform process="debugNodes" xpath=".//cml:array[[position()|&gt; 1 and position() &lt; 4]]"/>
 }}}
 
@@ -746,6 +800,7 @@ jumboconverters-compchem/
 Under this is:
 
 {{{
+#!xml
 jumboconverters-compchem/
    jc-compchem-nwchem/
 }}}
