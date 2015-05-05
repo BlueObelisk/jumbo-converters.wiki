@@ -6,11 +6,11 @@ Quixote is an international collaboration heavily relying on web connectivity an
 
 {{images/workflow.png}}
 
-See the [[Planning_Overview]] for a more in-depth description. Check also the **Quixote article** at the Journal of Cheminformatics: [[http://www.jcheminf.com/content/3/1/38]].
+See the [[Planning|Overview]] for a more in-depth description. Check also the **Quixote article** at the Journal of Cheminformatics: [[http://www.jcheminf.com/content/3/1/38]].
 
 To see the quixote architecture in operation, visit the Cambridge [[http://quixote.ch.cam.ac.uk/|Chempound]] server.
 
-This wiki is used to gather, in a semi-permanent way, all data, technical issues, resources and technology that the project constantly generates. Everybody can contribute to it; help for doing so is found at [wiki:wikispot:"Wiki Guide"].
+This wiki is used to gather, in a semi-permanent way, all data, technical issues, resources and technology that the project constantly generates. Everybody can contribute to it; help for doing so is found at [[old_-_Home|Default Wiki Home]] and [[https://confluence.atlassian.com/display/BITBUCKET/Use+a+wiki|Use a Bitbucket Wiki]].
 
 More active discussions should take place on the mailing list (which is also open, See [[http://groups.google.com/support/bin/answer.py?hl=en&answer=46606|instructions for joining]]):
 
