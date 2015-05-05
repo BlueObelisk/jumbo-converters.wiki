@@ -1,35 +1,29 @@
-== Welcome ==
+= Introduction =
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
 
-=== Wiki features ===
 
-This wiki uses the [[http://www.wikicreole.org/|Creole]] syntax, and is fully compatible with the 1.0 specification.
+Quixote is an international collaboration heavily relying on web connectivity and voluntary work by motivated researchers. The main objective/vision of the Quixote project is to design, test and deploy a modular, open source system of tools that allow computational chemistry data (now sitting in the darkness of individual hard-disks) to be organized, shared, and queried. This is to be achieved by using lightweight interdependent applications, semantic analysis of the data and linkability.
 
-The wiki itself is actually a hg repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
+{{images/workflow.png}}
 
-Go ahead and try:
+See the [[Planning_Overview]] for a more in-depth description. Check also the **Quixote article** at the Journal of Cheminformatics: [[http://www.jcheminf.com/content/3/1/38]].
 
-{{{
-$ hg clone http://bitbucket.org/wwmm/jumbo-converters/wiki/
-}}}
+To see the quixote architecture in operation, visit the Cambridge [[http://quixote.ch.cam.ac.uk/|Chempound]] server.
 
-Wiki pages are normal files, with the .wiki extension. You can edit them locally, as well as creating new ones.
+This wiki is used to gather, in a semi-permanent way, all data, technical issues, resources and technology that the project constantly generates. Everybody can contribute to it; help for doing so is found at [wiki:wikispot:"Wiki Guide"].
 
-=== Syntax highlighting ===
+More active discussions should take place on the mailing list (which is also open, See [[http://groups.google.com/support/bin/answer.py?hl=en&answer=46606|instructions for joining]]):
 
-You can also highlight snippets of text, we use the excellent [[http://www.pygments.org/|Pygments]] library.
+[[http://groups.google.com/group/quixote-qcdb]] (for general discussions)
+[[http://groups.google.com/group/quixote-qcdb-dev]] (for people actively involved in development of code)
 
-Here's an example of some Python code:
+Interactive discussions should use Skype or IRC and record the results in Etherpads like those found at [[Meetings'_Etherpads]].
 
-{{{
-#!python
+= Sections =
 
-def wiki_rocks(text):
-	formatter = lambda t: "funky"+t
-	return formatter(text)
-}}}
-
-You can check out the source of this page to see how that's done, and make sure to bookmark [[http://pygments.org/docs/lexers/|the vast library of Pygment lexers]], we accept the 'short name' or the 'mimetype' of anything in there.
-
-Have fun!
+ * [[Planning]]: Long-term thinking related to the project, as well as details on the basic design philosophy and structure of the system.
+ * [[Resources_and_technology]]: Actual components of the Quixote system, as well as other resources, such as open datasets, info about codes, formats, etc.
+ * [[Tutorials_and_problems]]: How to install and try the Quixote technology on your system (any feedback is welcome!).
+ * [[Collaborative_projects]]: Projects associated with or included into Quixote.
+ * [[FAQ]]: Frequently Asked Questions.
+ * [[Related,_links_and_wiki_help]]: Links and information related to the project, to data management, open data, quantum chemistry, as well as some miscelanea and reference info.
