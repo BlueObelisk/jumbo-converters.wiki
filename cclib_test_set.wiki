@@ -1,0 +1,8 @@
+The cclib test set consists of just under 100 log files from a variety of comp chem packages. These are all in the public domain. Most of these files were submitted by users as example files that broke the parser and thus are quite diverse.
+
+The files are available at http://cclib.sourceforge.net/data. They are most easily downloaded using wget as follows:
+
+(1) wget http://cclib.svn.sourceforge.net/viewvc/cclib/trunk/data/regressionfiles.txt
+(2) wget -x -N -nH -nv --cut-dirs=1 -R html -B http://cclib.sourceforge.net/data/ -i regressionfiles.txt
+
+We also have about 90 generated example files that we used to develop our initial parsers. These are included in our SVN repository: http://cclib.svn.sourceforge.net/viewvc/cclib/trunk/data/

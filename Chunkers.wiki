@@ -1,0 +1,118 @@
+There is a natural tree structure to many output files, especially log files, which is determined by (usually nested) subroutine calls. We wish to translate this into CMLModules.
+
+The structure of a complete log file is complex, but many fall into the structure:
+
+{{{
+Chunk
+Chunk
+...
+Chunk
+Chunk
+}}}
+
+where {{{Chunk}}} has a natural coherence, usually defined by the first set of subroutine calls. (Note, of course that we sometimes have to guess this in closed source codes).
+
+A subroutine often maps directly onto a module structure, something like (please correct my FORTRAN)
+
+{{{
+
+    main
+        call init()
+        call optimize()
+        call final()
+    end
+
+    subroutine optimize
+        do i = 1, maxiter
+            call cycle()
+            if (grad .lt. minGrad) then
+                goto 10
+            endif
+        enddo
+10    continue
+    end
+
+}}}
+
+If we add print statements such as:
+{{{
+    subroutine init()
+        print '**start init**'
+        call initsubs()
+        print '**end init**'
+    end
+}}}
+
+The output will look like
+{{{
+   ** start job**
+    **start init**
+    ! init stuff ...
+    **end init**
+    ** start optimize**
+    ** start cycle1**
+    ! cycle stuff
+    ** end cycle1**
+    ** start cycle2**
+    ! cycle stuff
+    ** end cycle2**
+    ** start cycle3**
+     ! cycle stuff
+   ** end cycle3**
+    optimization complete, grad = 1.0**-8
+   **end optimize**
+   ** start final**
+   **start coordinates**
+   ! coordinates
+   **end coordinates**
+   ** start orbitals**
+  !orbitals
+   ** end orbitals**
+   ** end optimize **
+   ** end job **
+}}}
+
+This should be captured something like:
+{{{
+<module role="job" id="job1" xmlns="http://www.xml-cml.org/schema" xmlns:cmlcomp="...">
+	<module role="init" id="in1">
+		<molecule id="mol1" title="initial coords">...</molecule>
+	</module>
+	<module role="optimize" id="opt">
+		<module role="cycle" id="c1">
+		...
+		</module>
+		<module role="cycle" id="c2">
+		...
+		</module>
+		<module role="cycle" id="c3">
+		...
+		</module>
+		<property dicref="cmlcomp:finalGrad">
+			<scalar units="units:unknown" dataType="xsd:scalar">0.00000001</scalar>
+		</property>
+	</module>
+	<module role="final" id="fin1">
+		<module role="coordinates" id="co2">
+			<molecule id="mol2" title="final coords">...</molecule>
+		</module>
+		<module role="orbitals" id="or1">
+			<eigen .../>
+		</module>
+	</module>
+</module>
+}}}
+
+Ideally this should be managed through FoX calls in the code, but without these we have to use textual clues to identify the modules. If the subroutine output clear start and (even more importantly) end messages this process is straightforward. Code that don't can be very difficult.
+
+A good example of chunks in in Gaussian* where they are called "links" (a historic term relating to limited memory machines where code had to be swapped in an out). Mots other major codes have similar chunks but they may be less obvious.
+
+Chunks are usually complete high-level operations. They might include:
+ * initialisation
+ * optimisation
+ * final analysis
+ * frequency analsys
+ * nmr shift calculations
+ * thermodynamic calcs
+...
+These chunks contain finer grains. They could be further chunked into sub-chunks or passed to a ["Block"] analyzer. The division between blocks and chunks is somewhat arbitrary, but in general only full log files have chunks.

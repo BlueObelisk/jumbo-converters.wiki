@@ -1,0 +1,18 @@
+ * '''Homepage:''' http://www.cfs.dl.ac.uk
+ * '''Contact:''' jens.thomas AT stfc.ac.uk
+
+==Datafiles structure==
+
+ * ["GAMESS-UK.inp"]
+ * ["JUMBO-Converters" GAMESS-UK.punch]
+ * ["GAMESS-UK.log"]
+
+==Example files==
+
+ * ...
+
+==Existing parsers==
+
+ * good support in [http://cclib.sourceforge.net cclib] (Python)
+ * good support in the [http://sourceforge.net/projects/ccp1gui/ CCP1GUI] (Python)
+ * some support in [http://openbabel.org/ OpenBabel] (C++)

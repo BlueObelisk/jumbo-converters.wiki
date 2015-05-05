@@ -1,0 +1,54 @@
+'''WARNING''': I believe this to be old now. I have refactored all the info in this web.
+
+----
+
+JUMBO-Converters are modules that transform inputs into outputs, usually 1:1 such as Foo2CML and CML2Foo.
+
+Primary site: [https://bitbucket.org/wwmm/jumbo-converters https://bitbucket.org/wwmm/jumbo-converters]
+
+The project is built under maven with the hierarchy (20101008):
+{{{
+ 	jumbo-converters-chemdraw
+	jumbo-converters-cif
+	jumbo-converters-core
+	jumbo-converters-epo
+	jumbo-converters-gaussian
+	jumbo-converters-graphics
+	jumbo-converters-molecule
+	jumbo-converters-rdf
+	jumbo-converters-reaction
+	jumbo-converters-spectrum
+	jumbo-converters-testutils
+}}}
+
+The whole project is usually checked out completely.
+
+For compchem you may use
+[https://bitbucket.org/wwmm/jumbo-converters/src/tip/jumbo-converters-core/ jumbo-converters-core/]
+[https://bitbucket.org/wwmm/jumbo-converters/src/tip/jumbo-converters-gaussian/ jumbo-converters-gaussian/]
+[https://bitbucket.org/wwmm/jumbo-converters/src/tip/jumbo-converters-molecule/ jumbo-converters-molecule/]
+
+==Chunking with JUMBO-Converters==
+
+The idea is implemented in a particular code (["GAMESS-UK"]) but the approach is rather general.
+
+ * ["Chunkers" First divide the file in chunks or blocks]
+ * ["Block" What is a block?]
+ * ["Parsing Blocks"]
+
+==Converting to CML using JUMBO-Converters"==
+
+The idea is implemented in a particular code (["GAMESS-UK"]) but the approach is rather general.
+
+ * ["How converters work"]
+ * ["JUMBOReader"]
+ * ["creating rawCML" Creating raw CML]
+ * ["creating completeCML" Creating complete CML]
+
+See also ["Creating a converter"]
+
+==Tutorials and installation==
+
+ * [http://quixote.wikispot.org/Tutorials_and_problems#JUMBO1 JUMBO-Converters tutorial 1] (installation steps can be found here)
+ * [http://quixote.wikispot.org/Tutorials_and_problems#Lensfield1 Lensfield-JUMBO tutorial 1]
+ * [http://quixote.wikispot.org/Tutorials_and_problems#Tut1 Tutorial 1]

@@ -1,0 +1,68 @@
+CompleteCML is a fuzzy term for CML that adopts the semantic of one of more common CML metaphors, increasingly supported through conventions.
+
+Here is the completeCML for GAMESSUK punch file. I have added XML comments. It's NOT final as I shall try to add better semantics especially for the basisSet and grid
+
+{{{
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- note the namespaces. Most are ubiquitous - but one is GAMESS-specific -->
+<cml id="c10000" xmlns="http://www.xml-cml.org/schema"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:units="http://www.xml-cml.org/units/units"
+  xmlns:cml="http://www.xml-cml.org/schema"
+  xmlns:gamessuk="http://wwmm.ch.cam.ac.uk/dict/gamessuk">
+ <!-- module now WRAPS its immediate siblings - in this case the rest of the file -->
+  <module title="fragment" dictRef="gamessuk:fragment">
+  <!-- the atoms and bond are now in a molecule. Tools such as Jmol and Avogadro will read this -->
+    <molecule dictRef="gamessuk:coordinates">
+      <atomArray>
+        <atom id="a1" elementType="C" x3="0.0" y3="0.0" z3="0.529109422399399"/>
+        <atom id="a2" elementType="O" x3="0.0" y3="0.0" z3="-0.6738905078528848"/>
+        <atom id="a3" elementType="H" x3="0.0" y3="0.9340320134154869" z3="1.1082337642133429"/>
+        <atom id="a4" elementType="H" x3="0.0" y3="-0.9340320134154869" z3="1.1082337642133429"/>
+      </atomArray>
+      <bondArray>
+        <bond atomRefs2="a1 a2" id="a1_a2"/>
+        <bond atomRefs2="a1 a3" id="a1_a3"/>
+        <bond atomRefs2="a1 a4" id="a1_a4"/>
+      </bondArray>
+    </molecule>
+  <!-- scalars, arrays and matrices have been wrapped in property elements -->
+    <property dictRef="gamessuk:mulliken_ao_populations">
+      <array dataType="xsd:double" size="22" delimiter="">1.986719 0.426035 0.334886 0.58876 0.612185 0.825523 0.443973 0.503287 0.143681 1.986739 0.435934 0.500983 0.87715 0.688301 1.526231 0.720158 0.991711 0.754039 0.484905 0.341948 0.484905 0.341948</array>
+    </property>
+    <property dictRef="gamessuk:lowdin_ao_populations">
+      <array dataType="xsd:double" size="22" delimiter="">1.977375 0.444527 0.326714 0.53612 0.591295 0.600477 0.463422 0.564315 0.395245 1.981839 0.586651 0.490914 0.88462 0.676477 1.050327 0.718949 1.008333 0.81128 0.479458 0.466102 0.479458 0.466102</array>
+    </property>
+    <property dictRef="gamessuk:mulliken_atom_populations">
+      <array dataType="xsd:double" size="4" delimiter="">5.86505 8.481245 0.826853 0.826853</array>
+    </property>
+    <property dictRef="gamessuk:mulliken_atomic_charges">
+      <array dataType="xsd:double" size="4" delimiter="">0.13495 -0.481245 0.173147 0.173147</array>
+    </property>
+    <property dictRef="gamessuk:lowdin_atom_populations">
+      <array dataType="xsd:double" size="4" delimiter="">5.89949 8.209391 0.94556 0.94556</array>
+    </property>
+    <property dictRef="gamessuk:lowdin_atomic_charges">
+      <array dataType="xsd:double" size="4" delimiter="">0.10051 -0.209391 0.05444 0.05444</array>
+    </property>
+  <!-- this needs semantic conversion -->
+    <basisSet dictRef="gamessuk:basis">
+      <atomicBasisFunction gamessuk:i1="1" gamessuk:s2="s" gamessuk:i3="1" gamessuk:i4="1" gamessuk:f5="172.256" gamessuk:f6="0.061767"/>
+      <atomicBasisFunction gamessuk:i1="1" gamessuk:s2="s" gamessuk:i3="1" gamessuk:i4="2" gamessuk:f5="25.9109" gamessuk:f6="0.358794"/>
+  ..
+      <atomicBasisFunction gamessuk:i1="3" gamessuk:s2="s" gamessuk:i3="1" gamessuk:i4="2" gamessuk:f5="0.824547" gamessuk:f6="0.904691"/>
+      <atomicBasisFunction gamessuk:i1="3" gamessuk:s2="s" gamessuk:i3="2" gamessuk:i4="1" gamessuk:f5="0.183192" gamessuk:f6="1.0"/>
+    </basisSet>
+    <property dictRef="gamessuk:scf_energy" gamessuk:index="1">
+      <array dataType="xsd:double" size="1" delimiter="">-113.22138586</array>
+    </property>
+    <property dictRef="gamessuk:occupations" gamessuk:index="1">
+      <array dataType="xsd:double" size="22" delimiter="">2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0</array>
+    </property>
+    <property dictRef="gamessuk:vectors" gamessuk:index="1">
+      <matrix rows="22" columns="22" dataType="xsd:double">-1.99E-4 -5.56E-4 ... -0.074248 0.016512</matrix>
+    </property>
+  </module>
+</cml>
+
+}}}

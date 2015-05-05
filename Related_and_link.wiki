@@ -1,0 +1,9 @@
+Initial location for planning wiki for Semantic Physical Science workshop (Cambridge, 2012-01-10/12)  --["Users/CharlotteBolton"]
+
+Discussions and email archives are on the [http://groups.google.com/group/semantic-physical-science Semantic Physical Science GoogleGroup] - please sign up there!
+
+* ["SPS-NMR" NMR sub-group]
+* ["SPS-crystal" Crystallography sub-group] (crystallography/solid state, including DL_POLY and FoX)
+* ["SPS-compchem" Compchem sub-group]
+* ["SPS-Dictionaries" Dictionaries and dictionary entries]
+* ["SPS-Chempound" Semantic repositories]

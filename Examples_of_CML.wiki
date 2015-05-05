@@ -1,0 +1,126 @@
+'''WARNING''': I believe this to be old now. It should be modified or maybe eliminated.
+
+----
+
+Here are some examples of CML from the current parsers:
+
+==NWChem==
+
+=== molecule===
+log file output:{{{
+  No.       Tag          Charge          X              Y              Z
+ ---- ---------------- ---------- -------------- -------------- --------------
+    1 c                    6.0000     1.00000000     3.00000000     5.00000000
+    2 f                    9.0000     1.00000000     3.00000000     6.38300000
+    3 h                    1.0000     2.02800000     3.00000000     4.65000000
+    4 h                    1.0000     0.48600000     3.89000000     4.65000000
+    5 h                    1.0000     0.48600000     2.11000000     4.65000000
+ }}}
+We use JumboReader to interpret this as a molecule. There are two clues to the identity of the atoms the "tag" and the "charge" (presumably nuclear). Without reading the manual we can't be sure which is important.  Note that the default namespace is CML {{{xmlns="http://www.xml-cml.org/schema" }}} should be added as we have cut-and-pasted. The raw CML looks like: {{{
+    <molecule>
+      <atomArray>
+        <atom id="a1" elementType="C" x3="1.0" y3="3.0" z3="5.0" />
+        <atom id="a2" elementType="F" x3="1.0" y3="3.0" z3="6.383" />
+        <atom id="a3" elementType="H" x3="2.028" y3="3.0" z3="4.65" />
+        <atom id="a4" elementType="H" x3="0.486" y3="3.89" z3="4.65" />
+        <atom id="a5" elementType="H" x3="0.486" y3="2.11" z3="4.65" />
+      </atomArray>
+    </molecule>
+}}}
+Note that:
+ * all atoms have unique ids
+ * all elementTypes are standard IUPAC symbols
+ * the coordinates are only defined for 3D cartesians in this example. (CML also supports 2D coordinates, fractional crystallographic coordinates and Z-matrices).
+ * the default coordinates are Angstrom. Normally the units are required but {{{cml:molecule}}} is special - sorry. It's possible to set other coordinates for molecule. Perhaps we should always have a flag.
+ * all information can be modelled in CML
+ * there are no bonds as none were given - this is compchem after all.
+
+
+===tables===
+
+Here's an example where we need dictionaries {{{
+
+      Atomic Mass
+      -----------
+
+      c                 12.000000
+      f                 18.998400
+      h                  1.007825
+
+}}}
+We interpret it as a table with two columns. The semantics are not very clear and there are no labels for the columns. We make up ids for them and create the following. {{{
+
+  <module role="nwchem" dictRef="nwchem:Atomic_Mass">
+    <arrayList>
+      <array dictRef="nwchem:atomsym" dataType="xsd:string" size="3"
+        delimiter="">c f h</array>
+      <array dictRef="nwchem:atommass" dataType="xsd:double" size="3"
+        delimiter="">12.0 18.9984 1.00782</array>
+    </arrayList>
+  </module>
+}}}
+
+This has two columns (think of them lying on their side) with the LH at the top, so {{{atomsym}}} is the first column and {{{atommass}} is the second. '''We have no formal idea what these columns mean'''. (We can guess, but this is not trivial). So we have labelled them with unique identifiers and given the data type and structure. No information is lost, none is gained. We've also wrapped then in an {{{<arrayList>}}} (we don't need the full CML {{{<table}}} as we'll probably tear this apart later).
+
+The second column is probably the mass (in a.m.u) of the atom types, which are referenced by "tags" in the first column. I'm still guessing but I think that this is NOT an elementType, but an atomType. CML has an {{{<atomType>}}} for this purpose. But we can make this decision later; at present we have to make sure that the dictionary entries work. JumboReader warns about unidentified dictionary entries so I have now constructed a ...
+
+===dictionary===
+
+The example below conforms to the CML dictionary convention. Instead of using cmlx namespaced attributes CML child elements should be used where available. For example:
+{{{
+<entry id="atomsym" term="atomType reference" dataType="xsd:string" cmlx:superclass="atomicMass">
+  <definition><html:p>reference to a previously defined atomType</p></definition>
+  <description><html:p>NWChem calls this a tag. It seems to be a reference based on atomTypes which are defined in the first molecule</p></description>
+</entry>
+}}}
+This allows the use of HTML or XHTML formatting tags in the text definitions and descriptions for bold, superscript etc. The cmlx namespace should be used for extensions to CML, rather than to replace the existing CML elements. The example below does not conform to the current CML dictionary convention.
+
+Many CMLElements rely on dictionaries to provide their semantics. So here is part of the dictionary for NWChem (it's got 130 entries at present and I guess it will double).
+
+{{{
+<?xml version="1.0" encoding="UTF-8"?>
+<cml xmlns="http://www.xml-cml.org/schema">
+  <!--  first try at NWChem dictionary  -->
+  <dictionary
+      xmlns:cmlx="http://www.xml-cml.org/schema/cmlx"
+      namespace="http://www.xml-cml.org/dict/nwchem"
+      xmlns:units="http://www.xml-cml.org/dict/units"
+      xmlns:h="http://www.w3.org/1999/xhtml"
+  >
+<!-- ... chunk omitted -->
+  <entry id="atomsym" cmlx:name="atomType reference"  cmlx:type="xsd:string" cmlx:definition="reference to a previously defined atomType"
+     cmlx:description="NWChem calls this a tag. It seems to be a reference based on atomTypes which are defined in the first molecule"
+     cmlx:superclass="atomicMass">
+  </entry>
+  <entry id="atommass" cmlx:name="atomic mass"  cmlx:type="xsd:double" cmlx:definition="the mass of the nucleus"
+     cmlx:description="We presume this is a monoisotopic mass either of the commonest isotope or a specific isotope.
+    We assume it's in a.m.u. and that the electrons are omitted / included (PMR has no idea)"
+    cmlx:minValue="0.0"
+    units="units:g.mol-1"
+    cmlx:superclass="atomicMass">
+  </entry>
+
+</dictionary>
+</cml>
+
+}}}
+
+The atomic mass is fairly clear. Jumbo does not have defaults so I have added the units (g/mol) and the minimum allowed value. Looking at the components:
+ * the first element ({{{cml}}}) carries the default namespace as CML. Anything without a prefix (foo:) must be in the CML namespace. Only elements defined in the CML schema can use this namespace. The other namespaces:
+ - {{{cmlx}}}. This is for conceopts which are not in the CML spec but are closely related. In this case it applies mainly to attributes on <entry>
+ - {{{h}}}. XHTML. We don't use this here, but it's the obvious choice for any text.
+ - {{{units}}}. The units have their own dictionary system and we have to indicate which in the {{{units}}} attribute.
+* the entry has some of the attributes:
+ - {{{id}}}. Mandatory and unique. Use lowercase throughout
+ - {{{name}}}. Human readable.
+ - {{{definition}}}. A clear fairly brief noun phrase.
+ - {{{description}}}. Anything that helps the human reader.
+ - {{{minValue}}}. constrains the value of content. Can also have {{{maxValue}}}, {{{pattern}}}, {{{length}}} (of string), and others.
+ - {{{units}}}. default units (explicit units will override this). If the explicit units are of a different unitType  expect exciting crashes.
+ - {{{unitType}}}. Where there are no default units. For numeric values at least one of thes should be present.
+ - {{{superclass}}}. Experimental. Mainly for navigation. Use carefully or expect surprises.
+* the entry can also have children. These can be used to provide crunchier descriptions (with XHTML, SVG, etc.) or templates into which the info should be parsed.
+
+In time the dictionary will start to replace parts of the program manual. Or, if you want, it's a program manual for robots.
+
+see also ["Basis sets in CML"]

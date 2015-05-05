@@ -1,0 +1,136 @@
+This is fairly new territory for CML.
+
+==NWChem==
+
+===log file ===
+Here's a basis set. The "c" indicates the atomType.
+{{{
+  c (Carbon)
+  ----------
+            Exponent  Coefficients
+       -------------- ---------------------------------------------------------
+  1 S  4.56324000E+03  0.001967
+  1 S  6.82024000E+02  0.015231
+  1 S  1.54973000E+02  0.076127
+  1 S  4.44553000E+01  0.260801
+  1 S  1.30290000E+01  0.616462
+  1 S  1.82773000E+00  0.221006
+
+  2 S  2.09642000E+01  0.114660
+  2 S  4.80331000E+00  0.919999
+  2 S  1.45933000E+00 -0.003031
+
+  3 P  2.09642000E+01  0.040249
+  3 P  4.80331000E+00  0.237594
+  3 P  1.45933000E+00  0.815854
+
+  4 S  4.83456000E-01  1.000000
+
+  5 P  4.83456000E-01  1.000000
+}}}
+and here's the raw CML. PMR's annotations are in <!-- --> {{{
+  <module role="nwchem" dictRef="nwchem:unknown">
+<!-- the first line. I think atomType is better than elsym. -->
+    <list>
+      <scalar dataType="xsd:string" dictRef="nwchem:elsym">c</scalar>
+      <scalar dataType="xsd:string" dictRef="nwchem:elemName">Carbon</scalar>
+    </list>
+<!-- the shells come out as separate arrayLists. It's easy to transform them in a later stage-->
+<!-- read the table on its side. It's easy to rotate later -->
+    <arrayList>
+      <array dataType="xsd:integer" dictRef="nwchem:shell" size="6"
+        delimiter="">1 1 1 1 1 1</array>
+      <array dataType="xsd:string" dictRef="nwchem:spd" size="6"
+        delimiter="">S S S S S S</array>
+      <array dataType="xsd:double" dictRef="nwchem:exp" size="6"
+        delimiter="">4563.240000000001 682.024 154.973 44.455299999999994
+        13.029 1.82773</array>
+      <array dataType="xsd:double" dictRef="nwchem:coeff" size="6"
+        delimiter="">0.001967 0.015231 0.076127 0.260801 0.616462 0.221006
+      </array>
+    </arrayList>
+    <arrayList>
+      <array dataType="xsd:integer" dictRef="nwchem:shell" size="3"
+        delimiter="">2 2 2</array>
+      <array dataType="xsd:string" dictRef="nwchem:spd" size="3"
+        delimiter="">S S S</array>
+      <array dataType="xsd:double" dictRef="nwchem:exp" size="3"
+        delimiter="">20.9642 4.80331 1.45933</array>
+      <array dataType="xsd:double" dictRef="nwchem:coeff" size="3"
+        delimiter="">0.11466 0.919999 -0.003031</array>
+    </arrayList>
+    <arrayList>
+      <array dataType="xsd:integer" dictRef="nwchem:shell" size="3"
+        delimiter="">3 3 3</array>
+      <array dataType="xsd:string" dictRef="nwchem:spd" size="3"
+        delimiter="">P P P</array>
+      <array dataType="xsd:double" dictRef="nwchem:exp" size="3"
+        delimiter="">20.9642 4.80331 1.45933</array>
+      <array dataType="xsd:double" dictRef="nwchem:coeff" size="3"
+        delimiter="">0.040249 0.237594 0.815854</array>
+    </arrayList>
+    <arrayList>
+      <array dataType="xsd:integer" dictRef="nwchem:shell" size="1"
+        delimiter="">4</array>
+      <array dataType="xsd:string" dictRef="nwchem:spd" size="1"
+        delimiter="">S</array>
+      <array dataType="xsd:double" dictRef="nwchem:exp" size="1"
+        delimiter="">0.483456</array>
+      <array dataType="xsd:double" dictRef="nwchem:coeff" size="1"
+        delimiter="">1.0</array>
+    </arrayList>
+    <arrayList>
+      <array dataType="xsd:integer" dictRef="nwchem:shell" size="1"
+        delimiter="">5</array>
+      <array dataType="xsd:string" dictRef="nwchem:spd" size="1"
+        delimiter="">P</array>
+      <array dataType="xsd:double" dictRef="nwchem:exp" size="1"
+        delimiter="">0.483456</array>
+      <array dataType="xsd:double" dictRef="nwchem:coeff" size="1"
+        delimiter="">1.0</array>
+    </arrayList>
+    <arrayList>
+      <array dataType="xsd:integer" dictRef="nwchem:shell" size="1"
+        delimiter="">6</array>
+      <array dataType="xsd:string" dictRef="nwchem:spd" size="1"
+        delimiter="">S</array>
+      <array dataType="xsd:double" dictRef="nwchem:exp" size="1"
+        delimiter="">0.14558500000000002</array>
+      <array dataType="xsd:double" dictRef="nwchem:coeff" size="1"
+        delimiter="">1.0</array>
+    </arrayList>
+    <arrayList>
+      <array dataType="xsd:integer" dictRef="nwchem:shell" size="1"
+        delimiter="">7</array>
+      <array dataType="xsd:string" dictRef="nwchem:spd" size="1"
+        delimiter="">P</array>
+      <array dataType="xsd:double" dictRef="nwchem:exp" size="1"
+        delimiter="">0.14558500000000002</array>
+      <array dataType="xsd:double" dictRef="nwchem:coeff" size="1"
+        delimiter="">1.0</array>
+    </arrayList>
+  </module>
+<!-- the start of the Fluorine basis -->
+  <module role="nwchem" dictRef="nwchem:unknown">
+    <list>
+      <scalar dataType="xsd:string" dictRef="nwchem:elsym">f</scalar>
+      <scalar dataType="xsd:string" dictRef="nwchem:elemName">Fluorine</scalar>
+    </list>
+    <arrayList>
+      <array dataType="xsd:integer" dictRef="nwchem:shell" size="6"
+        delimiter="">1 1 1 1 1 1</array>
+      <array dataType="xsd:string" dictRef="nwchem:spd" size="6"
+        delimiter="">S S S S S S</array>
+      <array dataType="xsd:double" dictRef="nwchem:exp" size="6"
+        delimiter="">11427.099999999999 1722.3500000000001
+        395.74600000000004 115.139 33.602599999999995 4.91901</array>
+      <array dataType="xsd:double" dictRef="nwchem:coeff" size="6"
+        delimiter="">0.001801 0.013742 0.068133 0.233325 0.589086 0.299505
+      </array>
+    </arrayList>
+...
+
+}}}
+We have to see how this maps onto GAMESS-US and others .
+
+== GAMESS-US==

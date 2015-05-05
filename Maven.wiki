@@ -1,0 +1,266 @@
+[[TableOfContents]]
+
+
+= Executive summary =
+
+ * To compile a maven project, run following command on command line:
+
+{{{
+cd yourprojectfolder
+mvn install
+}}}
+
+ * You can also run clean option with install option to make sure that all temporary files are deleted before a new compilation is performed:
+
+{{{
+mvn clean install
+}}}
+
+ * Of course, you can issue them separately:
+
+{{{
+mvn clean
+mvn install
+}}}
+
+
+= Known problems =
+
+ * Pablo Echenique: I have found that, sometimes, deleting the hidden {{{.m2}}} maven folder in my home solves compiling problems with maven.
+
+ * Pablo Echenique: [http://www.redleopard.com/2009/04/macroman-encoding-creeps-into-maven/ It seems] that MacOS is stupid enough as not to use UTF-8 as default encoding, which may cause problems. Therefore, you might want to add these lines to your {{{pom.xml}}} file at the top of your maven repository folder:
+
+{{{
+  <properties>
+
+    <project.build.sourceEncoding>
+      UTF-8
+    </project.build.sourceEncoding>
+
+    <project.reporting.outputEncoding>
+      UTF-8
+    </project.reporting.outputEncoding>
+
+  </properties>
+}}}
+
+== If you are behind a proxy server ==
+
+If you're using a proxy server, then you will need to tell Maven your proxy settings so that it will use them when attempting any downloads. (See also ["Mercurial"].)
+
+The proxy settings go in the file '''$HOME/.m2/settings.xml'''. If the files doesn't exist, you need to create it and put the following in it:
+
+{{{
+<settings>
+  <proxies>
+   <proxy>
+      <active>true</active>
+      <protocol>http</protocol>
+      <host>my.proxy.url</host>
+      <port>8080</port>
+    </proxy>
+  </proxies>
+</settings>
+}}}
+
+Unfortunately, as of this writing, Maven didn't take the settings for an https proxy from the settings.xml file. To get things to work you will need to set the '''MAVEN_OPTS''' environment variable with the proxy settings to pass to maven as shown below:
+{{{
+export MAVEN_OPTS="-Dhttps.proxyHost=my.proxy.url -Dhttps.proxyPort=8080"
+}}}
+
+Alternatively, you can preface all your maven commands with the https proxy settings as shown below:
+{{{
+mvn -Dhttps.proxyHost=my.proxy.url -Dhttps.proxyPort=8080 <normal maven command arguments here>
+}}}
+
+== If you are offline ==
+
+Although Maven has an offline setting, I (petermr) have never been able to use it reliably. If you have to work offline I'd suggest that you
+{{{
+mvn clean install
+}}}
+everything you need before you get on the train. Then there is a reasonable chance that Maven will use your local repo for the jars you depend on. If it doesn't you'll have to wait till you get back home.
+
+== Your local repo ==
+
+If something goes wrong in a build you can end up with rubbish in the repo. It's worth cleaning out grot from time to time. Even deleting the whole repo. But only do this with a good connection as Maven downloads an awful lot.
+
+== Scope for compile and test ==
+
+Classes and jars for tests can be defined as
+{{{
+<scope>test</scope>
+}}}
+and most of the time {{junit}} is so defined. However sometimes the classes with the test routines (e.g. {{org.junit.Assert}})  are used to build test utilities and will need the
+{{{
+<scope>compile</scope>
+}}}
+
+== Maven and Eclipse ==
+
+Eclipse can do a lot of "smart" things such as caching classes and rebuilding the {{target}} immediately after deleting it. If Eclipse is giving problems (unresolved classes) I then run Maven to clean things. Maven is much stricter about the order of dependencies and you should always run Maven to verify that your code is clean (Hudson will insist on it anyway).
+
+If Eclipse is Open, then sometimes it will (at least on Windows) stop classes being deleted and crash Maven. I usually close Eclipse before running Maven.
+
+== Maven and Hudson ==
+
+Hudson is even stricter than Maven. Maven can resolve relative directories, Hudson cannot. So use the URL method - I think I have abandoned relativeUrl.
+
+= A brief guide to Maven =
+
+Much of the Quixote infrastructure is written in Java,  and contains many different Java classes. Compiling each Java class and installing external Java libraries and dependencies are difficult tasks. Maven is a project managment software that allows you to compile your Java codes, manage your project, manage your external dependencies and libraries, and distribute your projects online.
+
+Maven consists of two main layers; the maven project and the maven repository, which are linked by project object models (POM).
+
+== Maven project ==
+
+A maven project is a folder containing a POM file (pom.xml) and your Java code. The folder structure of a maven project must have the following maven standard directory layout :
+{{{
+yourprojectfolder
+|-- pom.xml    <----------------- A project object model (called pom file). Maven uses xml to configure your POM.
+`-- src        <----------------- A folder containg source codes, resources, unit tests and test resources.
+    |-- main    <---------------- A folder for your project codes and project resources.
+    |   |-- java  <-------------- A folder for your Java source codes.
+    |   |   `-- com  <----------- Your project codes and packages.
+    |   |       `-- mycompany
+    |   |           `-- app
+    |   |               `-- App.java
+    |   `-- resources <---------- A folder for your main resources.
+    |   |   `-- com
+    |   |       `-- mycompany
+    |   |           `-- app
+    |   |               `-- app.properties
+    `-- test   <----------------- A folder for unit test.
+        |-- java <--------------- A folder for your Java test codes.
+        |   `-- com
+        |       `-- mycompany
+        |           `-- app
+        |               `-- AppTest.java
+        `-- resources <---------- A folder for your test resources.
+}}}
+
+The above directory layout is standard for all maven projects. You can have other additional folders for other project types, see [http://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html "Standard Directory Layout"]
+
+== POM ==
+
+This is what a pom.xml look like:
+
+{{{
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.mycompany.app</groupId>
+    <artifactId>my-app</artifactId>
+    <packaging>jar</packaging>
+    <version>1.0-SNAPSHOT</version>
+    <name>My Application</name>
+    <url>http://maven.apache.org</url>
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>
+}}}
+
+'''groupId''', '''artifactId''' and '''version''' are three major keys for maven to identify your project or any maven library in maven repository. With the version tag, you can control the version of your project or library.
+
+Note: projects of the same group are usually given the same groupId but each project in the same group must have a unique artifactId.
+
+
+== Installing Maven ==
+
+Maven works almost out of box after you extract maven binary into a folder. Maven binary and installation instruction are given [http://maven.apache.org/download.html here]. It is recommended to stay with version 2.2.1 since this is what we use for all other projects.
+
+
+== Compiling your project with Maven ==
+
+To compile a maven project, run following command on command line
+
+{{{
+cd yourprojectfolder
+mvn install
+}}}
+
+Note: 'mvn install' performs the following steps : resolve dependencies, download dependencies, compile, test, build and install your project to local maven repository (userhome/.m2) if the build returns successfully.
+
+Maven generates the following output:
+
+{{{you really don't seem to be
+Scanning for projects...
+------------------------------------------------------------------------
+Building My Application
+   task-segment: [install]
+------------------------------------------------------------------------
+...
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+There are no tests to run.
+
+Results :
+
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+
+[jar:jar]
+Building jar: ...
+[install:install]
+Installing ...
+------------------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------------------
+Total time: 9 seconds
+Finished at: Tue Oct 19 14:37:48 BST 2010
+Final Memory: 10M/25M
+------------------------------------------------------------------------
+}}}
+
+A successful build means that there was no compilation error from the java compiler and there is no failure from your unit tests. However, you can tell maven to ignore test failure checks and install your project regardless.
+
+
+== Cleaning your temporary files in your maven project ==
+
+Maven automatically creates a 'target' folder under your project directory. The target folder is used to store all temporarily compiled classes and copies of resources for unit testing. It should be noted that any file generated from your unit tests should also go into target folder so that you can keep a clean folder structure. It is safe to delete this folder. Alternatively, you can clean your maven project using
+
+{{{
+yourprojectfolder> mvn clean
+}}}
+
+You can also run clean option with install option to make sure that all temporary files are deleted before a new compilation is performed
+
+{{{
+yourprojectfolder> mvn clean install
+}}}
+
+
+== Remove all project artifacts that have been installed into your local Maven repository ==
+
+The repository is usually found at {{{~/.m2}}}). Run this command from ''<project-root>'':
+
+{{{
+mvn build-helper:remove-project-artifact
+}}}
+
+== Execute java classes from the command-line ==
+
+It is often useful to be able to execute individual classes from the maven command line - particularly during development.
+
+An example for the [https://bitbucket.org/cml/cmllite-validator-code] is the following:
+
+{{{
+mvn \
+-o \
+exec:java \
+-Dexec.mainClass="org.xmlcml.www.CmlLiteValidator" \
+-Dexec.args="/Users/jmht/Documents/quixote/repositories/dictionary-compchem/dictionary-compchem.cml"
+}}}
+
+ * The -o flag runs maven in offline mode, so it doesn't check for any updates to dependencies
+ * [http://mojo.codehaus.org/exec-maven-plugin/java-mojo.html exec:java] sets the maven goal to execute some java code
+ * '''-Dexec.mainClass''' defines the variable '''exec.mainClass''', which specifies the main class to execute. In the cmllite-validator code example, the class we wish to execute is the CmlLiteValidator class, which lives in the directory: <project_root>/src/main/java/org/xmlcml/www/CmlLiteValidator.java In the maven convention, the class path for the file is therefore '''org.xmlcml.www.CmlLiteValidator''', so this is what we pass in using the mainClass argument. The main class of this file will then be executed/
+ * -Dexec.args - this specifies a list of space-separated arguments that will be passed to the main method.

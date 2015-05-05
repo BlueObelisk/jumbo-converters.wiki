@@ -1,0 +1,77 @@
+For a given task (say GamessUK punch file to CML) we define one of more converters. In practice for complex files we normally have at least two stages:
+ * conversion of legacy to rawCML
+ * conversion of rawCML to semantic ("complete") CML
+
+We'll illustrate with with a specific problem (I have used ellipses for easier reading)
+
+{{{
+
+block = fragment records = 0
+block = coordinates records =     4 unit = au
+  c             0.0000000      0.0000000      0.9998719
+  o             0.0000000      0.0000000     -1.2734685
+  h             0.0000000      1.7650647      2.0942583
+  h             0.0000000     -1.7650647      2.0942583
+block = connectivity records =    3
+    1    2
+    1    3
+    1    4
+block = mulliken_ao_populations records =   22
+  1.986719
+  0.426035
+...
+  0.484905
+  0.341948
+block = lowdin_ao_populations records =   22
+  1.977375
+  0.444527
+...
+  0.479458
+  0.466102
+block = mulliken_atom_populations records =    4
+  5.865050
+  8.481245
+  0.826853
+  0.826853
+block = mulliken_atomic_charges records =    4
+  0.134950
+ -0.481245
+  0.173147
+  0.173147
+block = lowdin_atom_populations records =    4
+  5.899490
+  8.209391
+  0.945560
+  0.945560
+block = lowdin_atomic_charges records =    4
+  0.100510
+ -0.209391
+  0.054440
+  0.054440
+block = basis records =  21
+c          1  s   1   1      172.256000       0.061767
+c          1  s   1   2       25.910900       0.358794
+...
+h          3  s   1   2        0.824547       0.904691
+h          3  s   2   1        0.183192       1.000000
+block = scf_energy records = 1 index =   1
+  -113.22138586
+block = occupations records =    22 index =   1
+  2.000000
+  2.000000
+...
+  0.000000
+  0.000000
+block = vectors records =    88 index =   1 elements =  22
+  -0.000199  -0.000556   0.000000   0.000000   0.002516  -0.018231
+   0.000000   0.000000   0.013900  -0.983533  -0.098056   0.000000
+   0.000000  -0.004511   0.047908   0.000000   0.000000   0.013258
+   0.000801  -0.000450   0.000801  -0.000450
+...
+  -0.001786   0.103328   0.000000   0.000000  -0.276318   1.150244
+   0.000000   0.000000  -0.780772  -0.062515   1.711541   0.000000
+   0.000000   0.253676  -2.543904   0.000000   0.000000  -0.952244
+  -0.074248   0.016512  -0.074248   0.016512
+}}}
+
+["creating rawCML"]

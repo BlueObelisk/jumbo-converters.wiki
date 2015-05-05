@@ -1,0 +1,16 @@
+ * '''Homepage:''' http://www.q-chem.com/
+ * '''Contact:''' TBC
+
+==Datafiles structure==
+
+ * ["QChem.inp"]
+ * ["QChem.punch"]
+ * ["QChem.log"]
+
+==Example files==
+
+ * ...
+
+==Existing parsers==
+
+ * some support in [http://openbabel.org/ OpenBabel] (C++)

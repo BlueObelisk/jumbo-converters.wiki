@@ -1,0 +1,15 @@
+= Preparatory material for discussions about DL_POLY, FoX and other topics related to crystallography... =
+
+'''New version of FoX just released:'''
+
+Compressed tar files can be downloaded from:
+
+  [http://www1.gly.bris.ac.uk/~walker/FoX/source/ http://www1.gly.bris.ac.uk/~walker/FoX/source/]
+
+and updated documentation is available online:
+
+  [http://www1.gly.bris.ac.uk/~walker/FoX/DoX http://www1.gly.bris.ac.uk/~walker/FoX/DoX]
+
+'''DL_POLY'''
+
+ [ http://ccpforge.cse.rl.ac.uk/gf/download/docmanfileversion/490/1362/USRMAN.pdf DL_POLY user manual]

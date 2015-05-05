@@ -1,0 +1,16 @@
+Lensfield2 is tool for managing file transformation workflows, sort-of a 'make' for data.
+
+Lensfield2 requires a build file, defining the various sets of input files and the conversions to be applied to them. Like 'make', for instance, Lensfield2 is able to detect when files have changed, and update the products of conversions depending on them.  However, unlike 'make' where this is just done through comparison of files' last-modified times, Lensfield2 records the complete build-state, so is able to detect if intermediate any change in configuration, such as when the parameterisation of builds has changed, and when versions of tools involved in the various steps of the workflow are updated or if intermediate files are altered.
+
+Lensfield2 is designed to run workflow steps written in Java and build using Apache Maven. Lensfield2 is able to tap into Maven's dependency management system to pull in the required libraries for each build step.
+
+==Usage==
+
+ * ["Lensfield2 build steps"]
+ * ["Lensfield2 API"]
+ * ["Lensfield2 build file definitions"]
+
+==Tutorials and installation==
+
+ * To install, see [http://quixote.wikispot.org/Tutorials_and_problems#Lensfield1 Lensfield-JUMBO tutorial 1]
+ * [http://quixote.wikispot.org/Tutorials_and_problems#Tut1 Tutorial 1]

@@ -1,0 +1,111 @@
+[[TableOfContents]]
+
+
+"JUMBO" is a collective term for CML-aware software components. They are intended to be definitive for the CML language, and provide validation and examples. CMLXOM and JUMBO are under SCM at [http://cml.svn.sourceforge.net/viewvc/cml/ http://cml.svn.sourceforge.net/viewvc/cml/] on Sourceforge
+
+=CMLXOM=
+
+A set of components directly supporting the elements and attributes in CML. Every element has a Java class, e.g.:
+{{{<molecule> is supported by CMLMolecule.java
+<basisSet> is supported by CMLBasisSet.java}}}
+
+In general the classes support management of
+ * required or common childElements,
+ * required or common attributes
+
+CMLXOM represents an in-memory and serializable CML object of any complexity. In general CML can be read into CMLXOM and processed with Java code or XPath expressions. CMLXOM does not support complex chemical calculations (which are in JUMBO and JUMBOConverters). For example CMLXOM will support the management of bond information but not the generation of SMILES.
+
+
+=JUMBO=
+
+Provides a large set of "tools" which generally support the CMLXOM classes but also provide general functionality. Typically:
+{{{ CMLMolecule.java is supported by MoleculeTool
+CMLReaction is supported by ReactionTool}}}
+
+These might provide, respectively, molecular geometry, fragment analysis, properties ; and stoichiometry, identification of catalysts, etc.
+
+
+=JUMBOConverters=
+
+A large set of modular components for carrying out 1:1 transformations. The simplest are Foo2CMLConverter and CML2FooConverter where Foo is a legacy format. This supports major formats in:
+ * crystallography
+ * computational chemistry
+ * molecules
+ * reactions
+ * spectroscopy
+
+There are gaps but many of these are due to the unclear nature of the legacy. It took me a long day to write most of a GAMESSUK2CMLConverter but some have taken longer, especially where bonding algorithms, geometry, etc. are required
+
+See also ["JUMBO-Converters"]
+
+
+=Sourceforge=
+
+The subtrees at SF (20101008) are described below with a star rating as to their current importance (* = used but specialist, ** = widely used, *** almost essential if using JUMBO for CML, - no longer used but may be mined)
+
+{{{
+ *   chemdraw/ 	 1444 	 3 months 	 petermr 	 [Used in JUMBOConverters]
+ *   cifdom/ 	 510 	 3 years 	 jimdowning 	 Crystallography only
+ *   cifxml/ 	 1447 	 3 months 	 petermr 	 Crystallography only
+ *** cmlxom/ 	 1478 	 16 hours 	 dmj30 	 Used everywhere
+ *   euclidnew/ 	 1473 	 8 days 	 petermr 	 devlopment
+ *   inchi/ 	 1474 	 8 days 	 petermr 	 not sure I use this
+ - jumbo-converters/ 	 1371 	 8 months 	 petermr 	 [USE bitbucket]
+ *   jumbo-testutils/ 	 1475 	 8 days 	 petermr 	 for developers
+ *     jumbo-units/ 	 1328 	 8 months 	 jimdowning 	 useful for the future
+ *** jumbo5/ 	 1476 	 8 days 	 petermr 	 essential for everything
+ - jumboAntlr/ 	 1305 	 10 months 	 petermr 	 obsolete
+ - jumboregex/ 	 1246 	 12 months 	 petermr      obsolete
+ - legacy2cml/ 	 674 	 2 years 	 anyday 	 obsolete
+ - legacy2cml-tags/ 	 673 	 2 years 	 petermr 	 obsolete
+ ** schema2/ 	 1477 	 8 days 	 petermr 	 reference version of CMLSchema
+ * schemagen10/ 	 238 	 3 years 	 petermr 	 developers only and then really awful
+   textAlign/ 	 1262 	 12 months 	 lezan 	 not CML
+}}}
+
+
+=Bitbucket=
+
+As at 20101008 on bitbucket/petermr
+
+{{{
+  actaeLensfield (created 4 months ago)  ActaE managed by Lensfield
+  *** ChemicalTagger (created 11 months ago) Used for chemical language processing
+ ? compchem (created 9 days ago) Lensfield-type processors for the Quixote project (see also lensfieldJumbo)
+
+ crystaleye-moieties (created 6 months ago) primarily concerned with processing the geometry of moieties in crystaleye (Explanded to a general chemistry taskflow engine) [?replaced by Lensfield2]
+
+ * crystaleyeTestData (created 2 months ago) about 250 folders for testing crystaleye
+   curly (created 3 months ago) Curly arrows (development)
+
+ - Jumbo-Antlr (created 11 months ago)
+
+  jumbo-converters-pdf (created 9 months ago) Converts PDF files to semantic chemistry (development)
+
+  * lensfieldjumbo (created 16 hours ago) an early set of scripts running jumbo-converters and perhaps some additional code
+
+  - opencloud (created 3 months ago) extension of the opencloud tagCloud software
+
+ * patentAnalysis (created 2 months ago) (patents only) PatentAnalysis code from david Jessop (ignore "patents" repo)
+ * patentData (created 8 weeks ago) simple test set of patents
+ * patents (created 2 months ago) Patent analysis (from David Jessop)
+  polyinfo (created 9 months ago) Tools for parsing and manipulating polyinfo data
+
+** pub-crawler (created 3 days ago) (for crawling publications) abstracting the functionality
+ * thesis (created 4 months ago) for chemical theses
+}}}
+
+As at 20101008 on bitbucket/wwmm
+
+{{{
+ ** wwmm / chemTreeBank (created 8 months ago) A tree bank to parse the chemistry produced by chemicalTagger
+ *** wwmm / jumbo-converters (created 9 months ago) Essential for computational chemistry Central version of jumbo-converters rewrite.
+
+ * wwmm / jumbo-testutil (created 9 months ago) developers only
+
+ * wwmm / oscar4 (created 4 months ago) developers only
+
+ ? wwmm / oscar4-uima (created 4 months ago)
+
+ ** wwmm / wwmm-pom (created 13 months ago) Parent POM for Maven managed projects in the Unilever Centre for Molecular Science Informatics. (Essential but deveolopers only)
+}}}

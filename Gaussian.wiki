@@ -1,0 +1,19 @@
+ * '''Homepage:''' [http://www.gaussian.com]
+ * '''Contact:''' TBC
+
+==Datafiles structure==
+
+ * ["Gaussian.inp"]
+ * ["Gaussian.punch"]
+ * ["Gaussian.log"]
+
+==Example files==
+
+ * ["Pablo Echenique's dataset"]
+ * [http://neptuno.unizar.es/files/public/datasets/isaias_gaussian/ Isaias Lans' dataset]
+ * [http://neptuno.unizar.es/files/public/datasets/Tamas_gaussian_files/ Tamás Beke's dataset]
+
+==Existing parsers==
+
+ * good support in [http://cclib.sourceforge.net cclib] (Python)
+ * some support in [http://openbabel.org/ OpenBabel] (C++)

@@ -1,0 +1,46 @@
+ * Shows how to define as a structured semantic type
+{{{
+<entry id="dipolevalue" cmlx:name="dipolevalue" cmlx:type="cml:vector3" cmlx:definition="needs a definition" cmlx:description="needs a description" cmlx:superclass="property">
+  <cmlx:appinfo>
+    <vector3>0 0 0</vector3>
+  </cmlx:appinfo>
+</entry>
+}}}
+
+ * Allowed values
+{{{
+<entry id="cphf" cmlx:name="cphf" cmlx:type="xsd:string" cmlx:definition="needs a definition" cmlx:description="needs a description" cmlx:superclass="calculationType">
+  <cmlx:enumeration value="canonical" id="canonical" cmlx:name="canonical" />
+  <cmlx:enumeration value="mo" id="mo" cmlx:name="mo" />
+  <cmlx:enumeration value="rdfreq" id="rdfreq" cmlx:name="rdfreq" />
+  <cmlx:enumeration value="ultrafine" id="ultrafine" cmlx:name="ultrafine" />
+</entry>
+}}}
+
+ * Example of HTML description
+{{{
+<entry id="counterpoiseEnergy" cmlx:name="counterpoiseEnergy" cmlx:type="xsd:float" cmlx:definition="energy calculated by the Counterpoise method; differentiate from Counterpoise keyword which takes an integer" cmlx:description="Counterpoise method resultant energy" cmlx:superclass="property">
+  <h:p class="manual"> See
+    <h:a href="http://www.gaussian.com/g_tech/g_ur/k_counterpoise.htm">Gaussian09 online manual</h:a>
+  </h:p>
+  <h:p class="notes">
+    <h:pre>Example: Counterpoise: corrected energy = -2660.083831739527 Counterpoise: BSSE energy = 0.003902746890</h:pre>
+    Units are not specified, we guess they are ???
+  </h:p>
+</entry>
+}}}
+
+ * CML structured type
+{{{
+<entry id="dqpolarvalue" cmlx:name="dqpolarvalue" cmlx:type="xsd:float" minLength="1" cmlx:definition="needs a definition" cmlx:description="needs a description" cmlx:superclass="property">
+  <cmlx:appinfo>
+    <matrix rows="3" columns="3" matrixType="squareSymmetricLT">1 0 0 2 3 0 4 5 6</matrix>
+  </cmlx:appinfo>
+</entry>
+}}}
+
+ * Syntax constraint
+{{{
+<entry id="statevalue" cmlx:name="statevalue" cmlx:type="xsd:string" pattern="[1-9][1-9]?\-(A|B|SG)[1-9]?(U|G)?('|")?.*" cmlx:definition="electronic state of system" cmlx:description="of form 2-A1G'" cmlx:superclass="property" />
+</entry>
+}}}

@@ -1,0 +1,16 @@
+ * '''Homepage:''' http://sourceforge.net/projects/mopac7/
+ * '''Contact:''' TBC
+
+==Datafiles structure==
+
+ * ["MOPAC7.inp"]
+ * ["MOPAC7.punch"]
+ * ["MOPAC7.log"]
+
+==Example files==
+
+ * ...
+
+==Existing parsers==
+
+ * ...

@@ -1,0 +1,18 @@
+ * '''Homepage:''' http://www.molpro.net/
+ * '''Contact:''' TBC
+
+==Datafiles structure==
+
+ * ["MOLPRO.inp"]
+ * ["MOLPRO.punch"]
+ * ["MOLPRO.log"]
+
+==Example files==
+
+ * ...
+
+==Existing parsers==
+
+ * good support in [http://cclib.sourceforge.net cclib] (Python)
+ * some support in the [http://sourceforge.net/projects/ccp1gui/ CCP1GUI] (Python)
+ * some support in [http://openbabel.org/ OpenBabel] (C++)

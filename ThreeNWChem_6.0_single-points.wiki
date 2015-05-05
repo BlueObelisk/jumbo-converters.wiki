@@ -1,0 +1,1 @@
+#redirect Three NWChem 6.0 single-points

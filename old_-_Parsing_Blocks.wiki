@@ -1,0 +1,471 @@
+'''WARNING''': I believe this to be old now. It should be modified or maybe eliminated.
+
+----
+
+This describes how a typical Block parser works. It is illustrated with GAMESS-UK
+
+The file to be parsed can be seen here ["Block"]
+
+The software components are:
+
+{{{
+FooCommon                        // namespaces, prefixes, dictionaries, etc.
+Foo2XMLConverter.java        // converts the punch file (test.pun) to a list of blocks
+                                                        // blocks are output to (test.xml)
+                                                        // very little code and usually cloned and edited
+FooBlock.java                     // holds each block during this conversion processs and
+                                                        // converts each block. The bulk of the code is here
+FooProcessor.java               // splits the raw file into blocks. Almost completely syntactic
+                                                        // a very small file if the raw file has explicit syntax
+}}}
+
+== Step 1 FooCommon==
+
+/**
+ * A collection of common objects such as namespaces, dictionaries used
+ * in the GamessUK system
+ * @author pm286
+ *
+ */
+{{{
+public class GamessUKCommon extends AbstractCommon {
+	private final static Logger LOG = Logger.getLogger(GamessUKCommon.class);
+
+	private static final String GAMESSUK_PREFIX = "gamessuk";
+	private static final String GAMESSUK_URI = "http://wwmm.ch.cam.ac.uk/dict/gamessuk";
+
+        protected String getDictionaryResource() {
+        	return "org/xmlcml/cml/converters/compchem/gamessuk/gamessukDict.xml";
+        }
+
+	public String getPrefix() {
+		return GAMESSUK_PREFIX;
+	}
+
+	public String getNamespace() {
+		return GAMESSUK_URI;
+	}
+
+}
+}}}
+
+== Step 2 Editing Input and Output types ==
+
+You should edit the class {{{org.xmlcml.cml.converters.Type.java}}} in project {{{jumbo-converters-core}}}. In this you should make three edits. In each case find FOO_* and edit by analogy:
+
+{{{
+	public static final Type FOO;
+	public static final Type FOO_XML;
+	public static final Type GAMESSUK_PUNCH;
+	public static final Type GAMESSUK_PUNCH_XML;
+}}}
+{{{
+		FOO = new Type("chemical/x-foo", ObjectType.TEXT,
+		"foo");
+		FOO_XML = new Type("chemical/x-foo-xml", ObjectType.XML,
+		"foo.xml");
+		GAMESSUK_PUNCH = new Type("chemical/x-gamessuk-punch", ObjectType.TEXT,
+		"gamessuk.punch");
+		GAMESSUK_PUNCH_XML = new Type("chemical/x-gamessuk-punch-xml", ObjectType.XML,
+		"gamessuk.punch.xml");
+}}}
+{{{
+		typeList.add(FOO);
+		typeList.add(FOO_XML);
+		typeList.add(GAMESSUK_PUNCH);
+		typeList.add(GAMESSUK_PUNCH_XML);
+
+}}}
+
+Please try to keep the edits in alphabetical order!
+(The editing should probably be replaced by reflection and properties files at some stage}
+
+== Step 3 Foo2XMLConverter==
+
+{{{
+/**
+  Converters are subclassed from abstract converters and must implement the methods shown here
+*/
+public class GamessUKInput2XMLConverter extends AbstractCompchem2CMLConverter{
+	private static final Logger LOG = Logger.getLogger(GamessUKInput2XMLConverter.class);
+
+	public GamessUKInput2XMLConverter() {
+//this creates all the code-specific classes with namespaces, prefixes, dictionaryNames, etc.
+		this.abstractCommon = new GamessUSCommon();
+	}
+
+	public Type getInputType() {
+		return Type.GAMESSUK_INPUT;
+	}
+
+	public Type getOutputType() {
+		return Type.GAMESSUK_INPUT_XML;
+	}
+
+        /*
+        For legacy conversion the input is usually lines of text
+        The output is normally XML (A CMLElement)
+        */
+	public Element convertToXML(List<String> lines) {
+		legacyProcessor = new GamessUKInputProcessor();
+		CMLElement cmlElement = readAndProcess(lines);
+		return cmlElement;
+	}
+
+}
+}}}
+In general the creator only has to edit the name of the code consistently.
+
+==Step 4 FooProcessor==
+
+This reads the raw input lines and packs them into labelled blocks. It is completely dependent on the file syntax and structure.
+{{{
+public class GamessUKPunchProcessor extends LegacyProcessor {
+
+// GAMESS-UK keywords
+	private static final String ELEMENTS = "elements";
+	private static final String UNIT = "unit";
+	private static final String INDEX = "index";
+	private static final String RECORDS = "records";
+	private static final String BLOCK = "block";
+
+// this captures the blocks
+	List<AbstractBlock> blockList = new ArrayList<AbstractBlock>();
+	public GamessUKPunchProcessor() {
+
+	}
+
+        /*
+         reads a block and increments lineCount
+	 */
+	@Override
+	protected AbstractBlock readBlock(List<String> lines) {
+		String line = lines.get(lineCount).trim();
+		line = line.replaceAll("\\s*=\\s*", "=");	// remove ws round equals
+		if (!line.startsWith("block=")) {
+			throw new RuntimeException("expected block at line "+lineCount+"; found: "+line);
+		}
+		AbstractBlock block = createBlock(lines, line);
+		block.convertToRawCML();
+		return block;
+	}
+	/*
+        reads first line and extracts name of block
+        */
+	private GamessUKPunchBlock createBlock(List<String> lines, String line) {
+		GamessUKPunchBlock block = new GamessUKPunchBlock(blockContainer);
+		String[] tokens = line.split("\\s+");
+		Map<String, String> nvMap = createNVMap(tokens);
+		for (String name : nvMap.keySet()) {
+			String value = nvMap.get(name);
+			if (name.equals(BLOCK)) {
+				block.setBlockName(value);
+			} else if (name.equals(RECORDS)) {
+				block.records = Integer.parseInt(value);
+			} else if (name.equals(INDEX)) {
+				block.index = Integer.parseInt(value);
+			} else if (name.equals(UNIT)) {
+				block.unit = value;
+			} else if (name.equals(ELEMENTS)) {
+				block.elements = Integer.parseInt(value);
+			} else {
+				throw new RuntimeException("unknown keyword: "+name);
+			}
+		}
+		if (block.records == null) {
+			throw new RuntimeException("no records count given");
+		}
+		lineCount++;
+                // stores lines in block
+		for (int i = 0; i < block.records; i++) {
+			block.add(lines.get(lineCount++));
+		}
+		return block;
+	}
+
+	public static Map<String, String> createNVMap(String[] tokens) {
+		Map<String, String> nvMap = new HashMap<String, String>();
+		for (String token : tokens) {
+			String[] bits = token.split("=");
+			if (bits.length != 2) {
+				throw new RuntimeException("bad block heading "+token);
+			}
+			String name = bits[0];
+			String value = bits[1];
+			if (nvMap.containsKey(name)) {
+				throw new RuntimeException("Map already contains name: "+name);
+			}
+			nvMap.put(name, value);
+		}
+		return nvMap;
+	}
+
+	@Override
+	protected void preprocessBlocks() {
+		// not required
+	}
+}
+
+}}}
+
+==Step 5 FooBlock==
+{{{
+public class GamessUKPunchBlock extends AbstractBlock {
+
+	public static final Double AU_TO_ANGSTROM = 0.52917721;
+	Integer records;
+	Integer index;
+	String unit;
+	int elements;
+}}}
+must call superclass to register blockContainer
+{{{
+	public GamessUKPunchBlock(BlockContainer blockContainer) {
+		super(blockContainer);
+	}
+}}}
+mandatory call to add a line
+{{{
+	public void add(String s) {
+		lines.add(s);
+	}
+}}}
+The main logic. Called for each block in turn. Normally one method per block
+{{{
+	public void convertToRawCML() {
+		if (blockName.equals("fragment") ||
+				blockName.equals("fragment.sequence") ||
+				blockName.equals("data") ||
+			false) {
+			makeMarkerBlock();
+		} else if (
+				blockName.equals("coordinates") ||
+				blockName.equals("update_coordinates") ||
+				blockName.equals("normal_coordinates") ||
+				false) {
+			makeCoordinates();
+		} else if (blockName.equals("connectivity")) {
+			makeConnectivity();
+		} else if (
+				blockName.equals("grid_data") ||
+				blockName.equals("lowdin_ao_populations") ||
+				blockName.equals("lowdin_atom_populations") ||
+				blockName.equals("lowdin_atomic_charges") ||
+				blockName.equals("mulliken_ao_populations") ||
+				blockName.equals("mulliken_atom_populations") ||
+				blockName.equals("mulliken_atomic_charges") ||
+				blockName.equals("occupations") ||
+				blockName.equals("scf_energy") ||
+				blockName.equals("vibrational_frequency") ||
+
+			false) {
+			element = createDoubleArray(blockName);
+		} else if (
+				blockName.equals("grid_title") ||
+				blockName.equals("grid_axes") ||	// need an expert to decode
+				blockName.equals("grid_mapping") || // need an expert to decode
+			false) {
+			element = createScalarArray(blockName);
+		} else if (
+				blockName.equals("basis") ||
+				false) {
+			makeBasis();
+		} else if (
+				blockName.equals("vectors")) {
+				element = createDoubleMatrix(6, 11, blockName);
+		} else {
+			System.err.println("Unknown blockname: "+blockName);
+		}
+// postprocess
+		if (element != null) {
+			if (index != null) {
+// label block with dictRef
+				element.addAttribute(new Attribute(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX+":index", GamessUKPunch2XMLConverter.GAMESSUK_URI, ""+index));
+			}
+			String dictRef = DictRefAttribute.createValue(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX, blockName);
+			element.setAttribute("dictRef", dictRef);
+		} else {
+			System.err.println("null element: "+blockName);
+		}
+	}
+}}}
+Utility to read matrix (we'll provide more of these
+{{{
+	private CMLElement createDoubleMatrix(int fieldsPerLine, int charsPerField, String local) {
+		String dictRef = DictRefAttribute.createValue(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX, local);
+		if (records == 0) {
+			throw new RuntimeException(local+" expects multiple records");
+		}
+		if (elements == 0) {
+			throw new RuntimeException(local+" expects multiple elements");
+		}
+		int cols = elements;
+		int linesPerRow = (cols-1)/fieldsPerLine+1;
+		int rows = records/linesPerRow;
+		int row = 0;
+		int col = 0;
+		double[][] mat = new double[rows][cols];
+		int fieldsLeft = cols;
+		mat[row] = new double[cols];
+		for (int irecord = 0; irecord < records; irecord++) {
+			String line = lines.get(irecord);
+			double[] fieldsFound = getDoubles(line, fieldsPerLine, fieldsLeft, charsPerField);
+			fieldsLeft -= fieldsFound.length;
+			System.arraycopy(fieldsFound, 0, mat[row], col, fieldsFound.length);
+			col += fieldsFound.length;
+			if (fieldsLeft <= 0 && irecord < records-1) {
+				fieldsLeft = cols;
+				mat[++row] = new double[cols];
+				col = 0;
+			}
+		}
+		CMLMatrix matrix = new CMLMatrix(mat);
+		matrix.setDictRef(dictRef);
+		return matrix;
+	}
+}}}
+more utility
+{{{
+	private double[] getDoubles(String line, int fieldsPerLine, int fieldsLeft, int charsPerField) {
+		int fieldsToRead = Math.min(fieldsPerLine, fieldsLeft);
+		if (fieldsToRead * charsPerField > line.length()) {
+			throw new RuntimeException("matrix: line too short :"+line+":");
+		}
+		double[] fields = new double[fieldsToRead];
+		int start = 0;
+		int end = start+charsPerField;
+		for (int i = 0; i < fieldsToRead; i++) {
+			fields[i] = new Double(line.substring(start, end));
+			start += charsPerField;
+			end += charsPerField;
+		}
+		return fields;
+	}
+}}}
+make basis set
+{{{
+	private void makeBasis() {
+		element = new CMLBasisSet();
+		for (int i = 0; i < records; i++) {
+			String line = lines.get(i);
+			String elementType = Util.capitalise(line.substring(0, 2)).trim();
+			int i1 = Integer.parseInt(line.substring(2, 12).trim());
+			String s2 = line.substring(12, 15).trim();
+			int i3 = Integer.parseInt(line.substring(15, 19).trim());
+			int i4 = Integer.parseInt(line.substring(19, 23).trim());
+			double f5 = new Double(line.substring(24, 39).trim());
+			double f6 = new Double(line.substring(39, 54).trim());
+			CMLAtomicBasisFunction abf = new CMLAtomicBasisFunction();
+			abf.addAttribute(new Attribute(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX+":i1", GamessUKPunch2XMLConverter.GAMESSUK_URI, ""+i1));
+			abf.addAttribute(new Attribute(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX+":s2", GamessUKPunch2XMLConverter.GAMESSUK_URI, ""+s2));
+			abf.addAttribute(new Attribute(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX+":i3", GamessUKPunch2XMLConverter.GAMESSUK_URI, ""+i3));
+			abf.addAttribute(new Attribute(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX+":i4", GamessUKPunch2XMLConverter.GAMESSUK_URI, ""+i4));
+			abf.addAttribute(new Attribute(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX+":f5", GamessUKPunch2XMLConverter.GAMESSUK_URI, ""+f5));
+			abf.addAttribute(new Attribute(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX+":f6", GamessUKPunch2XMLConverter.GAMESSUK_URI, ""+f6));
+			((CMLBasisSet)element).addAtomicBasisFunction(abf);
+		}
+	}
+}}}
+utility
+{{{
+
+	private CMLArray createDoubleArray(String local) {
+		String dictRef = DictRefAttribute.createValue(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX, local);
+		if (records == 0) {
+			throw new RuntimeException(local+" expects multiple records");
+		}
+		double[] arr = new double[records];
+		for (int i = 0; i < records; i++) {
+			arr[i] = new Double(lines.get(i));
+		}
+		CMLArray array = new CMLArray(arr);
+		array.setDictRef(dictRef);
+		return array;
+	}
+}}}
+utility to create array
+{{{
+	private CMLArray createScalarArray(String local) {
+		String dictRef = DictRefAttribute.createValue(GamessUKPunch2XMLConverter.GAMESSUK_PREFIX, local);
+		if (records == 0) {
+			throw new RuntimeException(local+" expects multiple records");
+		}
+		String[] arr = new String[records];
+		for (int i = 0; i < records; i++) {
+			arr[i] = lines.get(i);
+		}
+		CMLArray array = new CMLArray(arr, CMLConstants.S_PIPE);
+		array.setDictRef(dictRef);
+		return array;
+	}
+}}}
+create bond connectivity
+{{{
+	private void makeConnectivity() {
+		if (records == 0) {
+			throw new RuntimeException("Connectivity expect multiple records");
+		}
+		CMLBondArray bondArray = new CMLBondArray();
+		for (int i = 0; i < records; i++) {
+			String a1 = "a"+lines.get(i).substring(0,5).trim();
+			String a2 = "a"+lines.get(i).substring(5,10).trim();
+			CMLBond bond = new CMLBond();
+			bond.setAtomRefs2(a1+" "+a2);
+			bond.setId(a1+CMLConstants.S_UNDER+a2);
+			Element bondElement = bond;	// to avoid type checking in CMLXOM
+			bondArray.appendChild(bondElement);
+		}
+		element = bondArray;
+	}
+}}}
+create atoms
+{{{
+	private void makeCoordinates() {
+		// don't know whether it's formatted - guess so
+		Pattern pattern = Pattern.compile("( [a-z\\s][a-z])\\s{8}(\\s+\\-?\\d*\\.\\d{7})(\\s+\\-?\\d*\\.\\d{7})(\\s+\\-?\\d*\\.\\d{7})");
+		if (records == 0) {
+			throw new RuntimeException("Coordinates expect multiple records");
+		}
+		Double conversion = AU_TO_ANGSTROM;
+		if (unit == null) {
+			conversion = AU_TO_ANGSTROM;
+		} else if ("au".equals(unit)) {
+			conversion = AU_TO_ANGSTROM;
+		} else {
+			throw new RuntimeException("Coordinates unknown units: "+unit);
+		}
+		CMLAtomArray atomArray = new CMLAtomArray();
+		for (int i = 0; i < records; i++) {
+			Matcher matcher = pattern.matcher(lines.get(i));
+			if (!matcher.matches()) {
+				throw new RuntimeException("coordinate: cannot parse: "+lines.get(i));
+			}
+			if (matcher.groupCount() != 4) {
+				throw new RuntimeException("coordinate: expected 4 fields: "+lines.get(i));
+			}
+			CMLAtom atom = new CMLAtom();
+			atom.setId("a"+(i+1));
+			String elementType = Util.capitalise(matcher.group(1).trim());
+			atom.setElementType(elementType);
+			atom.setX3(new Double(matcher.group(2))*conversion);
+			atom.setY3(new Double(matcher.group(3))*conversion);
+			atom.setZ3(new Double(matcher.group(4))*conversion);
+			atomArray.addAtom(atom);
+		}
+		//atomArray.debug("AAA");
+		element = atomArray;
+	}
+}}}
+{{{
+	private void makeMarkerBlock() {
+		// block=fragment records=0
+		if (records > 0) {
+			throw new RuntimeException("Cannot process multiple records");
+		}
+		element = new CMLModule();
+		((CMLModule) element).setTitle(blockName);
+	}
+
+}
+
+}}}

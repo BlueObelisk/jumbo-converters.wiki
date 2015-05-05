@@ -1,0 +1,134 @@
+'''WARNING''': I believe this to be old now. It should be modified or maybe eliminated.
+
+----
+
+The chunk output from Gaussian depends on the version, the machine and the keywords. Gaussian uses "links" as its top-level module structure. If the keyword {{{#p}}} is used we should get information about when the program enters and leaves links: Typical messages (with exit and entry bold):
+
+'''{{{ Entering Gaussian System, Link 0=g03}}}'''{{{
+ Input=./(CH3)3SiOH.gau
+ Output=./(CH3)3SiOH.log
+ Initial command:}}}
+'''{{{ /opt//g03/l1.exe /scratch/Gau-20775.inp -scrdir=/scratch/}}}'''
+{{{ Entering Link 1 = /opt//g03/l1.exe PID=     20794.
+
+ Copyright (c) 1988,1990,1992,1993,1995,1998,2003,2004,2007, Gaussian, Inc.
+                  All Rights Reserved.
+
+... initial material
+
+              Baa     0.0000     0.000     0.000     0.000  0.7207  0.5860  0.3705
+    15 H(1)   Bbb     0.0000     0.000     0.000     0.000 -0.4887  0.8085 -0.3280
+              Bcc     0.0000     0.000     0.000     0.000 -0.4917  0.0553  0.8690
+
+
+ ---------------------------------------------------------------------------------
+
+ PrsmSu:  requested number of processors reduced to:   6 ShMem   1 Linda.
+ No NMR shielding tensors so no spin-rotation constants.
+}}}'''{{{ Leave Link  601 at Thu Apr 16 14:59:57 2009, MaxMem=    6291456 cpu:       9.8}}}'''{{{
+}}}'''{{{ (Enter /opt//g03/l701.exe)}}}'''{{{
+ Compute integral second derivatives.
+ ... and contract with generalized density number  0.
+ PrsmSu:  requested number of processors reduced to:   6 ShMem   1 Linda.
+}}}'''{{{ Leave Link  701 at Thu Apr 16 14:59:58 2009, MaxMem=    6291456 cpu:       2.7}}}'''{{{
+}}}'''{{{ (Enter /opt//g03/l702.exe)}}}'''{{{
+ L702 exits ... SP integral derivatives will be done elsewhere.
+}}}'''{{{ Leave Link  702 at Thu Apr 16 14:59:58 2009, MaxMem=    6291456 cpu:       0.0}}}'''{{{
+}}}'''{{{ (Enter /opt//g03/l703.exe)}}}'''{{{
+ Compute integral second derivatives, UseDBF=F.
+ Integral derivatives from FoFDir, PRISM(SPDF).
+ Symmetry not used in FoFDir.
+ MinBra= 0 MaxBra= 2 Meth= 1.
+ IRaf=       0 NMat=   1 IRICut=       1 DoRegI=T DoRafI=F ISym2E= 0 JSym2E=0.
+ PrsmSu:  requested number of processors reduced to:   1 ShMem   1 Linda.
+ CalDSu:  requested number of processors reduced to:   3 ShMem   1 Linda.
+}}}'''{{{ Leave Link  703 at Thu Apr 16 15:10:38 2009, MaxMem=    6291456 cpu:    2481.1}}}'''{{{
+}}}'''{{{ (Enter /opt//g03/l716.exe)}}}'''{{{
+ Dipole        =-5.06459489D-01-1.66894658D-05-2.95864885D-01
+ Polarizability= 6.75957370D+01 3.88886787D-05 6.70327063D+01
+                 1.01014530D-01 3.06698300D-04 6.13903673D+01
+ Full mass-weighted force constant matrix:
+ Low frequencies ---   -5.0115   -0.0010    0.0023    0.0028    1.3270    5.2270
+}}}
+The entry and leave messages are balanced except for the start (where enter l601 seems to have got missed) and the structure is messy.
+
+The chunked output (which will be further cleaned and tidied) looks like:
+{{{
+<?xml version="1.0" encoding="UTF-8"?>
+<cml xmlns="http://www.xml-cml.org/schema">
+<scalar dataType="xsd:string"> Entering Gaussian System, Link 0=g03
+ Input=./(CH3)3SiOH.gau
+ Output=./(CH3)3SiOH.log
+ Initial command:
+ /opt//g03/l1.exe /scratch/Gau-20775.inp -scrdir=/scratch/
+</scalar>
+<scalar mark="enterLink" line=" Entering Link 1 = /opt//g03/l1.exe PID=     20794." group1="1" dataType="xsd:string"> Entering Link 1 = /opt//g03/l1.exe PID=     20794.
+
+ Copyright (c) 1988,1990,1992,1993,1995,1998,2003,2004,2007, Gaussian, Inc.
+                  All Rights Reserved.
+
+[...]
+ ---------------------------------------------------------------------------------
+
+ PrsmSu:  requested number of processors reduced to:   6 ShMem   1 Linda.
+ No NMR shielding tensors so no spin-rotation constants.
+</scalar>
+<scalar mark="leaveLink" line=" Leave Link  601 at Thu Apr 16 14:59:57 2009, MaxMem=    6291456 cpu:       9.8" group1="601" dataType="xsd:string"> Leave Link  601 at Thu Apr 16 14:59:57 2009, MaxMem=    6291456 cpu:       9.8
+</scalar>
+<scalar mark="enterLink" line=" (Enter /opt//g03/l701.exe)" group1="701" dataType="xsd:string"> (Enter /opt//g03/l701.exe)
+ Compute integral second derivatives.
+ ... and contract with generalized density number  0.
+ PrsmSu:  requested number of processors reduced to:   6 ShMem   1 Linda.
+</scalar>
+<scalar mark="enterLink" line=" (Enter /opt//g03/l702.exe)" group1="702" dataType="xsd:string"> (Enter /opt//g03/l702.exe)
+ L702 exits ... SP integral derivatives will be done elsewhere.
+</scalar>
+<scalar mark="enterLink" line=" (Enter /opt//g03/l703.exe)" group1="703" dataType="xsd:string"> (Enter /opt//g03/l703.exe)
+ Compute integral second derivatives, UseDBF=F.
+ Integral derivatives from FoFDir, PRISM(SPDF).
+ Symmetry not used in FoFDir.
+ MinBra= 0 MaxBra= 2 Meth= 1.
+ IRaf=       0 NMat=   1 IRICut=       1 DoRegI=T DoRafI=F ISym2E= 0 JSym2E=0.
+ PrsmSu:  requested number of processors reduced to:   1 ShMem   1 Linda.
+ CalDSu:  requested number of processors reduced to:   3 ShMem   1 Linda.
+</scalar>
+<scalar mark="enterLink" line=" (Enter /opt//g03/l716.exe)" group1="716" dataType="xsd:string"> (Enter /opt//g03/l716.exe)
+ Dipole        =-5.06459489D-01-1.66894658D-05-2.95864885D-01
+ Polarizability= 6.75957370D+01 3.88886787D-05 6.70327063D+01
+                 1.01014530D-01 3.06698300D-04 6.13903673D+01
+[...]
+</scalar>
+</cml>
+}}}
+Note that the leaveLink has been deleted and that each module retains the original formatting so it can be directly parsed
+
+======
+
+Gaussian also has an overall summary of the structure (in some versions only) like [NOT the job above]:
+{{{
+ ----------------------------------------------------------------------
+ #p uB971/6-311+G(d,p) opt=(Tight, NewEstmFC, MaxCyc = 200) freq #GFInp
+ ut Population=Regular #Integral(Grid=UltraFine) Guess=Mix NoSymmetry
+ ----------------------------------------------------------------------
+ 1/6=200,7=10,10=7,14=-1,18=20,26=3,38=1/1,3;
+ 2/9=110,15=1,17=6,18=5,40=1/2;
+ 3/5=4,6=6,7=111,11=2,16=1,24=10,25=1,30=1,74=-20,75=5/1,2,3;
+ 4/7=2,9=2,13=1/1;
+ 5/5=2,38=5/2;
+ 6/28=1/1;
+ 7/29=1,30=1/1,2,3,16;
+ 1/6=200,10=7,14=-1,18=20/3(3);
+ 2/9=110,15=1/2;
+ 6/19=2,28=1/1;
+ 99//99;
+ 2/9=110,15=1/2;
+ 3/5=4,6=6,7=111,11=2,16=1,25=1,30=1,74=-20,75=5/1,2,3;
+ 4/5=5,7=2,9=2,16=3/1;
+ 5/5=2,38=5/2;
+ 7/30=1/1,2,3,16;
+ 1/6=200,14=-1,18=20/3(-5);
+ 2/9=110,15=1/2;
+ 6/19=2,28=1/1;
+ 99/9=1/99;
+}}}
+which can be parsed to indicate which links and which options are used. We may add this later

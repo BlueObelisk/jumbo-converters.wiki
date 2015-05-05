@@ -1,0 +1,7 @@
+'''NMR-related topics'''
+
+[[File(BrukerJCAMPdata.tar)]]
+
+[[File(BrukerTopspindata.tar)]]
+
+[[File(VarianNMRdata.tar.zip)]] (too large to upload as an unzipped .tar)

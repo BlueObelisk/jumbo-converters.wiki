@@ -1,0 +1,108 @@
+ * Lensfield2 builds consist if a series of 'source' and 'build' steps. Source steps introduce filesets into the build system, while build steps process existing filesets, generating new filesets as a result.
+ * Source and build steps require a unique identifier, that is used to name the filesets they generate.
+
+==Source declarations==
+
+Source declarations take the form:
+{{{
+(source <id> <glob>)
+}}}
+where:
+ <id> is the name of the resulting fileset
+ <glob> is the pattern specifying which files to include
+e.g.
+{{{
+(source files **/*.xyz)
+}}}
+This finds all files with the extension 'xyz', and assigns them to a file set named 'files'.
+
+==Build declarations==
+
+Build declarations take the form:
+{{{
+(build <id> <class-name> <arg>*)
+}}}
+where:
+  <id>         is the name to be given to the resulting fileset
+  <class-name> is the name of the class that carries out the process. If you wish Lensfield2 to invoke a method named other than 'run', then you can append it to the class-name, separated by a '/', e.g. com.example.legacytools.Copier/copy
+  <arg>        is one of...
+{{{
+      :input   name? fileset-name
+      :output  name? glob
+      :param   name  value
+      :depends groupId:artifactId:version
+}}}
+
+ * If a build step has more than one input, or more than one output, then the input/output's names must be specified, but if there is only a single input or output then the name may be omitted.
+ * Parameter names must always be specified.
+ * In addition to dependencies for specific build steps, global dependencies applying to all build steps can be specified:
+{{{
+(depends <groupId:artifactId:version>*)
+}}}
+ * In the case of a conflict, dependencies assigned to a build step take priority over global dependencies (they are placed earlier in the classpath).
+
+==Examples==
+
+{{{(depends
+    org.lensfield.testing:lensfield2-testops1:0.1-SNAPSHOT)
+
+; Define source files (each file *.n contains a number)
+(source
+    files       **/*.n)
+
+; Calculate the double of the number in each file (1:1 conversion)
+(build
+    doubles     org.lensfield.testing.ops.number.Doubler
+    :input      files
+    :output     **/*.x2)
+
+; Calculate the square of the number in each file (1:1 conversion)
+(build
+    doubles     org.lensfield.testing.ops.number.Squarer
+    :input      files
+    :output     **/*.sq)
+
+; Calculate the sum of the doubles (n:1 conversion)
+(build
+    sum-x2      org.lensfield.testing.ops.number.Summer
+    :input      doubles
+    :output     sum-x2.txt)
+
+; Calculate the sum of the squares (n:1 conversion)
+(build
+    sum-sq      org.lensfield.testing.ops.number.Summer
+    :input      squares
+    :output     sum-sq.txt)
+}}}
+
+{{{
+; Build file taking all files **/*.n, and copying each to **/*.nn
+; Illustrates use of Lensfield2 'unaware' routines
+
+(source
+    files       **/*.n)
+
+(build
+    copies      org.apache.commons.io.IOUtils/copy
+    :input      files
+    :output     **/*.nn
+    :depends    commons-io:commons-io:1.4)
+}}}
+
+{{{
+; Splits a text file line-by-line
+; Illustates 1:n conversion
+; Note: {%i} in output glob is a special parameter for MultiStreamOutputs
+;       containing the number (1,2,3...) of the stream created.
+
+(depends
+    org.lensfield.testing:lensfield2-testops1:0.1-SNAPSHOT)
+
+(source
+    files       input/*.txt)
+
+(build
+    split-files org.lensfield.testing.ops.file.Splitter
+    :input      files
+    :output     output/*-{%i}.txt)
+}}}

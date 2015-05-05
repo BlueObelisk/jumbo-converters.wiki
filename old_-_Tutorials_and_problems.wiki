@@ -1,0 +1,819 @@
+= Lensfield-JUMBO tutorial 1 =
+
+==Installation==
+
+Notes from Sam 20101012:
+
+I've just got lensfield running on a clean linux box (one that hasn't ever seen lensfield2 before) using the following sequence of commands:
+{{{
+hg clone http://bitbucket.org/petermr/lensfieldjumbo
+cd lensfieldjumbo/
+unzip lensfield-0.1.1.zip
+dos2unix lensfield2-0.1.1/bin/lf
+chmod u+x lensfield2-0.1.1/bin/lf
+export JAVA_HOME=/usr/lib/jvm/java-6-sun
+export PATH=$PATH:$HOME/lensfieldjumbo/lensfield2-0.1.1/bin
+lf --update
+cd examples/gau/
+lf gaussianArchive2Cml.lf
+}}}
+
+It sounds like LF_HOME may not be set correctly; you shouldn't need to set it at all, but if you do decide to then it needs to point to the directory created when you unzip lensfield2-0.1.1.zip.
+
+If I were to set LF_HOME, I would do:
+{{{
+export LF_HOME=$HOME/lensfieldjumbo/lensfield2-0.1.1
+}}}
+
+See also [http://quixote.wikispot.org/Tutorials_and_problems#PabloMac] if you use a Mac.
+
+==What we are going to do==
+
+Through Lensfield2 implementation for JUMBO [http://bitbucket.org/petermr/lensfieldjumbo http://bitbucket.org/petermr/lensfieldjumbo], we'll start with a Gaussian archive example:
+
+In this case, we have
+{{{
+lensfieldjumbo/
+   examples/
+       gau
+           a/
+              a.gau
+              a1/
+                 C2H5.gau
+              b/
+                 nh2.gau
+}}}
+
+Lensfield2 can convert these to
+{{{
+lensfieldjumbo/
+   examples/
+      gau/
+          a/
+             a.cml
+             a1/
+                C2H5.cml
+             b/
+                nh2.cml
+}}}
+by using a converter from *.gau to *.cml
+
+==Steps==
+
+ * First you need to be sure that the basic components in [http://quixote.wikispot.org/Tutorials_and_problems#First] are properly installed on your system, and also you need to have ["JUMBO-Converters"] installed (see [http://quixote.wikispot.org/Tutorials_and_problems#JUMBO1] for instructions on how to do so.
+ * Then you install Lensfield-JUMBO as described above
+ * Go to the example directory:
+{{{
+cd lensfieldjumbo/examples/gau
+}}}
+ * The build file {{{gaussianArchive2Cml.lf}}} contains
+{{{
+; Build file taking all files **/*.gau, and transforming all to **/*.cml
+; Illustrates use of Lensfield2 'unaware' routines
+
+(source
+    files       **/*.gau)
+
+(build
+    cml      org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter/convert
+    :input      files
+    :output     **/*.cml
+    :depends    cml:jumbo-converters-compchem:0.3-SNAPSHOT)
+
+}}}
+
+----
+
+Notes:
+ * The {{{source}}} directive identifies ("globs") all files in and below the current directory of the form {{{*.gau}}}.  This can go as deep as you like - you could, in principle, traverse your whole machine.
+ * The {{{build}}} directive creates a corresponding set of globbed output files. (There are clever things that can be done with globbing, but for now we note that it creates a sibling *.cml file for each *.gau.)
+ * The {{{ org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter/convert}}} indicates the class/method to use. Because we have created a standard interface {{{convert}}} for all converters you don't need to worry about what is happening. [If you are worried, convert takes an InStream and converts it to an OutStream and there is still a bit of magic involved.]
+ * {{{input}}} indicates to use the files glob as input
+ * {{{output}}} indicates to gllob the output as *.cml
+ * The build step depends on the jumbo-converters-compchem maven project. If any code in this is changed, this step (and all downstream steps) will be re-run. Note also that if any *.gau are changed or their generation process is changed (e.g. a new version of the code) then this step will also be triggered.
+
+----
+
+ * Run lensfield with the command:
+{{{
+lf gaussianArchive2Cml.lf
+}}}
+which should give an output something like:
+{{{
+D:\workspace\lensfieldjumbo\examples\gau>lf gaussianArchive2Cml.lf
+Lensfield2 (0.1.1)
+----------------------------------------
+[INFO]  Checking build steps
+[INFO]  Resolving build order
+[DEBUG]  - files
+[DEBUG]  - cml
+[INFO]  Resolving dependencies
+[DEBUG] Resolving global dependencies
+[DEBUG] Resolving dependencies for: cml
+[INFO]  Initialising workspace
+[INFO]  Previous build log not found
+[INFO]  Starting build log
+[INFO]  Processing source: files
+[DEBUG] (files) adding a/a.gau
+[DEBUG] (files) adding a/a1/C2H5.gau
+[DEBUG] (files) adding b/nh2.gau
+[INFO]  Processing build step: cml
+LOADING CLASS: org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter
+----------
+[DEBUG] (cml) reading a/a.gau
+**/*.cml        <0>/<1>.cml     {*=a, **=a/}
+[DEBUG] (cml) writing a/a.cml
+[DEBUG] (cml) reading a/a1/C2H5.gau
+**/*.cml        <0>/<1>.cml     {*=C2H5, **=a/a1/}
+[DEBUG] (cml) writing a/a1/C2H5.cml
+[DEBUG] (cml) reading b/nh2.gau
+**/*.cml        <0>/<1>.cml     {*=nh2, **=b/}
+[DEBUG] (cml) writing b/nh2.cml
+----------------------------------------
+BUILD COMPLETE
+}}}
+
+Notice the debug info - which is well worth it at this stage.
+
+ * Rerun the command
+{{{
+lf gaussianArchive2Cml.lf
+}}}
+
+You should now get:
+{{{
+D:\workspace\lensfieldjumbo\examples\gau>lf gaussianArchive2Cml.lf
+Lensfield2 (0.1.1)
+----------------------------------------
+[INFO]  Checking build steps
+[INFO]  Resolving build order
+[DEBUG]  - files
+[DEBUG]  - cml
+[INFO]  Resolving dependencies
+[DEBUG] Resolving global dependencies
+[DEBUG] Resolving dependencies for: cml
+[INFO]  Initialising workspace
+[INFO]  Loading last build log
+INFO  org.lensfield.log.BuildStateReader - Reading task: cml / org.xmlcml.cml.co
+nverters.compchem.gaussian.GaussianArchive2CMLConverter/convert
+[INFO]  Comparing tasks to previous state
+[DEBUG] Task files: up-to-date
+[DEBUG] Task cml: up-to-date
+[INFO]  Starting build log
+[INFO]  Processing source: files
+[DEBUG] (files) adding a/a.gau
+[DEBUG] (files) adding a/a1/C2H5.gau
+[DEBUG] (files) adding b/nh2.gau
+[INFO]  Processing build step: cml
+LOADING CLASS: org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter
+----------
+----------------------------------------
+BUILD COMPLETE
+}}}
+
+Nothing happened! Which is what we expected since all dependencies are up-to-date.
+
+ * Now try cleaning the directory:
+{{{
+lf gaussianArchive2Cml.lf clean
+}}}
+which gives
+{{{
+D:\workspace\lensfieldjumbo\examples\gau>lf gaussianArchive2Cml.lf clean
+Lensfield2 (0.1.1)
+----------------------------------------
+[INFO]  Checking build steps
+[INFO]  Resolving build order
+[DEBUG]  - files
+[DEBUG]  - cml
+[INFO]  Resolving dependencies
+[DEBUG] Resolving global dependencies
+[DEBUG] Resolving dependencies for: cml
+[INFO]  Initialising workspace
+[INFO]  Loading last build log
+INFO  org.lensfield.log.BuildStateReader - Reading task: cml / org.xmlcml.cml.co
+nverters.compchem.gaussian.GaussianArchive2CMLConverter/convert
+deleting a/a.cml
+deleting a/a1/C2H5.cml
+deleting b/nh2.cml
+----------------------------------------
+BUILD COMPLETE
+}}}
+
+This cleans ALL the files you have created.
+
+ * Now run the build again:
+{{{
+lf gaussianArchive2Cml.lf
+}}}
+
+ * There is a similar file in {{{examples/gamessuk}}}. See if it works for you...
+
+==Additional notes ==
+
+Sam:
+
+The most recent lensfield code on bitbucket is in the midst of some major refactoring, and is currently unstable.  If you wish to compile lensfield yourself then you should use the tagged version:
+{{{
+hg update lensfield2-0.1.1
+mvn install
+}}}
+To create the distributed zip, you then do something like (I can't remember exactly off the top of my head):
+{{{
+cd lensfield2-launcher/
+mvn -Pdist package
+}}}
+And a .zip and .tar.gz will be generated in the target/ directory.
+
+= Tutorial 1 =
+
+This uses Pablo's data on conformations of an amino acid carried out at different levels of theory.
+
+Pablo's data are at ["Pablo Echenique's dataset"]. There are about 80,000 calculations and we'll just select one:
+
+[http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G/ http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/]
+
+This directory contains about 400 files:
+
+Index of /files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G:
+
+{{{
+    [ICO]	Name	                     Last modified	    Size	Description
+    [DIR]	Parent Directory 	 	-
+    [TXT]	MP2_6-31G.gaudir 	14-Nov-2006 18:00 	812
+    [ ]	        f-15_p-15.com 	        14-Nov-2006 17:59 	2.7K
+    [TXT]	f-15_p-15.log 	        14-Nov-2006 17:59 	308K
+    [ ]	        f-15_p-45.com 	        14-Nov-2006 17:59 	2.7K
+}}}
+
+We are going to download all of these. Note that we don't know what these files are:
+
+==*.com==
+
+The files look like
+{{{
+%Mem=900MB
+# MP2/6-31G 5D 7F SCF=(Conver=10) Opt=Z-matrix IOp(1/7=100)
+# TrackIO GFInput MaxDisk=16GB
+
+HCO-L-Ala-NH2
+
+0 1
+H1
+C2         1 rC2H1
+N3         2 rN3C2             1 aN3C2H1
+O4         2 rO4C2             3 aO4C2N3                 1 pO4C2N3H1
+C5         3 rC5N3             2 aC5N3C2                 1 dC5N3C2H1
+H6         3 rH6N3             2 aH6N3C2                 5 pH6N3C2C5
+C7         5 rC7C5             3 aC7C5N3                 2 dC7C5N3C2
+C8         5 rC8C5             3 aC8C5N3                 7 pC8C5N3C7
+H9         5 rH9C5             3 aH9C5N3                 7 pH9C5N3C7
+H10        8 rH10C8            5 aH10C8C5                3 dH10C8C5N3
+H11        8 rH11C8            5 aH11C8C5               10 pH11C8C5H10
+H12        8 rH12C8            5 aH12C8C5               10 pH12C8C5H10
+N13        7 rN13C7            5 aN13C7C5                3 dN13C7C5N3
+O14        7 rO14C7            5 aO14C7C5               13 pO14C7C5N13
+H15       13 rH15N13           7 aH15N13C7               5 dH15N13C7C5
+H16       13 rH16N13           7 aH16N13C7              15 pH16N13C7H15
+
+rC2H1         1.0819434086
+rN3C2         1.3463334572
+rO4C2         1.2244285795
+rC5N3         1.4690094341
+rH6N3         0.9940974552
+rC7C5         1.5281685813
+rC8C5         1.5370037278
+rH9C5         1.0809255007
+rH10C8        1.0818260185
+rH11C8        1.0812000437
+rH12C8        1.0846021652
+rN13C7        1.3487510437
+rO14C7        1.2279060432
+rH15N13       0.9940040217
+rH16N13       0.9909468483
+aN3C2H1             112.8266095393
+aO4C2N3             126.5902798420
+aC5N3C2             131.5286894527
+aH6N3C2             115.2512802033
+aC7C5N3             119.7331389839
+aC8C5N3             108.7266305798
+aH9C5N3             107.7845470102
+aH10C8C5            110.6689397855
+aH11C8C5            109.9053032904
+aH12C8C5            110.3859565989
+aN13C7C5            120.3869247022
+aO14C7C5            116.5075495530
+aH15N13C7           116.2605676270
+aH16N13C7           120.8793437091
+pO4C2N3H1                 -179.2287800098
+dC5N3C2H1                 -176.1641654524
+pH6N3C2C5                  176.8196392756
+pC8C5N3C7                 -124.4071370524
+pH9C5N3C7                  117.6633560816
+dH10C8C5N3                  64.2311687845
+pH11C8C5H10                120.4822693902
+pH12C8C5H10               -120.4902288186
+pO14C7C5N13               -169.7584438450
+dH15N13C7C5               -173.3906653509
+pH16N13C7H15              -151.4709457677
+
+dC7C5N3C2                  -15.0000000000
+dN13C7C5N3                 -45.0000000000
+}}}
+
+I am assuming this is the input for the calculation. Note that "*.com" is interpreted as a system-specific file on Windows. We shall run up against these generic suffixes and will need to find out by reading the files.
+
+==*.gaudir==
+
+The *.gaudir look like:
+{{{
+MOLECULE          HCO-L-Ala-NH2            ! No spaces in the name
+N_ATOMS           16
+CHARGE            0
+SPIN              1
+MEMORY            900                      ! In megabytes
+DISK              16                       ! In gigabytes
+CALCULATION_TYPE  Opt                      ! Same notation as Gaussian03
+COORDS_OPT        ZMAT                     ! (REDUNDANT,ZMAT)
+THEORY_METHOD     MP2                      ! Idem
+BASIS_SET         6-31G                    ! Idem, basis set or .gbs file
+CART_OR_SPHER     SPHER                    ! (CART,SPHER)
+SFC_TIGHT         10                       ! (NO,YES,INTEGER)
+OPT_TIGHT         100                      ! (NO,YES,INTEGER)
+FIXED_INTERNALS:
+PPAL_DIHEDRAL     7,5,3,2                99.9999999999
+PPAL_DIHEDRAL     13,7,5,3               99.9999999999
+}}}
+
+This is a format by Pablo used by some inhouse scripts, nothing needs to be done with it.
+
+==*.log==
+
+This is the standard Gaussian output file. We shall convert part of it to CML.
+
+==Downloading the files==
+
+ * You need to have installed everything in:
+   1. [http://quixote.wikispot.org/Tutorials_and_problems#First First of all]
+   1. [http://quixote.wikispot.org/Tutorials_and_problems#JUMBO1 JUMBO-Converters tutorial 1]
+   1. [http://quixote.wikispot.org/Tutorials_and_problems#Lensfield1 Lensfield-JUMBO tutorial 1]
+
+
+''Note (Jorge): I did the {{{mvn install}}} in my Linux machine. If I didn't, I would get the following error when executing the download command in a later step''
+{{{[ERROR] BUILD ERROR
+[INFO] ------------------------------------------------------------------------
+[INFO] An exception occured while executing the Java class. org.xmlcml.cml.rest.Client}}}
+
+''Note (Jorge): This is the {{{mvn install}}} command, in my Linux machine, that makes the rest of the tutorial to run smoothly''
+Using the same shell environment as the one used when installing Lensfield (JAVA_HOME, PATH with Lensfield on it), run:
+
+''Note (Marcus): You will need to set JAVA_HOME on the Mac - export JAVA_HOME=/System/Library/Frameworks/JavaVM.framework/Home''
+
+{{{$ mvn install}}}
+
+Then, go to the {{{examples/pablo/homolevel/MP2/6-31G/}}} directory (you can skip the following creation step, since this directory already exists). Then go on with the next steps.
+
+''Note (Jorge): The rest of the tutorial goes on as before.''
+
+
+Let's make an output directory:
+{{{ examples/pablo/homolevel/MP2/6-31G/}}}
+as this will allow us to create a complete subtree if required
+
+{{{ cd d:\workspace\lensfieldjumbo\examples\pablo\homolevel\MP2\6-31G }}}
+
+Then issue the command (I have formatted the args and you amy have to reconcatenate them)
+
+{{{
+d:\workspace\lensfieldjumbo\examples\pablo\homolevel\MP2\6-31G>
+mvn
+-f d:\workspace\lensfieldjumbo\pom.xml
+exec:java -Dexec.mainClass=org.xmlcml.cml.rest.Client
+-Dexec.args="-download -url http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G/
+-dir ."
+}}}
+
+And you should get:
+{{{
+[INFO] Scanning for projects...
+[INFO] Searching repository for plugin with prefix: 'exec'.
+[INFO] ------------------------------------------------------------------------
+[INFO] Building Unnamed - wwmm:lensfield-jumbo:jar:0.0.1
+[INFO]    task-segment: [exec:java]
+[INFO] ------------------------------------------------------------------------
+[INFO] Preparing exec:java
+[INFO] No goals needed for project - skipping
+[INFO] [exec:java {execution: default-cli}]
+args: 5
+0    [org.xmlcml.cml.rest.Client.main()] INFO  org.xmlcml.cml.rest.Client  -
+downloading url http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G/ to directory .
+>> http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G/
+org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G//MP2_6-31G.gaudir
+http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G//f-15_p-15.com
+http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G//f-15_p-15.log
+http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G//f-15_p-45.com
+...
+and many more lines... then ...
+
+>> http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G//MP2_6-31G.gaudir
+16-Oct-2010 14:34:25 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+>> http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G//f-15_p-15.com
+16-Oct-2010 14:34:26 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+>> http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G//f-15_p-15.log
+16-Oct-2010 14:34:26 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+16-Oct-2010 14:34:27 org.restlet.engine.http.connector.HttpClientHelper stop
+...
+and finishing...
+{{{
+16-Oct-2010 14:38:07 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+made .\MP2_6-31G.gaudir
+16-Oct-2010 14:38:07 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+made .\f-15_p-15.com
+16-Oct-2010 14:38:08 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+made .\f-15_p-15.log
+16-Oct-2010 14:38:09 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+made .\f-15_p-45.com
+}}}
+
+There should then be about 290 files
+
+===Converting the files with Lensfield===
+
+Now we convert the files in {{{D:\workspace\lensfieldjumbo\examples\pablo\homolevel\MP2\6-31G}}} to CML. Rather than create new files  in this directory we'll create a new directory for each file (partly to show you how and partly because I think it's useful to have one directory per compound). We use the Lensfield file gaussianArchive2Cml.lf . It will be useful if you take time to understand it. Comments start with ";"
+
+{{{
+; Build file taking all files **/*.log, and transforming all to **/*.cml
+; creates directories for each calculation
+; Illustrates use of Lensfield2 'unaware' routines
+
+; uses the Cambridge repository. It's possible to use your own, which may be useful when offline
+(repository https://maven.ch.cam.ac.uk/m2repo)
+
+; globs all the files in the /6-31G/ directory with suffix *.log. ** means all the higher directories. Sam's glob is very very powerful
+;
+(source
+    files       **/6-31G/*.log)
+
+; Use the convert module of the GaussianArchive2CMLConverter JUMBOConverter
+; all JUMBOConverters have this routine which takes an input and an output. There is
+; powerful magic underneath but you don't  need to understand it.
+; the input is from the 'files' glob which you have already created
+; the output is to a parallel set of files , but with some syntactic transformation of the
+; filename. Here we isert a cml directory, convert the local name to a directory and create
+; all files with the local name archive.cml
+; the depends gives the version of the JUMBO code snapshot. If this is recompiled, then
+; Lensfield will re-run the calculation
+(build
+    cml      org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter/convert
+    :input      files
+    :output     **/6-31G/cml/{*}/archive.cml
+    :depends    cml:jumbo-converters-compchem:0.3-SNAPSHOT)
+
+}}}
+
+The output looks like:
+{{{
+d:\workspace\lensfieldjumbo\examples\pablo>lf gaussianArchive2Cml.lf
+Lensfield2 (0.1.1)
+----------------------------------------
+[INFO]  Checking build steps
+[INFO]  Resolving build order
+[DEBUG]  - files
+[DEBUG]  - cml
+[INFO]  Resolving dependencies
+[DEBUG] Resolving global dependencies
+[DEBUG] Resolving dependencies for: cml
+[INFO]  Initialising workspace
+[INFO]  Loading last build log
+INFO  org.lensfield.log.BuildStateReader - Reading task: cml / org.xmlcml.cml.co
+nverters.compchem.gaussian.GaussianArchive2CMLConverter/convert
+[INFO]  Comparing tasks to previous state
+[DEBUG] Task files: up-to-date
+[DEBUG] Task cml: up-to-date
+[INFO]  Starting build log
+[INFO]  Processing source: files
+[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-105.log
+[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-135.log
+[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-15.log
+[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-165.log
+[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-45.log
+[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-75.log
+[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p105.log
+...
+and ...
+[INFO]  Processing build step: cml
+LOADING CLASS: org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter
+----------
+[DEBUG] (cml) reading homolevel/MP2/6-31G/f-105_p-105.log
+**/6-31G/cml/{*}/archive.cml    <0>/6-31G/cml/<1>/archive.cml   {*=f-105_p-105,**=homolevel/MP2/}
+[DEBUG] (cml) writing homolevel/MP2/6-31G/cml/f-105_p-105/archive.cml
+[DEBUG] (cml) reading homolevel/MP2/6-31G/f-105_p-135.log
+**/6-31G/cml/{*}/archive.cml    <0>/6-31G/cml/<1>/archive.cml   {*=f-105_p-135,**=homolevel/MP2/}
+[DEBUG] (cml) writing homolevel/MP2/6-31G/cml/f-105_p-135/archive.cml
+[DEBUG] (cml) reading homolevel/MP2/6-31G/f-105_p-15.log
+**/6-31G/cml/{*}/archive.cml    <0>/6-31G/cml/<1>/archive.cml   {*=f-105_p-15, **=homolevel/MP2/}
+... and lots more ...
+}}}
+
+now check the results:
+{{{cd d:\workspace\lensfieldjumbo\examples\pablo>cd homolevel\MP2\6-31G\cml}}
+and
+{{{ls
+d:\workspace\lensfieldjumbo\examples\pablo\homolevel\MP2\6-31G\cml>ls
+f-105_p-105  f-15_p-105   f-45_p-105  f105_p-105  f15_p-105   f45_p-105
+f-105_p-135  f-15_p-135   f-45_p-135  f105_p-135  f15_p-135   f45_p-135
+f-105_p-15   f-15_p-15    f-45_p-15   f105_p-15   f15_p-15    f45_p-15
+f-105_p-165  f-15_p-165   f-45_p-165  f105_p-165  f15_p-165   f45_p-165
+f-105_p-45   f-15_p-45    f-45_p-45   f105_p-45   f15_p-45    f45_p-45
+f-105_p-75   f-15_p-75    f-45_p-75   f105_p-75   f15_p-75    f45_p-75
+f-105_p105   f-15_p105    f-45_p105   f105_p105   f15_p105    f45_p105
+f-105_p135   f-15_p135    f-45_p135   f105_p135   f15_p135    f45_p135
+f-105_p15    f-15_p15     f-45_p15    f105_p15    f15_p15     f45_p15
+f-105_p165   f-15_p165    f-45_p165   f105_p165   f15_p165    f45_p165
+f-105_p45    f-15_p45     f-45_p45    f105_p45    f15_p45     f45_p45
+f-105_p75    f-15_p75     f-45_p75    f105_p75    f15_p75     f45_p75
+f-135_p-105  f-165_p-105  f-75_p-105  f135_p-105  f165_p-105  f75_p-105
+f-135_p-135  f-165_p-135  f-75_p-135  f135_p-135  f165_p-135  f75_p-135
+f-135_p-15   f-165_p-15   f-75_p-15   f135_p-15   f165_p-15   f75_p-15
+f-135_p-165  f-165_p-165  f-75_p-165  f135_p-165  f165_p-165  f75_p-165
+f-135_p-45   f-165_p-45   f-75_p-45   f135_p-45   f165_p-45   f75_p-45
+f-135_p-75   f-165_p-75   f-75_p-75   f135_p-75   f165_p-75   f75_p-75
+f-135_p105   f-165_p105   f-75_p105   f135_p105   f165_p105   f75_p105
+f-135_p135   f-165_p135   f-75_p135   f135_p135   f165_p135   f75_p135
+f-135_p15    f-165_p15    f-75_p15    f135_p15    f165_p15    f75_p15
+f-135_p165   f-165_p165   f-75_p165   f135_p165   f165_p165   f75_p165
+f-135_p45    f-165_p45    f-75_p45    f135_p45    f165_p45    f75_p45
+f-135_p75    f-165_p75    f-75_p75    f135_p75    f165_p75    f75_p75
+}}}
+these are all directories. In each we find:
+{{{
+d:\workspace\lensfieldjumbo\examples\pablo\homolevel\MP2\6-31G\cml\f105_p105>ls
+archive.cml}}}
+
+Now, if you click on the *.cml and have assigned that file type to display in Avogadro file it will display.
+
+==take a break==
+
+==uploading to the server==
+
+Use the command - substituting /pmr/ by, say /pablo/ so you can check whether it worked for you.
+{{{
+
+d:\workspace\lensfieldjumbo\examples\pablo\homolevel\MP2\6-31G\cml>mvn -f d:\wor
+kspace\lensfieldjumbo\pom.xml exec:java -Dexec.mainClass=org.xmlcml.cml.rest.Cli
+ent -Dexec.args="-upload -url http://greenchain.ch.cam.ac.uk/patents/quixote/pmr
+/examples/pablo/homolevel/MP2/6-31G/cml/ -dir ."
+}}}
+should upload everything in cml/ to the server
+{{{
+[INFO] Scanning for projects...
+[INFO] Searching repository for plugin with prefix: 'exec'.
+[INFO] ------------------------------------------------------------------------
+[INFO] Building Unnamed - wwmm:lensfield-jumbo:jar:0.0.1
+[INFO]    task-segment: [exec:java]
+[INFO] ------------------------------------------------------------------------
+[INFO] Preparing exec:java
+[INFO] No goals needed for project - skipping
+[INFO] [exec:java {execution: default-cli}]
+args: 5
+16-Oct-2010 16:43:50 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+16-Oct-2010 16:43:50 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+16-Oct-2010 16:43:50 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+16-Oct-2010 16:43:51 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+16-Oct-2010 16:43:51 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+16-Oct-2010 16:43:51 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+16-Oct-2010 16:43:51 org.restlet.engine.http.connector.HttpClientHelper start
+INFO: Starting the default HTTP client
+}}}
+
+If it's worked you should get HTTP 201 for the uploads
+{{{
+Upload to http://greenchain.ch.cam.ac.uk/patents/quixote/pmr/examples/pablo/homolevel/MP2/6-31G/cml/f75_p45/archive.cml ... status: Created (201) - Created
+}}}
+
+==Validation==
+
+
+
+= Pablo on a Mac =
+
+I run a Mac with Snow Leopard 10.6.4 and use the latest version of maven and mercurial as installed from MacPorts. I am behind no firewall nor use any proxy as far as I am aware.
+
+==Installing and running Lensfield (success)==
+
+Steps followed (similar to those in [http://quixote.wikispot.org/Tutorials_and_problems#Lensfield1]):
+
+ * Clone the Lensfield repository issuing: hg clone http://bitbucket.org/petermr/lensfieldjumbo
+ * cd lensfieldjumbo/
+ * unzip lensfield-0.1.1.zip
+ * dos2unix lensfield2-0.1.1/bin/lf
+ * chmod u+x lensfield2-0.1.1/bin/lf
+ * export JAVA_HOME=/System/Library/Frameworks/JavaVM.framework/Home
+ * Placing a link to the lf exectutable in my path: ln -s /Users/pablo/now/Quixote/lensfieldjumbo/lensfield2-0.1.1/bin/lf /Users/pablo/bin/lf
+ * lf --update
+ * cd examples/gau/
+ * lf gaussianArchive2Cml.lf
+ * Success!
+
+==Downloading files (success)==
+
+ * First, install lensfieldjumbo as above, including setting up JAVA_HOME.
+ * Then I issue 'mvn clean install' as suggested in [http://quixote.wikispot.org/Tutorials_and_problems#Tut1], and the building succeeds.
+ * I do (from the lensfieldjumbo directory):
+
+{{{
+mvn -e -f /Users/pablo/now/Quixote/lensfieldjumbo/pom.xml exec:java -Dexec.mainClass=org.xmlcml.cml.rest.UpDownLoader -Dexec.args="-download -url http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G/ -dir /Users/pablo/now/Quixote/testing/tutorial1"
+}}}
+
+ * Success! (all the files are downloaded to the corresponding directory)
+
+
+= GAMESS-US logfileReader =
+
+This describes how to create a JumboConverter for GAMESS-US logfiles based on JumboReader
+
+=Getting Started=
+
+{{{jumbo-converters-compchem}}} project
+{{{package org.xmlcml.cml.converters.compchem.gamessus.log;}}}
+'''NOTE: I am now renaming all packages to reflect the type of the file being parsed'''
+
+== source files ==
+under {{{src/main/java}}}
+{{{package org.xmlcml.cml.converters.compchem.gamessus.log;}}}
+Easiest is to clone a set of files for a similar program. In general they are:
+ * GamessUSCommon.java (common information for all GAMESS-US programs) Example: {{{
+
+    private static final String GAMESSUS_PREFIX = "gamessus";
+    private static final String GAMESSUS_URI = "http://wwmm.ch.cam.ac.uk/dict/gamessus";
+    protected String getDictionaryResource() {
+    	return "org/xmlcml/cml/converters/compchem/gamessus/gamessusDict.xml";
+    }
+}}}
+ * GamessUSLog2XMLConverter (the framework for the conversion of GAMESS-US logfiles to rawCML; usually cloned with minimal editing)
+ * GamessUSLogBlock (to hold the parse in memory and apply methods to subBlocks - specific to the code; can be very complex)
+ * GamessUSLogProcessor (manages the parsing of the blocks. Can be fairly simple and so cloned or more complex)
+ * GamessUSLogXML2CMLConverter (the framework for the conversion of GAMESS-US logfile rawCML to semanticCML; usually cloned with minimal editing)
+ * GamessUSLogXMLProcessor (adds semantics. fairly specific to codes ; can be medium complex)
+
+== test source ==
+under {{{src/test/java}}}
+{{{package org.xmlcml.cml.converters.compchem.gamessus.log;}}}
+ * RegressionTest.java
+This should contain a single test for each of the two phases: {{{
+/**
+ *
+ * @author ojd20
+ */
+public class RegressionTest {
+
+	   @Test
+	   public void gamessusLog2XML() {
+	      RegressionSuite.run("compchem/gamessus/log", "log", "xml",
+	                          new GamessUSLog2XMLConverter());
+	   }
+	   @Test
+	   public void gamessusLogXML2CML() {
+	      RegressionSuite.run("compchem/gamessus/log", "xml", "cml",
+	                          new GamessUSLogXML2CMLConverter());
+	   }
+// there may be other tests here for Punch, Input, etc.
+}
+
+Note that the ouptut of the first test (*.xml) also serves as the input of the second.
+}}}
+
+==dictionary and other resources==
+under {{{src/main/resources}}}
+folder {{{org/xmlcml/cml/converters/compchem/gamessus}}} MUST map onto the package
+file {{{gamessusDict.xml}}} This name is set in {{{GamessUSCommon.java}}}
+A skeleton dictionary should look like:
+{{{
+<?xml version="1.0" encoding="UTF-8"?>
+<cml xmlns="http://www.xml-cml.org/schema">
+<!--  first try at Gamess dictionary  -->
+  <dictionary xmlns:cmlx="http://www.xml-cml.org/schema/cmlx"
+      namespace="http://www.xml-cml.org/dict/gamess"
+      xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+      xmlns:h="http://www.w3.org/1999/xhtml"
+  >
+  <entry id="calculationType" cmlx:name="calculation type"  cmlx:definition="the type of calculation"
+     cmlx:description="a human-readable description of the type of the calculation. Probably culled from the title and the keywords. Examples: Frequency calculation; NMR cheical shits; etc.">
+  </entry>
+ </dictionary>
+</cml>
+}}}
+
+==test files==
+under {{{src/test/resources}}}
+folder {{{org/xmlcml/cml/converters/compchem/gamessus/log}}} MUST map onto the package
+subdirectories and files:
+input {{{in/test1.log}}}
+reference {{{ref/test1.xml}}}
+Note: The program will output to {{{target\test\compchem\gamessus\log\out\test1.xml}}}. This can be used as the reference for the regression test by copying to
+{{{src/test/resources/org/xmlcml/cml/converters/compchem/gamessus/log/ref/test1.xml}}}
+Note that these will only test the first phase of the conversion. As it is a regression test only, then {{{test1.xml}}} is captured from the first output of the program and copied to {{{ref/}}}. Everytime the program is changed such that it behaves differently {{{test1.xml}}} must be re-copied.
+When the second phase (XML-CML) is run, then {{{test1.xml}}} should be copied to {{{in/}}} as the *input* for the second phase and {{{test1.cml}}} used as the regression reference. Note that if both tests are run together the output of the first (in {{{target/}}} will be overwritten.
+
+=First Pass Conversion=
+This converts raw text (*.log) to XML using a {{{GamessUSLog2XMLConverter}}} to call {{{GamessUSLogProcessor}}} which creates a {{{GamessUSLogBlock}}}s in an in-memory {{{BlockContainer}}}.  The most difficult part is to determine the lexical form of the blocks (as we do not have access to the source code).
+==Block Structure==
+In fortunate cases the block structure of the output is obvious and includes text such as :{{{
+Entering Foo
+...
+Leaving Foo
+}}}
+or {{{
+$VIB
+...
+$END
+}}}
+
+but for GAMESS-US log there are no clear markers. The most promising approach can be shown in the following: {{{
+   BASIS OPTIONS
+     -------------
+     GBASIS=CCD          IGAUSS=       0      POLAR=NONE
+     NDFUNC=       0     NFFUNC=       0     DIFFSP=       F
+     NPFUNC=       0      DIFFS=       F
+
+     GRID-BASED DFT OPTIONS
+     ----------------------
+     DFTTYP=B3LYP        QOP   =    .000     PFTYP =NONE
+     NRAD  =      96     NTHE  =      12     NPHI  =      24
+     NRAD0 =      24     NTHE0 =       8     NPHI0 =      16
+      SWOFF=    5.00E-03 (PURE SCF -> DFT)
+     SWITCH=    3.00E-04 (COARSE -> TIGHT GRID)
+     THRESH=    0.00E+00 GTHRE=    1.00E+00
+
+
+     RUN TITLE
+     ---------
+}}}
+Each chunk of information seems to have a heading underlined by a series of dashes (minus-hyphens): {{{
+     GRID-BASED DFT OPTIONS
+     ----------------------
+}}}
+ We can express the hyphens by the regular expression:{{{
+"\s*\-+\s*"
+}}}
+If you are new to regular expressions, read this as "whitespace(\s) anynumber(*) minus(\-) oneormore(+) whitespace(\s) anynumber(*)".  So we now create a subsidiary file {{{src/main/resources/org/xmlcml/cml/converters/compchem/gamessus/log/marker1.xml}}} which contains {{{
+<markers>
+  <marker mark="line" regex="\s*(\-\-\-+)\s*" offset="-1"/>
+</markers>
+}}}
+This contains a single ChunkMarker which reads to the line matched by the regex, and backtracks one line (offset). It then inserts an XML element to act as a marker. The result of applying this to test1.log is (first part):
+{{{
+<?xml version="1.0" encoding="UTF-8"?>
+<cml xmlns="http://www.xml-cml.org/schema">
+<scalar dataType="xsd:string">----- GAMESS execution script -----
+This job is running on host s04c3b08
+under operating system Linux at Thu Jun 12 13:14:43 CEST 2008
+Available scratch disk space (Kbyte units) at beginning of the job is
+...
+INPUT CARD&gt;rH16N13       0.9941599400
+
+ ..... DONE SETTING UP THE RUN .....
+   50000000 WORDS OF MEMORY AVAILABLE
+
+</scalar>
+<scalar mark="line" line="     BASIS OPTIONS" group1="-------------" dataType="xsd:string">     BASIS OPTIONS
+     -------------
+     GBASIS=CCD          IGAUSS=       0      POLAR=NONE
+     NDFUNC=       0     NFFUNC=       0     DIFFSP=       F
+     NPFUNC=       0      DIFFS=       F
+
+</scalar>
+<scalar mark="line" line="     GRID-BASED DFT OPTIONS" group1="----------------------" dataType="xsd:string">     GRID-BASED DFT OPTIONS
+     ----------------------
+     DFTTYP=B3LYP        QOP   =    .000     PFTYP =NONE
+     NRAD  =      96     NTHE  =      12     NPHI  =      24
+     NRAD0 =      24     NTHE0 =       8     NPHI0 =      16
+      SWOFF=    5.00E-03 (PURE SCF -&gt; DFT)
+     SWITCH=    3.00E-04 (COARSE -&gt; TIGHT GRID)
+     THRESH=    0.00E+00 GTHRE=    1.00E+00
+
+
+</scalar>
+<scalar mark="line" line="     RUN TITLE" group1="---------" dataType="xsd:string">     RUN TITLE
+     ---------
+ HCO-L-Ala-NH2 - OPTIMIZE - B3LYP/cc-pVDZ - N_at = 16
+
+ THE POINT GROUP OF THE MOLECULE IS C1
+ THE ORDER OF THE PRINCIPAL AXIS IS     0
+...}}}
+The {{{<scalar>}}} elements wrap the chunks and preserve all whitespace except trailing. You'll see we are already using CML and in the code this is mapped to {{{CMLScalar}}} elements.
