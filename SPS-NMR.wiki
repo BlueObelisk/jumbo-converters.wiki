@@ -1,7 +1,7 @@
-'''NMR-related topics'''
+**NMR-related topics**
 
-[[File(BrukerJCAMPdata.tar)]]
+[[files/BrukerJCAMPdata.tar|BrukerJCAMPdata.tar]]
 
-[[File(BrukerTopspindata.tar)]]
+[[files/BrukerTopspindata.tar|BrukerTopspindata.tar]]
 
-[[File(VarianNMRdata.tar.zip)]] (too large to upload as an unzipped .tar)
+[[files/VarianNMRdata.tar.zip|VarianNMRdata.tar.zip]] (too large to upload as an unzipped .tar)

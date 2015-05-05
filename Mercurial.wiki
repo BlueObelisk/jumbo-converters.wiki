@@ -1,9 +1,9 @@
-[[TableOfContents]]
+<<toc>>
 
 
 = Executive summary =
 
-[http://mercurial.selenic.com/quickstart/ Here] and [http://confluence.atlassian.com/display/BITBUCKET/Getting+Started+with+Bitbucket here] you can find very nice brief quick starting guides for Mercurial.
+[[http://mercurial.selenic.com/quickstart/|Here]] and [[http://confluence.atlassian.com/display/BITBUCKET/Getting+Started+with+Bitbucket|here]] you can find very nice brief quick starting guides for Mercurial.
 
 The normal workflow is:
 
@@ -57,14 +57,14 @@ hg push https://bitbucket.org/echeniquep/jumbo-converters
 
 == If you are behind a proxy server ==
 
-If you're using a proxy server, then you will need to tell Mercurial your proxy settings so that it will use them when attempting any downloads. (See also ["Maven"].)
+If you're using a proxy server, then you will need to tell Mercurial your proxy settings so that it will use them when attempting any downloads. (See also [[Maven]].)
 
-You will need to create a file in your home directory called '''$HOME/.hgrc''' with the following text in it:
+You will need to create a file in your home directory called **$HOME/.hgrc** with the following text in it:
 
 {{{
-[http_proxy]
+[[http_proxy]]
 host=my.httpproxy.url:8080
-[https_proxy]
+[[https_proxy]]
 host=my.httpsproxy.url:8080
 }}}
 

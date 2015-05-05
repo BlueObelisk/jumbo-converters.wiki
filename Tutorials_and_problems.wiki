@@ -1,9 +1,9 @@
-[[TableOfContents]]
+<<toc>>
 
 
 ----
 
-'''Warning:''' a number of old tutorials which have not been checked recently but which may contain important information can be found at ["old - Tutorials and problems"].
+**Warning:** a number of old tutorials which have not been checked recently but which may contain important information can be found at [[old_-_Tutorials_and_problems]].
 
 ----
 
@@ -12,13 +12,13 @@
 
 You will need to have the following components installed to use the Quixote infrastructure:
 
- * [http://www.oracle.com/technetwork/java/javase/downloads/index.html Java] JDK
- You can check if you have the jdk installed by running the following command at the command-line: '''javac -version'''
- If that gives a '''command not found''' type error, you need to install the Java Development Kit.
- * [http://quixote.wikispot.org/Tutorials_and_problems#Maven Maven] for resolving Java dependencies. Check ["Maven"] for a basic tutorial and known problems.
- * [http://mercurial.selenic.com/ Mercurial] for interacting with software repositories. Check ["Mercurial"] for a basic tutorial and known problems.
- * [http://sourceforge.net/projects/avogadro/files/avogadro/1.0.1/ Avogadro] for visualizing the parsed output. Check ["Avogadro"] for instructions about how to install it.
- * A source code editor ([http://www.jedit.org/ jEdit], [http://www.gnu.org/software/emacs/ Emacs], etc.) or IDE (such as [http://www.eclipse.org/ Eclipse]).
+ * [[http://www.oracle.com/technetwork/java/javase/downloads/index.html|Java]] JDK
+ You can check if you have the jdk installed by running the following command at the command-line: **javac -version**
+ If that gives a **command not found** type error, you need to install the Java Development Kit.
+ * [[http://quixote.wikispot.org/Tutorials_and_problems#Maven|Maven]] for resolving Java dependencies. Check [[Maven]] for a basic tutorial and known problems.
+ * [[http://mercurial.selenic.com/|Mercurial]] for interacting with software repositories. Check [[Mercurial]] for a basic tutorial and known problems.
+ * [[http://sourceforge.net/projects/avogadro/files/avogadro/1.0.1/|Avogadro]] for visualizing the parsed output. Check [[Avogadro]] for instructions about how to install it.
+ * A source code editor ([[http://www.jedit.org/|jEdit]], [[http://www.gnu.org/software/emacs/|Emacs]], etc.) or IDE (such as [[http://www.eclipse.org/|Eclipse]]).
  * A command-line window where to enter commands (Windows, Mac and Linux, all have it). The commands may, alternatively, be run from the IDE.
 
 
@@ -26,7 +26,7 @@ You will need to have the following components installed to use the Quixote infr
 
 Conventions:
 
- * The root folder for the cloned project code will be identified by ''<project-root>''.
+ * The root folder for the cloned project code will be identified by //<project-root>//.
 
 Useful commands:
 
@@ -36,7 +36,7 @@ Useful commands:
 hg clone https://bitbucket.org/petermr/jumbo-converters myFolder
 }}}
 
- * Obtain source code changes from the original cloned repository; then compile, test and install everything again. Run from ''<project-root>'':
+ * Obtain source code changes from the original cloned repository; then compile, test and install everything again. Run from //<project-root>//:
 
 {{{
 hg pull
@@ -54,7 +54,7 @@ hg clone https://bitbucket.org/petermr/jumbo-converters
 }}}
 
 
- * Issue. If running the examples seems to be using an old version of the project software, try the following (from ''<project-root>''):
+ * Issue. If running the examples seems to be using an old version of the project software, try the following (from //<project-root>//):
 
 {{{
 mvn clean install
@@ -65,13 +65,13 @@ and Delete the {{{.m2}}} hidden folder in your home.
 
 = JUMBO-Converters basic compiling and setup =
 
-Clone the ["JUMBO-converters"] repository with the command (be patient; it may take several minutes):
+Clone the [[JUMBO-converters]] repository with the command (be patient; it may take several minutes):
 
 {{{
 hg clone https://bitbucket.org/petermr/jumbo-converters
 }}}
 
-A jumbo-converters directory (this will be the ''<project-root>'') will be created in the directory where you issued the command to clone the repository. Enter into this directory with:
+A jumbo-converters directory (this will be the //<project-root>//) will be created in the directory where you issued the command to clone the repository. Enter into this directory with:
 
 {{{
 cd jumbo-converters
@@ -90,7 +90,7 @@ This will download the java jar files required by the converters into your local
 
 == Gaussian ==
 
-To use the Gaussian parser, cd into the ''<project-root>/jumbo-converters-compchem/jumbo-converters-compchem-gaussian'' directory.
+To use the Gaussian parser, cd into the //<project-root>/jumbo-converters-compchem/jumbo-converters-compchem-gaussian// directory.
 
 {{{
 cd jumbo-converters-compchem/jumbo-converters-compchem-gaussian
@@ -103,11 +103,11 @@ and run the converter. With the command:
 mvn -e exec:java -Dexec.mainClass="org.xmlcml.cml.converters.compchem.gaussian.log.GaussianLog2CompchemConverter" -Dexec.args="logfile.out"
 }}}
 
-where '''logfile.out''' is the path to a gaussian logfile you wish to convert. This will then create a cml file named '''logfile.cml''' in the directory that the command was executed.
+where **logfile.out** is the path to a gaussian logfile you wish to convert. This will then create a cml file named **logfile.cml** in the directory that the command was executed.
 
-'''mvn exec:java''' takes care of setting up the Java environment (the classpath) so as to locate all compiled files needed for the execution. For this to happen, the previous command must be executed at the jumbo-converters-compchem-gaussian folder.
+**mvn exec:java** takes care of setting up the Java environment (the classpath) so as to locate all compiled files needed for the execution. For this to happen, the previous command must be executed at the jumbo-converters-compchem-gaussian folder.
 
-The argument '''-Dexec.mainClass''' states the Java class to execute (in this case, the Gaussian converter), and the '''-Dexec.args''' argument passes the space-separated strings in the argument as arguments to the main class.
+The argument **-Dexec.mainClass** states the Java class to execute (in this case, the Gaussian converter), and the **-Dexec.args** argument passes the space-separated strings in the argument as arguments to the main class.
 
 == NWChem ==
 
@@ -123,7 +123,7 @@ and run the converter (it will use a test file, and it will create as output the
 mvn -e exec:java -Dexec.mainClass=org.xmlcml.cml.converters.compchem.nwchem.log.NWChemLogCompchemConverter
 }}}
 
-This will take one of the nwchem output files in '''jumbo-converters-compchem-nwchem/src/test/resources/compchem/nwchem/log/in/''' and create cml file in the directory '''jumbo-converters-compchem-nwchem/test''' folder (for details of what happens, see the file [https://bitbucket.org/wwmm/jumbo-converters/src/c25586883d1b/jumbo-converters-compchem/jumbo-converters-compchem-nwchem/src/main/java/org/xmlcml/cml/converters/compchem/nwchem/log/NWChemLog2CompchemConverter.java src/main/java/org/xmlcml/cml/converters/compchem/nwchem/log/NWChemLog2CompchemConverter.java].
+This will take one of the nwchem output files in **jumbo-converters-compchem-nwchem/src/test/resources/compchem/nwchem/log/in/** and create cml file in the directory **jumbo-converters-compchem-nwchem/test** folder (for details of what happens, see the file [[https://bitbucket.org/wwmm/jumbo-converters/src/c25586883d1b/jumbo-converters-compchem/jumbo-converters-compchem-nwchem/src/main/java/org/xmlcml/cml/converters/compchem/nwchem/log/NWChemLog2CompchemConverter.java|src/main/java/org/xmlcml/cml/converters/compchem/nwchem/log/NWChemLog2CompchemConverter.java]].
 
 ==Status==
 
@@ -135,7 +135,7 @@ Use this section to indicate if the tutorial works for you, if it doesn't, if yo
 
 
 = How to run tutorial 1 =
-[https://bitbucket.org/petermr/jumbo-converters/src/1db5c3ee0b74/jumbo-converters-core/tutorial/tutorial1.html "Tutorial 1"] (which can be found at your local cloned ''<project-root>/jumbo-converters-core/tutorial/tutorial1.html''), needs the following setup:
+[[https://bitbucket.org/petermr/jumbo-converters/src/1db5c3ee0b74/jumbo-converters-core/tutorial/tutorial1.html|"Tutorial 1"]] (which can be found at your local cloned //<project-root>/jumbo-converters-core/tutorial/tutorial1.html//), needs the following setup:
 
  * Go to the jumbo-converters-core folder:
 
@@ -163,9 +163,9 @@ cp tutorial/amber.ref.xml examples/
 mvn -e exec:java -Dexec.mainClass=org.xmlcml.cml.converters.text.Examples
 }}}
 
-The result of the execution will be found at '''examples/amber.out.xml'''.
+The result of the execution will be found at **examples/amber.out.xml**.
 
-When modifying the template used, or when using a different input file, you should run the tutorial program with 3 arguments (in '''-Dexec.args''') as follows:
+When modifying the template used, or when using a different input file, you should run the tutorial program with 3 arguments (in **-Dexec.args**) as follows:
 
 {{{
 mvn -e exec:java -Dexec.mainClass=org.xmlcml.cml.converters.text.Examples -Dexec.args="examples/amber.template.xml examples/amber.inp examples/amber.out.xml"
@@ -175,13 +175,13 @@ First argument is the name of the template file, second one is the name of the i
 
 = Writing a small parser =
 
-At present, the ["JUMBO-Converters"] for compchem work in a declarative manner, i.e., you don't need to know Java to write a parser; you just need to know the output of your favourite compchem code, a bit of [http://en.wikipedia.org/wiki/Regular_expression regular expressions] and some very basic [http://www.w3.org/TR/xpath/ XPath] (both of which you could even infer from already made examples). Then you edit some XML files that tell the JUMBO-Converters what they have to do and you are done.
+At present, the [[JUMBO-Converters]] for compchem work in a declarative manner, i.e., you don't need to know Java to write a parser; you just need to know the output of your favourite compchem code, a bit of [[http://en.wikipedia.org/wiki/Regular_expression|regular expressions]] and some very basic [[http://www.w3.org/TR/xpath/|XPath]] (both of which you could even infer from already made examples). Then you edit some XML files that tell the JUMBO-Converters what they have to do and you are done.
 
-Here, I will describe a small bit of Gaussian parsing and how to develop it. For more details, check ["JUMBO-Converters"] and the rest of tutorials in this page.
+Here, I will describe a small bit of Gaussian parsing and how to develop it. For more details, check [[JUMBO-Converters]] and the rest of tutorials in this page.
 
-Also, see ["Declarative parsing syntax"] for a complete list of the rules followed by the parsers and their relations to the template XML files.
+Also, see [[Declarative_parsing_syntax]] for a complete list of the rules followed by the parsers and their relations to the template XML files.
 
-The first thing to know is that Gaussian runs are separated into '''links''', which seem to be some kind of internal modules, each of which is in charge of a more or less conceptually bounded task. The important issue for us is that, if the calculation has been run with the #P level of verbosity, as in
+The first thing to know is that Gaussian runs are separated into **links**, which seem to be some kind of internal modules, each of which is in charge of a more or less conceptually bounded task. The important issue for us is that, if the calculation has been run with the #P level of verbosity, as in
 
 {{{
 %Mem=900MB
@@ -218,7 +218,7 @@ you can read:
  Leave Link  302 at Thu Feb 17 17:30:34 2011, MaxMem=  117964800 cpu:       0.2
 }}}
 
-However, we will not try to parse now this obscure information about the 1-electron integrals. Instead, we will go for the molecular formula, which can be found in link 202, in the middle of it, in a line which begins by a space (as all lines in the logfile do) and the word '''Stoichiometry''':
+However, we will not try to parse now this obscure information about the 1-electron integrals. Instead, we will go for the molecular formula, which can be found in link 202, in the middle of it, in a line which begins by a space (as all lines in the logfile do) and the word **Stoichiometry**:
 
 {{{
  (Enter /apps/apps64/g03/l202.exe)
@@ -238,7 +238,7 @@ However, we will not try to parse now this obscure information about the 1-elect
 ...
     16  H    0.000000
  Stoichiometry    C4H8N2O2
- Framework group  C1[X(C4H8N2O2)]
+ Framework group  C1[[X(C4H8N2O2)]]
  Deg. of freedom    42
  Full point group                 C1
  Largest Abelian subgroup         C1      NOp   1
@@ -284,8 +284,8 @@ jumbo-converters/jumbo-converters-compchem/src/main/resources/org/xmlcml/cml/con
 and whose contents are:
 
 {{{
- <template id="l202" repeatCount="*" pattern=".*Enter.*l202[^\d].*"
-     endPattern=".*Leave Link +202[^\d].*">
+ <template id="l202" repeatCount="*" pattern=".*Enter.*l202[[^\d]].*"
+     endPattern=".*Leave Link +202[[^\d]].*">
      <comment>
        ...
      </comment>
@@ -349,7 +349,7 @@ which now contains the expected XML tagging:
 <scalar dataType="xsd:string" dictRef="g:molformula">C4H8N2O2</scalar>
 </list>
 </module>
- Framework group  C1[X(C4H8N2O2)]
+ Framework group  C1[[X(C4H8N2O2)]]
  Deg. of freedom    42
  Full point group                 C1
  Largest Abelian subgroup         C1      NOp   1
@@ -372,11 +372,11 @@ which now contains the expected XML tagging:
 
 = Machine-specific known problems =
 
- * If you are behind a proxy server, see ["Maven"] and ["Mercurial"].
+ * If you are behind a proxy server, see [[Maven]] and [[Mercurial]].
 
 == MacOS ==
 
- * Pablo Echenique: I installed Maven and Mercurial from [http://www.macports.org/ MacPorts]
+ * Pablo Echenique: I installed Maven and Mercurial from [[http://www.macports.org/|MacPorts]]
 
  * Pablo Echenique: You may have to include this line in your {{{.bashrc}}}, or issue it in command line:
 
@@ -384,7 +384,7 @@ which now contains the expected XML tagging:
 export JAVA_HOME=/System/Library/Frameworks/JavaVM.framework/Home
 }}}
 
- * Pablo Echenique: [http://www.redleopard.com/2009/04/macroman-encoding-creeps-into-maven/ It seems] that MacOS is stupid enough as not to use UTF-8 as default encoding, which may cause problems. Therefore, you might want to add these lines to your {{{pom.xml}}} file at the top of your maven repository folder:
+ * Pablo Echenique: [[http://www.redleopard.com/2009/04/macroman-encoding-creeps-into-maven/|It seems]] that MacOS is stupid enough as not to use UTF-8 as default encoding, which may cause problems. Therefore, you might want to add these lines to your {{{pom.xml}}} file at the top of your maven repository folder:
 
 {{{
   <properties>
@@ -412,7 +412,7 @@ export JAVA_HOME=/System/Library/Frameworks/JavaVM.framework/Home
 
 == Preliminaries ==
 
- * I installed Maven, Mercurial and dos2unix from [http://www.macports.org/ MacPorts].
+ * I installed Maven, Mercurial and dos2unix from [[http://www.macports.org/|MacPorts]].
 
  * I included this line in my {{{.bashrc}}} to inform the compiling system where the proper path to Java is:
 
@@ -422,7 +422,7 @@ export JAVA_HOME=$(/usr/libexec/java_home)
 
 == Installing jumbo-converters-compchem ==
 
- * I moved to a folder of my choice ({{{/Users/pablo/Quixote/}}} in my case, but this is not relevant) and cloned from the [https://bitbucket.org/wwmm/jumbo-converters wwmm BitBucket repository]:
+ * I moved to a folder of my choice ({{{/Users/pablo/Quixote/}}} in my case, but this is not relevant) and cloned from the [[https://bitbucket.org/wwmm/jumbo-converters|wwmm BitBucket repository]]:
 
 {{{
 hg clone https://bitbucket.org/wwmm/jumbo-converters
@@ -444,40 +444,40 @@ mvn clean install
  * This produces a lot of output, a final report with SUCCESS in all components
 
 {{{
-[INFO] ------------------------------------------------------------------------
-[INFO] Reactor Summary:
-[INFO]
-[INFO] jumbo-converters-compchem-common .................. SUCCESS [1:31.458s]
-[INFO] jumbo-converters-compchem-testutils ............... SUCCESS [0.853s]
-[INFO] jumbo-converters-compchem-amber ................... SUCCESS [1.184s]
-[INFO] jumbo-converters-compchem-cml ..................... SUCCESS [0.951s]
-[INFO] jumbo-converters-compchem-dalton .................. SUCCESS [0.829s]
-[INFO] jumbo-converters-compchem-gamessuk ................ SUCCESS [0.826s]
-[INFO] jumbo-converters-compchem-gamessus ................ SUCCESS [1.251s]
-[INFO] jumbo-converters-compchem-gaussian ................ SUCCESS [19.494s]
-[INFO] jumbo-converters-compchem-jaguar .................. SUCCESS [1.138s]
-[INFO] jumbo-converters-compchem-molcas .................. SUCCESS [1.057s]
-[INFO] jumbo-converters-compchem-mopac ................... SUCCESS [0.976s]
-[INFO] jumbo-converters-compchem-nwchem .................. SUCCESS [19.956s]
-[INFO] jumbo-converters-compchem-qespresso ............... SUCCESS [1.155s]
-[INFO] jumbo-converters-compchem-turbomole ............... SUCCESS [0.795s]
-[INFO] jumbo-converters-compchem-all ..................... SUCCESS [0.026s]
-[INFO] jumbo-converters-compchem-misc .................... SUCCESS [12.102s]
-[INFO] jumbo-converters-compchem ......................... SUCCESS [0.012s]
-[INFO] ------------------------------------------------------------------------
-[INFO] BUILD SUCCESS
-[INFO] ------------------------------------------------------------------------
-[INFO] Total time: 2:35.630s
-[INFO] Finished at: Tue Aug 23 12:58:45 CEST 2011
-[INFO] Final Memory: 17M/81M
-[INFO] ------------------------------------------------------------------------
+[[INFO]] ------------------------------------------------------------------------
+[[INFO]] Reactor Summary:
+[[INFO]]
+[[INFO]] jumbo-converters-compchem-common .................. SUCCESS [[1:31.458s]]
+[[INFO]] jumbo-converters-compchem-testutils ............... SUCCESS [[0.853s]]
+[[INFO]] jumbo-converters-compchem-amber ................... SUCCESS [[1.184s]]
+[[INFO]] jumbo-converters-compchem-cml ..................... SUCCESS [[0.951s]]
+[[INFO]] jumbo-converters-compchem-dalton .................. SUCCESS [[0.829s]]
+[[INFO]] jumbo-converters-compchem-gamessuk ................ SUCCESS [[0.826s]]
+[[INFO]] jumbo-converters-compchem-gamessus ................ SUCCESS [[1.251s]]
+[[INFO]] jumbo-converters-compchem-gaussian ................ SUCCESS [[19.494s]]
+[[INFO]] jumbo-converters-compchem-jaguar .................. SUCCESS [[1.138s]]
+[[INFO]] jumbo-converters-compchem-molcas .................. SUCCESS [[1.057s]]
+[[INFO]] jumbo-converters-compchem-mopac ................... SUCCESS [[0.976s]]
+[[INFO]] jumbo-converters-compchem-nwchem .................. SUCCESS [[19.956s]]
+[[INFO]] jumbo-converters-compchem-qespresso ............... SUCCESS [[1.155s]]
+[[INFO]] jumbo-converters-compchem-turbomole ............... SUCCESS [[0.795s]]
+[[INFO]] jumbo-converters-compchem-all ..................... SUCCESS [[0.026s]]
+[[INFO]] jumbo-converters-compchem-misc .................... SUCCESS [[12.102s]]
+[[INFO]] jumbo-converters-compchem ......................... SUCCESS [[0.012s]]
+[[INFO]] ------------------------------------------------------------------------
+[[INFO]] BUILD SUCCESS
+[[INFO]] ------------------------------------------------------------------------
+[[INFO]] Total time: 2:35.630s
+[[INFO]] Finished at: Tue Aug 23 12:58:45 CEST 2011
+[[INFO]] Final Memory: 17M/81M
+[[INFO]] ------------------------------------------------------------------------
 }}}
 
 and it ends the installation of jumbo-converters-compchem in my machine.
 
 == Installing lensfield ==
 
- * I moved to {{{/Users/pablo/Quixote/}}} and cloned from the [http://bitbucket.org/petermr/lensfieldjumbo petermr BitBucket repository]:
+ * I moved to {{{/Users/pablo/Quixote/}}} and cloned from the [[http://bitbucket.org/petermr/lensfieldjumbo|petermr BitBucket repository]]:
 
 {{{
 hg clone http://bitbucket.org/petermr/lensfieldjumbo

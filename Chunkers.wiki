@@ -115,4 +115,4 @@ Chunks are usually complete high-level operations. They might include:
  * nmr shift calculations
  * thermodynamic calcs
 ...
-These chunks contain finer grains. They could be further chunked into sub-chunks or passed to a ["Block"] analyzer. The division between blocks and chunks is somewhat arbitrary, but in general only full log files have chunks.
+These chunks contain finer grains. They could be further chunked into sub-chunks or passed to a [[Block]] analyzer. The division between blocks and chunks is somewhat arbitrary, but in general only full log files have chunks.

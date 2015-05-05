@@ -1,29 +1,29 @@
-[[TableOfContents]]
+<<toc>>
 
 
 == Quixote-project tools and links ==
 
- * [http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2619 A quixotic approach to an Open knowledgebase for Computational Chemistry]
- * [http://en.wikipedia.org/wiki/WorldWide_Molecular_Matrix WorldWide_Molecular_Matrix]
+ * [[http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2619|A quixotic approach to an Open knowledgebase for Computational Chemistry]]
+ * [[http://en.wikipedia.org/wiki/WorldWide_Molecular_Matrix|WorldWide_Molecular_Matrix]]
 
 == OpenData readings and news in general ==
 
- * [http://www.opendefinition.org/ Open definition]
- * [http://pantonprinciples.org/ Principles for Open Data in Science]
- * [http://opensource.com/business/10/8/barriers-open-science-big-business-watson-and-crick Barriers to open science: From big business to Watson and Crick]
- * [http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2620 The Why, When, Where and How of publishing data]
- * [http://groups.google.com/group/quixote-qcdb/browse_thread/thread/036adcacd0c68011# Discussion about the openness of data collections and compilations]
+ * [[http://www.opendefinition.org/|Open definition]]
+ * [[http://pantonprinciples.org/|Principles for Open Data in Science]]
+ * [[http://opensource.com/business/10/8/barriers-open-science-big-business-watson-and-crick|Barriers to open science: From big business to Watson and Crick]]
+ * [[http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2620|The Why, When, Where and How of publishing data]]
+ * [[http://groups.google.com/group/quixote-qcdb/browse_thread/thread/036adcacd0c68011#|Discussion about the openness of data collections and compilations]]
 
 == Data management links ==
 
- * [http://libraries.mit.edu/guides/subjects/data-management/index.html Guide to Data Management and Publishing @ MIT]
+ * [[http://libraries.mit.edu/guides/subjects/data-management/index.html|Guide to Data Management and Publishing @ MIT]]
 
 == QC readings ==
 
- * [http://www.iupac.org/publications/pac/1998/pdf/7004x1015.pdf IUPAC guidelines for presentation of methodological choices in the publication of computational results]
+ * [[http://www.iupac.org/publications/pac/1998/pdf/7004x1015.pdf|IUPAC guidelines for presentation of methodological choices in the publication of computational results]]
 
 == Miscelanea ==
 
- * [http://neptuno.unizar.es/events/qcdatabases2010/ The workshop where it-all/some-of-it started]
- * [http://en.wikipedia.org/wiki/Celestial_Emporium_of_Benevolent_Knowledge's_Taxonomy Borge's Celestial Emporium of Benevolent Knowledge's Taxonomy]
- * [http://www.bbc.co.uk/news/world-europe-11449510 YouTube drive to 'crowd-read' Spain classic Don Quixote]
+ * [[http://neptuno.unizar.es/events/qcdatabases2010/|The workshop where it-all/some-of-it started]]
+ * [[http://en.wikipedia.org/wiki/Celestial_Emporium_of_Benevolent_Knowledge's_Taxonomy|Borge's Celestial Emporium of Benevolent Knowledge's Taxonomy]]
+ * [[http://www.bbc.co.uk/news/world-europe-11449510|YouTube drive to 'crowd-read' Spain classic Don Quixote]]

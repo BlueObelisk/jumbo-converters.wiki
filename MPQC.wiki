@@ -1,11 +1,11 @@
- * '''Homepage:''' http://www.mpqc.org/
- * '''Contact:''' TBC
+ * **Homepage:** http://www.mpqc.org/
+ * **Contact:** TBC
 
 ==Datafiles structure==
 
- * ["MPQC.inp"]
- * ["MPQC.punch"]
- * ["MPQC.log"]
+ * [[MPQC.inp]]
+ * [[MPQC.punch]]
+ * [[MPQC.log]]
 
 ==Example files==
 
@@ -13,4 +13,4 @@
 
 ==Existing parsers==
 
- * some support in [http://openbabel.org/ OpenBabel] (C++)
+ * some support in [[http://openbabel.org/|OpenBabel]] (C++)

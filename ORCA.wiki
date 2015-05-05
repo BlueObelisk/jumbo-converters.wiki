@@ -1,11 +1,11 @@
- * '''Homepage:''' http://www.thch.uni-bonn.de/tc/orca/
- * '''Contact:''' TBC
+ * **Homepage:** http://www.thch.uni-bonn.de/tc/orca/
+ * **Contact:** TBC
 
 ==Datafiles structure==
 
- * ["ORCA.inp"]
- * ["ORCA.punch"]
- * ["ORCA.log"]
+ * [[ORCA.inp]]
+ * [[ORCA.punch]]
+ * [[ORCA.log]]
 
 ==Example files==
 

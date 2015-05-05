@@ -1,4 +1,4 @@
-'''WARNING''': I believe this to be old now. It should be modified or maybe eliminated.
+**WARNING**: I believe this to be old now. It should be modified or maybe eliminated.
 
 ----
 
@@ -60,7 +60,7 @@ We interpret it as a table with two columns. The semantics are not very clear an
   </module>
 }}}
 
-This has two columns (think of them lying on their side) with the LH at the top, so {{{atomsym}}} is the first column and {{{atommass}} is the second. '''We have no formal idea what these columns mean'''. (We can guess, but this is not trivial). So we have labelled them with unique identifiers and given the data type and structure. No information is lost, none is gained. We've also wrapped then in an {{{<arrayList>}}} (we don't need the full CML {{{<table}}} as we'll probably tear this apart later).
+This has two columns (think of them lying on their side) with the LH at the top, so {{{atomsym}}} is the first column and {{{atommass}} is the second. **We have no formal idea what these columns mean**. (We can guess, but this is not trivial). So we have labelled them with unique identifiers and given the data type and structure. No information is lost, none is gained. We've also wrapped then in an {{{<arrayList>}}} (we don't need the full CML {{{<table}}} as we'll probably tear this apart later).
 
 The second column is probably the mass (in a.m.u) of the atom types, which are referenced by "tags" in the first column. I'm still guessing but I think that this is NOT an elementType, but an atomType. CML has an {{{<atomType>}}} for this purpose. But we can make this decision later; at present we have to make sure that the dictionary entries work. JumboReader warns about unidentified dictionary entries so I have now constructed a ...
 
@@ -123,4 +123,4 @@ The atomic mass is fairly clear. Jumbo does not have defaults so I have added th
 
 In time the dictionary will start to replace parts of the program manual. Or, if you want, it's a program manual for robots.
 
-see also ["Basis sets in CML"]
+see also [[Basis_sets_in_CML]]

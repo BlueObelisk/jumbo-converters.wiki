@@ -1,4 +1,4 @@
-[[TableOfContents]]
+<<toc>>
 
 = Overview =
 
@@ -44,7 +44,7 @@ The requirements of our solution are that:
 
 = Vision and goals =
 
-See [http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2623 The different ways of looking at the world] by Peter Murray-Rust.
+See [[http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2623|The different ways of looking at the world]] by Peter Murray-Rust.
 
 Some goals are practical, some are midterm, some are wild:
 
@@ -71,9 +71,9 @@ Some goals are practical, some are midterm, some are wild:
 
 = Scope =
 
-''Limits and context of Quixote, to keep it focused and manageable.''
+//Limits and context of Quixote, to keep it focused and manageable.//
 
-'''Note: This scope statement is still under revision'''
+**Note: This scope statement is still under revision**
 
 Quixote currently focuses on small molecules (no periodicity), and avoids dynamics and relativistic studies.
 
@@ -83,34 +83,34 @@ In the future, Quixote may be extended to work with further chemical systems and
 
 = Stakeholders =
 
-''How Quixote may help you, and how you can help Quixote.''
+//How Quixote may help you, and how you can help Quixote.//
 
-'''Note: This list of stakeholders is currently under revision'''
+**Note: This list of stakeholders is currently under revision**
 
 If you are ...
 
- * an '''experimental chemist''', you may guide the design of your experiments using the data organized with the Quixote project tools. You can help Quixote by suggesting the kind of data and properties you would be interested in.
- * a '''theoretical chemist''', you may use the data organized using the Quixote project tools. This data can help you in developing new theoretical models, or in extending and comparing existing ones. You can help Quixote by suggesting the methodological properties that should be present with all data. You can also suggest what kind of data you would like to see organized by Quixote.
- * a '''computational chemistry software developer''', you can reuse Quixote project modules in your software. Besides, by coordinating your software development with Quixote, you can add features to your software so that your users can easily organize and publish their results. Particularly important for Quixote is knowing what kind of data the different software programs create, and which theoretical methods are implemented in the software.
- * a '''computational scientist''', you are probably the main kind of user of Quixote. With it, you will be able to organize your computational results and, if you wish, easily share them with your collaborators or with the whole scientific community. Besides, you can use Quixote for finding what kind of theoretical model better fits your problem. Therefore, you can contribute to Quixote by suggesting what kind of data organization and search facilities you would like to see in it.
- * a '''software engineer, software developer, or computer scientist''', you can contribute by sharing your knowledge in creating software products, or you can even directly contribute to the Quixote software development. You may also be interested in seeing how different software technologies are applied in Quixote.
- * a '''librarian''', you have experience in organizing reference information, and you can then help in the way Quixote should organize the data it processes, and what kind of metadata should appear along with each data set. Besides, you may consider using Quixote for helping your library users to organize and share their computational results.
- * a '''teacher''' in a higher education institution, you can show your students the results of computational studies, and teach them how to use computational Quantum Chemistry software and how to organize their results. You can contribute to the Quixote project by suggesting what kind of data and properties you would like to see in it.
- * a '''journal publisher''', you can use Quixote to provide supplementary material for research papers that use Quantum Chemistry computational results. You can contribute to Quixote with suggestions for the kind of metadata to include in each data set, in order to allow for reproducibility of results.
+ * an **experimental chemist**, you may guide the design of your experiments using the data organized with the Quixote project tools. You can help Quixote by suggesting the kind of data and properties you would be interested in.
+ * a **theoretical chemist**, you may use the data organized using the Quixote project tools. This data can help you in developing new theoretical models, or in extending and comparing existing ones. You can help Quixote by suggesting the methodological properties that should be present with all data. You can also suggest what kind of data you would like to see organized by Quixote.
+ * a **computational chemistry software developer**, you can reuse Quixote project modules in your software. Besides, by coordinating your software development with Quixote, you can add features to your software so that your users can easily organize and publish their results. Particularly important for Quixote is knowing what kind of data the different software programs create, and which theoretical methods are implemented in the software.
+ * a **computational scientist**, you are probably the main kind of user of Quixote. With it, you will be able to organize your computational results and, if you wish, easily share them with your collaborators or with the whole scientific community. Besides, you can use Quixote for finding what kind of theoretical model better fits your problem. Therefore, you can contribute to Quixote by suggesting what kind of data organization and search facilities you would like to see in it.
+ * a **software engineer, software developer, or computer scientist**, you can contribute by sharing your knowledge in creating software products, or you can even directly contribute to the Quixote software development. You may also be interested in seeing how different software technologies are applied in Quixote.
+ * a **librarian**, you have experience in organizing reference information, and you can then help in the way Quixote should organize the data it processes, and what kind of metadata should appear along with each data set. Besides, you may consider using Quixote for helping your library users to organize and share their computational results.
+ * a **teacher** in a higher education institution, you can show your students the results of computational studies, and teach them how to use computational Quantum Chemistry software and how to organize their results. You can contribute to the Quixote project by suggesting what kind of data and properties you would like to see in it.
+ * a **journal publisher**, you can use Quixote to provide supplementary material for research papers that use Quantum Chemistry computational results. You can contribute to Quixote with suggestions for the kind of metadata to include in each data set, in order to allow for reproducibility of results.
 
-If you want to collaborate with the Quixote project, join the mailing lists mentioned in the ["Front Page"] and share your ideas, or contact one of the project members in [http://quixote.wikispot.org/Related_and_links#People People] (though that is not an updated list).
+If you want to collaborate with the Quixote project, join the mailing lists mentioned in the [[Front_Page]] and share your ideas, or contact one of the project members in [[http://quixote.wikispot.org/Related_and_links#People|People]] (though that is not an updated list).
 
 = Use cases and scenarios =
 
-''These use cases and scenarios will help in identifying what we want Quixote for.''
+//These use cases and scenarios will help in identifying what we want Quixote for.//
 
-'''Note: The set of use cases and scenarios is currently a draft.'''
+**Note: The set of use cases and scenarios is currently a draft.**
 
 The simple use cases we are currently gathering try to show how we can, from an existing QC calculation, upload the files to a public server, parse the results with Quixote modules (Jumbo converters), structure them with CML and a related compchem dictionary, store them in a database (RDF format), and retrieve them through web queries (at first, by using the SPARQL language) or HTML browsing. The importance of the use case is to show that this process is useful in some scientific or educational way, to guide Quixote future development.
 
-You can see the minutes of [http://okfnpad.org/quixote20101126 the meeting on November 26] to see a list of ideas for use cases.
+You can see the minutes of [[http://okfnpad.org/quixote20101126|the meeting on November 26]] to see a list of ideas for use cases.
 
-Currently, we are working to develop a use case around the [http://quixote.wikispot.org/Collaborative_projects#Cyclo cyclobutadiene mysteries].
+Currently, we are working to develop a use case around the [[http://quixote.wikispot.org/Collaborative_projects#Cyclo|cyclobutadiene mysteries]].
 
 = Design(s) =
 
@@ -133,22 +133,22 @@ A short description of the different systems appearing in the diagrams (more sui
 
 The first overview diagram shows the main components of the Quixote system, and the data flows. Some components are optional (such as the RSS Feed System), and others may be missing. This diagram may help to refine the list of functionality required.
 
-[[Image(overview.png)]]
-(OpenOffice.org 3 - Draw original file [[File(overview.odg)]])
+{{images/overview.png}}
+(OpenOffice.org 3 - Draw original file [[files/overview.odg|overview.odg]])
 
 How does this architecture map to the specific components we are using or we plan to use? This annotated overview diagram tries to answer this question:
 
-[[Image(annotatedOverview.png)]]
-(OpenOffice.org 3 - Draw original file [[File(annotatedOverview.odg)]])
+{{images/annotatedOverview.png}}
+(OpenOffice.org 3 - Draw original file [[files/annotatedOverview.odg|annotatedOverview.odg]])
 
 Finally, we have already tested a raw system using Lensfield2. It would correspond to the Publishing System of the overview diagram:
 
-[[Image(publishingSystem.png)]]
-(OpenOffice.org 3 - Draw original file [[File(publishingSystem.odg)]])
+{{images/publishingSystem.png}}
+(OpenOffice.org 3 - Draw original file [[files/publishingSystem.odg|publishingSystem.odg]])
 
 ==Peter Murray-Rust==
 
-See [http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2621 Components of the Quixote Open computational chemistry system and the WWMM].
+See [[http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2621|Components of the Quixote Open computational chemistry system and the WWMM]].
 
 ====Philosophy====
 
@@ -194,19 +194,19 @@ Then, you can have users for which all this process is transparent (they just se
 
 = Roadmap =
 
-'''Note: This is an incomplete list.'''
+**Note: This is an incomplete list.**
 
 Current efforts in the Quixote project focus on:
 
  * Build a basic system: basic uploading, basic structuring, basic web search and browse capabilities.
- * Build parsers for different QC software. See ["Codes"] and ["Parsing"].
+ * Build parsers for different QC software. See [[Codes]] and [[Parsing]].
  * Develop use cases and scenarios.
  * Make a list of requirements for the system.
  * Refine the list of stakeholders.
- * Write an introductory document for newcomers. See [http://quixote.wikispot.org/Collaborative_projects#JChemInf Journal of Cheminformatics Paper].
- * Build dictionaries (start by documenting CML and compchem). See ["CML"] and ["Dictionaries"].
+ * Write an introductory document for newcomers. See [[http://quixote.wikispot.org/Collaborative_projects#JChemInf|Journal of Cheminformatics Paper]].
+ * Build dictionaries (start by documenting CML and compchem). See [[CML]] and [[Dictionaries]].
  * ...
 
 = Meetings =
 
- * ["First Quixote Conference - 22nd-23rd March 2010"]
+ * [[First_Quixote_Conference_-_22nd-23rd_March_2010]]

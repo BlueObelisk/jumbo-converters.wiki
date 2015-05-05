@@ -1,4 +1,4 @@
-[[TableOfContents]]
+<<toc>>
 
 
 = Executive summary =
@@ -28,7 +28,7 @@ mvn install
 
  * Pablo Echenique: I have found that, sometimes, deleting the hidden {{{.m2}}} maven folder in my home solves compiling problems with maven.
 
- * Pablo Echenique: [http://www.redleopard.com/2009/04/macroman-encoding-creeps-into-maven/ It seems] that MacOS is stupid enough as not to use UTF-8 as default encoding, which may cause problems. Therefore, you might want to add these lines to your {{{pom.xml}}} file at the top of your maven repository folder:
+ * Pablo Echenique: [[http://www.redleopard.com/2009/04/macroman-encoding-creeps-into-maven/|It seems]] that MacOS is stupid enough as not to use UTF-8 as default encoding, which may cause problems. Therefore, you might want to add these lines to your {{{pom.xml}}} file at the top of your maven repository folder:
 
 {{{
   <properties>
@@ -46,9 +46,9 @@ mvn install
 
 == If you are behind a proxy server ==
 
-If you're using a proxy server, then you will need to tell Maven your proxy settings so that it will use them when attempting any downloads. (See also ["Mercurial"].)
+If you're using a proxy server, then you will need to tell Maven your proxy settings so that it will use them when attempting any downloads. (See also [[Mercurial]].)
 
-The proxy settings go in the file '''$HOME/.m2/settings.xml'''. If the files doesn't exist, you need to create it and put the following in it:
+The proxy settings go in the file **$HOME/.m2/settings.xml**. If the files doesn't exist, you need to create it and put the following in it:
 
 {{{
 <settings>
@@ -63,7 +63,7 @@ The proxy settings go in the file '''$HOME/.m2/settings.xml'''. If the files doe
 </settings>
 }}}
 
-Unfortunately, as of this writing, Maven didn't take the settings for an https proxy from the settings.xml file. To get things to work you will need to set the '''MAVEN_OPTS''' environment variable with the proxy settings to pass to maven as shown below:
+Unfortunately, as of this writing, Maven didn't take the settings for an https proxy from the settings.xml file. To get things to work you will need to set the **MAVEN_OPTS** environment variable with the proxy settings to pass to maven as shown below:
 {{{
 export MAVEN_OPTS="-Dhttps.proxyHost=my.proxy.url -Dhttps.proxyPort=8080"
 }}}
@@ -139,7 +139,7 @@ yourprojectfolder
         `-- resources <---------- A folder for your test resources.
 }}}
 
-The above directory layout is standard for all maven projects. You can have other additional folders for other project types, see [http://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html "Standard Directory Layout"]
+The above directory layout is standard for all maven projects. You can have other additional folders for other project types, see [[http://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html|"Standard Directory Layout"]]
 
 == POM ==
 
@@ -168,14 +168,14 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
 </project>
 }}}
 
-'''groupId''', '''artifactId''' and '''version''' are three major keys for maven to identify your project or any maven library in maven repository. With the version tag, you can control the version of your project or library.
+**groupId**, **artifactId** and **version** are three major keys for maven to identify your project or any maven library in maven repository. With the version tag, you can control the version of your project or library.
 
 Note: projects of the same group are usually given the same groupId but each project in the same group must have a unique artifactId.
 
 
 == Installing Maven ==
 
-Maven works almost out of box after you extract maven binary into a folder. Maven binary and installation instruction are given [http://maven.apache.org/download.html here]. It is recommended to stay with version 2.2.1 since this is what we use for all other projects.
+Maven works almost out of box after you extract maven binary into a folder. Maven binary and installation instruction are given [[http://maven.apache.org/download.html|here]]. It is recommended to stay with version 2.2.1 since this is what we use for all other projects.
 
 
 == Compiling your project with Maven ==
@@ -195,7 +195,7 @@ Maven generates the following output:
 Scanning for projects...
 ------------------------------------------------------------------------
 Building My Application
-   task-segment: [install]
+   task-segment: [[install]]
 ------------------------------------------------------------------------
 ...
 -------------------------------------------------------
@@ -207,9 +207,9 @@ Results :
 
 Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
 
-[jar:jar]
+[[jar:jar]]
 Building jar: ...
-[install:install]
+[[install:install]]
 Installing ...
 ------------------------------------------------------------------------
 BUILD SUCCESSFUL
@@ -240,7 +240,7 @@ yourprojectfolder> mvn clean install
 
 == Remove all project artifacts that have been installed into your local Maven repository ==
 
-The repository is usually found at {{{~/.m2}}}). Run this command from ''<project-root>'':
+The repository is usually found at {{{~/.m2}}}). Run this command from //<project-root>//:
 
 {{{
 mvn build-helper:remove-project-artifact
@@ -250,7 +250,7 @@ mvn build-helper:remove-project-artifact
 
 It is often useful to be able to execute individual classes from the maven command line - particularly during development.
 
-An example for the [https://bitbucket.org/cml/cmllite-validator-code] is the following:
+An example for the [[https://bitbucket.org/cml/cmllite-validator-code]] is the following:
 
 {{{
 mvn \
@@ -261,6 +261,6 @@ exec:java \
 }}}
 
  * The -o flag runs maven in offline mode, so it doesn't check for any updates to dependencies
- * [http://mojo.codehaus.org/exec-maven-plugin/java-mojo.html exec:java] sets the maven goal to execute some java code
- * '''-Dexec.mainClass''' defines the variable '''exec.mainClass''', which specifies the main class to execute. In the cmllite-validator code example, the class we wish to execute is the CmlLiteValidator class, which lives in the directory: <project_root>/src/main/java/org/xmlcml/www/CmlLiteValidator.java In the maven convention, the class path for the file is therefore '''org.xmlcml.www.CmlLiteValidator''', so this is what we pass in using the mainClass argument. The main class of this file will then be executed/
+ * [[http://mojo.codehaus.org/exec-maven-plugin/java-mojo.html|exec:java]] sets the maven goal to execute some java code
+ * **-Dexec.mainClass** defines the variable **exec.mainClass**, which specifies the main class to execute. In the cmllite-validator code example, the class we wish to execute is the CmlLiteValidator class, which lives in the directory: <project_root>/src/main/java/org/xmlcml/www/CmlLiteValidator.java In the maven convention, the class path for the file is therefore **org.xmlcml.www.CmlLiteValidator**, so this is what we pass in using the mainClass argument. The main class of this file will then be executed/
  * -Dexec.args - this specifies a list of space-separated arguments that will be passed to the main method.

@@ -10,4 +10,4 @@ Primary help pages:
  * [wiki:wikispot:"Help with Lists"]
  * [wiki:wikispot:"Help with Macros"]
 
-Other information may be in this site's ["FAQ"], or in the [wiki:wikispot:"Documentation" main Wiki Spot documentation].
+Other information may be in this site's [[FAQ]], or in the [wiki:wikispot:"Documentation" main Wiki Spot documentation].

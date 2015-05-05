@@ -1,26 +1,26 @@
-[[TableOfContents]]
+<<toc>>
 
 JUMBO-Converters are modules that transform inputs into outputs, usually 1:1 such as Foo2CML and CML2Foo.
 
-Primary site: [https://bitbucket.org/wwmm/jumboconverters-compchem]
+Primary site: [[https://bitbucket.org/wwmm/jumboconverters-compchem]]
 
 = Running the converters =
 
-This page is concerned with the philosophy and design of the converters. If you are just interested in running them, please go the the [http://quixote.wikispot.org/Tutorials_and_problems#head-3f3979152d76625356b090db3fc81300f47cf760 Tutorials and problems] page.
+This page is concerned with the philosophy and design of the converters. If you are just interested in running them, please go the the [[http://quixote.wikispot.org/Tutorials_and_problems#head-3f3979152d76625356b090db3fc81300f47cf760|Tutorials and problems]] page.
 
 = Overview of the parsing philosophy =
 
-The approach that has been adopted by the parsers is to break the monolithic text block of the logfile into a series of separate '''chunks''' that encapsulate a coherent piece of data.
+The approach that has been adopted by the parsers is to break the monolithic text block of the logfile into a series of separate **chunks** that encapsulate a coherent piece of data.
 
-There may be many repeated chunks within a log file. For example, if a chunk is an SCF calculation, for a single-point energy calculation there would just be a single ''SCF chunk'', whereas for a geometry optimisation calculation, there would be as many SCF chunks as there were SCF calculations.
+There may be many repeated chunks within a log file. For example, if a chunk is an SCF calculation, for a single-point energy calculation there would just be a single //SCF chunk//, whereas for a geometry optimisation calculation, there would be as many SCF chunks as there were SCF calculations.
 
 Chunks are often nested, so using the geometry optimisation example, a single geometry optimisation step would itself be a chunk, and this in turn would contain (one or more) SCF chunks. There would then be as many geometry optimisation step chunks as there were geometry optimisation steps.
 
-For a more detailed explanation, please see the pages on ["Chunkers"] and ["Block"], and also the older ["How converters work"].
+For a more detailed explanation, please see the pages on [[Chunkers]] and [[Block]], and also the older [[How_converters_work]].
 
-Parsing is currently a multi-stage process. The parser reads the log files and converts it into "raw" XML. This process splits the file up into '''modules''', each module corresponding to a '''chunk''' in the file. Within each module the text is preserved, so there is no loss of data from the log file; additional structure and annotation have just been added.
+Parsing is currently a multi-stage process. The parser reads the log files and converts it into "raw" XML. This process splits the file up into **modules**, each module corresponding to a **chunk** in the file. Within each module the text is preserved, so there is no loss of data from the log file; additional structure and annotation have just been added.
 
-Each module is then parsed separately. The module may be parsed into a number of sub-modules or have data extracted into '''records'''.
+Each module is then parsed separately. The module may be parsed into a number of sub-modules or have data extracted into **records**.
 
 The process of parsing a module into a record is the only process that removes text from the log file, but this is also the process of marking up data, so again nothing should be lost.
 
@@ -36,13 +36,13 @@ Jumbo converters are written in Java, although the template parsing technology i
 
 The reference parser for computational chemistry is the NWChem parser, so any examples will refer to it.
 
-The java class that controls the two-stage parsing for the NWChem is [https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/java/org/xmlcml/cml/converters/compchem/nwchem/log/NWChemLog2CompchemConverter.java NWChemLog2CompchemConverter.java].
+The java class that controls the two-stage parsing for the NWChem is [[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/java/org/xmlcml/cml/converters/compchem/nwchem/log/NWChemLog2CompchemConverter.java|NWChemLog2CompchemConverter.java]].
 
-The first stage (controlled by the [https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/java/org/xmlcml/cml/converters/compchem/nwchem/log/NWChemLog2XMLConverter.java NWChemLog2XMLConverter.java] class), uses the [https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/templates/topTemplate.xml topTemplate.xml] file to include the various XML templates that parse the different chunks of the logfile.
+The first stage (controlled by the [[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/java/org/xmlcml/cml/converters/compchem/nwchem/log/NWChemLog2XMLConverter.java|NWChemLog2XMLConverter.java]] class), uses the [[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/templates/topTemplate.xml|topTemplate.xml]] file to include the various XML templates that parse the different chunks of the logfile.
 
-The second stage (controlled by the [https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/java/org/xmlcml/cml/converters/compchem/nwchem/log/NWChemLogXML2CompchemConverter.java NWChemLogXML2CompchemConverter.java] class), uses the transforms in the [https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/nwchem2compchem.xml nwchem2compchem.xml] to manipulate the raw XML into a [http://www.xml-cml.org/convention/compchem convention]-compliant form.
+The second stage (controlled by the [[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/java/org/xmlcml/cml/converters/compchem/nwchem/log/NWChemLogXML2CompchemConverter.java|NWChemLogXML2CompchemConverter.java]] class), uses the transforms in the [[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/nwchem2compchem.xml|nwchem2compchem.xml]] to manipulate the raw XML into a [[http://www.xml-cml.org/convention/compchem|convention]]-compliant form.
 
-See ["Declarative parsing syntax"] for a complete list of the rules followed by the parsers and their relations to the template XML files.
+See [[Declarative_parsing_syntax]] for a complete list of the rules followed by the parsers and their relations to the template XML files.
 
 == Parsing a module with a template ==
 
@@ -73,7 +73,7 @@ repeat="*">\s*{I,compchem:iterationIndex}\s+{F,compchem:totalEnergy}\s+{E,n:gnor
 <!-- The XML elements created with the records can be manipulated with transforms. See the 'Transforming the raw XML'
 section below for more information -->
 <transform process="addUnits"
-xpath=".//cml:scalar[@dictRef='compchem:totalEnergy']"
+xpath=".//cml:scalar[[@dictRef='compchem:totalEnergy']]"
 value="nonsi:hartree"
 />
 
@@ -90,17 +90,17 @@ PARSED OUTPUT
 
 The possible ATTRIBUTES on a template are:
 
- * '''id''' - this should be a unique identifier. The text that is parsed by the template will be extracted into a cml module with a templateRef (in the cmlx namespace) of the id. In other words the text parsed by the template with id="foo" will end up in a module as shown below:
+ * **id** - this should be a unique identifier. The text that is parsed by the template will be extracted into a cml module with a templateRef (in the cmlx namespace) of the id. In other words the text parsed by the template with id="foo" will end up in a module as shown below:
 {{{<module xmlns="http://www.xml-cml.org/schema" xmlns:cmlx="http://www.xml-cml.org/schema/cmlx" cmlx:templateRef="foo">
 PARSED TEXT
 </module>}}}
- * '''name''' - used to give a name to the template and is currently unused.
- * '''repeat''' - the number of times that a template will be matched within the file. If repeat="1" then the template will only be matched once, regardless how many times the '''pattern''' is matched in the file. repeat="*" means the template will be matched as many times as the '''pattern''' is matched.
- * '''newline''' - the character that is used to indicate a new line in the regular expression used in the pattern or endPattern. The default is  the dollar character, i.e. newline="$"
- * '''pattern''', '''pattern2''', '''pattern3'''… -  the regular expression used to trigger this template to start parsing text. The pattern may extend over more then one line if the '''newline''' character (see above) features in the expression. For example, pattern="\Number One$\s*The Larch\s*" would only match the line "Number One" if it were followed by "The Larch". Multiple patterns can be specified using the attributes pattern2, pattern3...
- * '''endPattern''', '''endPattern2''', '''endPattern3'''… - as for pattern (see above), but this matches where the template stops parsing. If endPattern="~", then if the end of the text that this template is parsing is reached, the entire text will be included in the template. If the endPattern is anything other then "~", then no text will not be included in the template and the entire text will be available for matching by another template within the parent.
- * '''offset''', '''offset2''', '''offset3'''… - the number of lines either side of the match to include within the template. WIth the default of "0", all the text from (and including) the first matched line is included in the template. An offset of "-2" includes the two lines before the match, an offset of "3" excludes the first line of the match, and the two lines following it. If no offset is specified (or only offset is specified) the offset will apply to all matches (i.e. pattern, pattern2, pattern3…). If, for example, offset2 is specified, then this is the offset that will be applied when pattern2 is matched.
- * '''endOffset''', '''endOffset2''', '''endOffset3'''… - the number of lines to include in the template after the endPattern match. With the default of "0", the line matched by endPattern is NOT included, and this line is pushed into the containing template, where it may be matched by the pattern of another template. An endOffset of 2, includes the endPattern line, and the one after. An endOffest of "-1" excludes the line preceding the match as well.
+ * **name** - used to give a name to the template and is currently unused.
+ * **repeat** - the number of times that a template will be matched within the file. If repeat="1" then the template will only be matched once, regardless how many times the **pattern** is matched in the file. repeat="*" means the template will be matched as many times as the **pattern** is matched.
+ * **newline** - the character that is used to indicate a new line in the regular expression used in the pattern or endPattern. The default is  the dollar character, i.e. newline="$"
+ * **pattern**, **pattern2**, **pattern3**… -  the regular expression used to trigger this template to start parsing text. The pattern may extend over more then one line if the **newline** character (see above) features in the expression. For example, pattern="\Number One$\s*The Larch\s*" would only match the line "Number One" if it were followed by "The Larch". Multiple patterns can be specified using the attributes pattern2, pattern3...
+ * **endPattern**, **endPattern2**, **endPattern3**… - as for pattern (see above), but this matches where the template stops parsing. If endPattern="~", then if the end of the text that this template is parsing is reached, the entire text will be included in the template. If the endPattern is anything other then "~", then no text will not be included in the template and the entire text will be available for matching by another template within the parent.
+ * **offset**, **offset2**, **offset3**… - the number of lines either side of the match to include within the template. WIth the default of "0", all the text from (and including) the first matched line is included in the template. An offset of "-2" includes the two lines before the match, an offset of "3" excludes the first line of the match, and the two lines following it. If no offset is specified (or only offset is specified) the offset will apply to all matches (i.e. pattern, pattern2, pattern3…). If, for example, offset2 is specified, then this is the offset that will be applied when pattern2 is matched.
+ * **endOffset**, **endOffset2**, **endOffset3**… - the number of lines to include in the template after the endPattern match. With the default of "0", the line matched by endPattern is NOT included, and this line is pushed into the containing template, where it may be matched by the pattern of another template. An endOffset of 2, includes the endPattern line, and the one after. An endOffest of "-1" excludes the line preceding the match as well.
 
 === Records ===
 
@@ -112,7 +112,7 @@ Unlike the templates, where each template is tried in turn against each line of 
 
 An empty record (such as <record repeat="2"/>) can be used to "gobble" lines (which are discarded).
 
-If the record has content, then the text of the line is parsed into a CML list with a templateRef as specified by the '''id''' of the record.
+If the record has content, then the text of the line is parsed into a CML list with a templateRef as specified by the **id** of the record.
 
 A simple example to read the XYZ format geometry printed in an NWChem output is shown below. The text that is to be parsed is:
 
@@ -166,7 +166,7 @@ This result of this parsing is as follows:
 
 The templates contain their own internal testing framework, in the form of one or more pairs of comment blocks within them.
 
-A comment block with the '''class''' attribute "example.input" should contain a small representative chunk of text that the parsers can be tested with. The '''id''' attribute is used to match the example input with the the representative output that should be produced when the template acts on the sample text.
+A comment block with the **class** attribute "example.input" should contain a small representative chunk of text that the parsers can be tested with. The **id** attribute is used to match the example input with the the representative output that should be produced when the template acts on the sample text.
 
 An input comment is shown below:
 
@@ -226,11 +226,11 @@ The matching example.output comment is below:
   </comment>
 }}}
 
-It is possible for the templates to contain multiple examples, provided that each pair has matching '''id''' attributes. In this case, each matching pair will be tested in turn and all must pass for the unit test to be successful.
+It is possible for the templates to contain multiple examples, provided that each pair has matching **id** attributes. In this case, each matching pair will be tested in turn and all must pass for the unit test to be successful.
 
 For the NWChem logfile templates, the code that runs these tests lives in the file:
 
-[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/test/java/org/xmlcml/cml/converters/compchem/nwchem/log/TemplateUnitTests.java TemplateUnitTests.java]
+[[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/test/java/org/xmlcml/cml/converters/compchem/nwchem/log/TemplateUnitTests.java|TemplateUnitTests.java]]
 
 To test and develop an individual template (using the xyz template as an example), the following line needs to be added to the TemplateTest.java file.
 
@@ -238,7 +238,7 @@ To test and develop an individual template (using the xyz template as an example
    @Test public void testXyz()                                   {runTemplateTest("xyz");}
 }}}
 
-The individual test can be run from within Eclipse, but from the command-line, it only appears possible to run all of the TemplateTests (see note below), using the following command, whilst sat in the '''jumboconverters-compchem/jc-compchem-nwchem''' directory:
+The individual test can be run from within Eclipse, but from the command-line, it only appears possible to run all of the TemplateTests (see note below), using the following command, whilst sat in the **jumboconverters-compchem/jc-compchem-nwchem** directory:
 
 {{{
 mvn -Dtest="log.TemplateUnitTests" test
@@ -257,9 +257,9 @@ Error: template expected:<3> but was:<4>
         <array dataType="xsd:integer" dictRef="cc:serial" size="3">1 2 13</array>
 }}}
 
-The chunk of test after the '''------------test---------------------''' line, and excluding the '''<?xml version="1.0" encoding="UTF-8"?>''' line is the output of the test. This should be checked, and if correct, placed in the '''<comment class="example.output" id="xyz">''' tag in the template. Re-running the test should then lead to a successful result.
+The chunk of test after the **------------test---------------------** line, and excluding the **<?xml version="1.0" encoding="UTF-8"?>** line is the output of the test. This should be checked, and if correct, placed in the **<comment class="example.output" id="xyz">** tag in the template. Re-running the test should then lead to a successful result.
 
-'''Note:'''' The discussion at [http://stackoverflow.com/questions/1873995/run-a-single-test-method-with-maven stackoverflow] and [http://maven.apache.org/plugins/maven-surefire-plugin/examples/single-test.html maven documentation] suggests that the following syntax should work:
+**Note:**' The discussion at [[http://stackoverflow.com/questions/1873995/run-a-single-test-method-with-maven|stackoverflow]] and [[http://maven.apache.org/plugins/maven-surefire-plugin/examples/single-test.html|maven documentation]] suggests that the following syntax should work:
 
 {{{
 mvn -Dtest="log.TemplateTest#testXyz" test
@@ -273,38 +273,38 @@ As has been mentioned, the parsing is a two-stage process, consisting of marking
 
 The transforms can either be applied within the template, after the text has been parsed and marked up, or as an entirely separate step, once the whole file has been parsed.
 
-The transformation process relies heavily on the powerful [http://en.wikipedia.org/wiki/XPath XPath] language. A short tutorial on xpath can be found [http://www.w3schools.com/xpath/ here].
+The transformation process relies heavily on the powerful [[http://en.wikipedia.org/wiki/XPath|XPath]] language. A short tutorial on xpath can be found [[http://www.w3schools.com/xpath/|here]].
 
-The philosophy of the transforms is very similar to the idea of templates in [http://en.wikipedia.org/wiki/XSLT xslt], using the idea of "nodeset" to which operations are applied.
+The philosophy of the transforms is very similar to the idea of templates in [[http://en.wikipedia.org/wiki/XSLT|xslt]], using the idea of "nodeset" to which operations are applied.
 
 The transforms are carried out by elements like the following:
 
 {{{
-<transform process="addAttribute" xpath="./cml:module[@cmlx:templateRef='job']" name="id" value="job" />
+<transform process="addAttribute" xpath="./cml:module[[@cmlx:templateRef='job']]" name="id" value="job" />
 }}}
 
-In this case, the attribute '''id="job"''' will be added to all cml modules that are direct children of the document, and have the '''templateRef''' "job".
+In this case, the attribute **id="job"** will be added to all cml modules that are direct children of the document, and have the **templateRef** "job".
 
-The transforms have a '''process''' which defines the operation that will be carried out, almost all have an '''xpath''' that is an xpath expression indicating the elements the process will be applied to (the nodeset), and a variable number of arguments, depending on the process being carried out.
+The transforms have a **process** which defines the operation that will be carried out, almost all have an **xpath** that is an xpath expression indicating the elements the process will be applied to (the nodeset), and a variable number of arguments, depending on the process being carried out.
 
-A brief overview of the key transformations follows below, however, for those with a strong constitution, a more comprehensive documentation can be found by examining the code in the file [https://bitbucket.org/wwmm/jumbo-converters/src/70177413324664eba715386fd335d2f2d1f00faf/jumbo-converters-core/src/main/java/org/xmlcml/cml/converters/text/TransformElement.java TransformElement.java]
+A brief overview of the key transformations follows below, however, for those with a strong constitution, a more comprehensive documentation can be found by examining the code in the file [[https://bitbucket.org/wwmm/jumbo-converters/src/70177413324664eba715386fd335d2f2d1f00faf/jumbo-converters-core/src/main/java/org/xmlcml/cml/converters/text/TransformElement.java|TransformElement.java]]
 
-The text from ~ line 160, starting with the comment '''// process values''' lists the processes that are available.
+The text from ~ line 160, starting with the comment **// process values** lists the processes that are available.
 
 Various miscellaneous notes will be added in the section below, which will be merged into the documentation in due course.
 
 === Key Transforms ===
 
- * '''addAttribute''' - add an attribute of type '''name''' and value '''value''' to all nodes in the '''xpath''' nodeset. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by '''xpath''', in string or number form. If '''name''' consists of two strings separated by a colon, SOMETHING EXCITING HAPPENS...
+ * **addAttribute** - add an attribute of type **name** and value **value** to all nodes in the **xpath** nodeset. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by **xpath**, in string or number form. If **name** consists of two strings separated by a colon, SOMETHING EXCITING HAPPENS...
 
 {{{
   <transform process="addAttribute"
                    xpath=".//cml:molecule"
                    name="formalCharge"
-                   value="$number(.//cml:scalar[@dictRef='g:charge'])" />
+                   value="$number(.//cml:scalar[[@dictRef='g:charge']])" />
 }}}
 
- * '''addChild''' - this will create a child element of the nodes specified by the '''xpath'''. The only required argument is '''elementName''', which specifies the type of element to create. Other supported arguments are: '''id''', '''dictRef''' and '''value'''. The '''position''' argument specifies where the child will be created in the list of children. position="0" creates it as the first child, "1", the second etc. With no position argument, the child is added as the last child. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by '''xpath''', in string or number form.
+ * **addChild** - this will create a child element of the nodes specified by the **xpath**. The only required argument is **elementName**, which specifies the type of element to create. Other supported arguments are: **id**, **dictRef** and **value**. The **position** argument specifies where the child will be created in the list of children. position="0" creates it as the first child, "1", the second etc. With no position argument, the child is added as the last child. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by **xpath**, in string or number form.
 
 {{{
  <transform process="addChild"
@@ -316,7 +316,7 @@ Various miscellaneous notes will be added in the section below, which will be me
 }}}
 
 
- * '''addDictRef''' - this will add a '''dictRef''' attribute with the specified value to the nodes defined by '''xpath'''.
+ * **addDictRef** - this will add a **dictRef** attribute with the specified value to the nodes defined by **xpath**.
 
 {{{
 <transform process="addDictRef"
@@ -324,25 +324,25 @@ Various miscellaneous notes will be added in the section below, which will be me
                  value="cc:popanal "/>
 }}}
 
- * '''addId''' - this adds an '''id'''with the value specified by the '''value''' argument to the nodeset specified in the '''xpath'''.
+ * **addId** - this adds an **id**with the value specified by the **value** argument to the nodeset specified in the **xpath**.
 
 {{{
   <transform process="addId"
                   value="mol9999"
-                  xpath=".//cml:molecule[starts-with(@id,'a')]" />
+                  xpath=".//cml:molecule[[starts-with(@id,'a')]]" />
 }}}
 
- * '''addMap''' - for every node in the nodeset specified by '''xpath''', this creates a '''cml:map''' with the specified '''id''' that links the '''values''' of the nodes in the '''from''' nodeset to that in the '''to''' nodeset.
+ * **addMap** - for every node in the nodeset specified by **xpath**, this creates a **cml:map** with the specified **id** that links the **values** of the nodes in the **from** nodeset to that in the **to** nodeset.
 
 {{{
   <transform process="addMap"
                    xpath="."
                    id="variableConstantMap"
-                   from=".//cml:scalar[@dictRef='g:variable' or @dictRef='g:const']"
-                   to=".//cml:scalar[@dictRef='g:value']" />
+                   from=".//cml:scalar[[@dictRef='g:variable'|or @dictRef='g:const']]"
+                   to=".//cml:scalar[[@dictRef='g:value']]" />
 }}}
 
- * '''addNamespace''' - this will add a namespace element of the form xmlns:'''name'''="'''value'''" to every element in the nodeset returned by '''xpath'''.
+ * **addNamespace** - this will add a namespace element of the form xmlns:**name**="**value**" to every element in the nodeset returned by **xpath**.
 
 {{{
   <transform process="addNamespace"
@@ -352,112 +352,112 @@ Various miscellaneous notes will be added in the section below, which will be me
 }}}
 
 
- * '''addSibling''' - this will add a sibling element to each node in the '''xpath''' nodeset, with the type of element being that specified in '''elementName''' and the elements id attribute as specified by '''id''' argument. The '''position''' argument indicates where the element will be created, "0" creates the element before node, "1" creates it after the current node. If there are multiple siblings to the current node, "-2" would create it 2 nodes down from the current node, "2", one up from it etc. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by '''xpath''', in string or number form.
+ * **addSibling** - this will add a sibling element to each node in the **xpath** nodeset, with the type of element being that specified in **elementName** and the elements id attribute as specified by **id** argument. The **position** argument indicates where the element will be created, "0" creates the element before node, "1" creates it after the current node. If there are multiple siblings to the current node, "-2" would create it 2 nodes down from the current node, "2", one up from it etc. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by **xpath**, in string or number form.
 
 {{{
   <transform process="addSibling"
-                  xpath="./cml:module[@id='calculation']/cml:module[@cmlx:templateRef='l202.rotconst']"
+                  xpath="./cml:module[[@id='calculation']]/cml:module[[@cmlx:templateRef='l202.rotconst']]"
                   elementName="cml:module"
                   id="l202.group"
                   position="1" />
 }}}
 
- * '''addUnits''' - this will add a '''units''' attribute to the element with the value specified in the '''value''' argument. The value should be of the form '''namespace:id''', where namespace refers to one of the [http://www.xml-cml.org/dictionary/ units dictionaries] and the id points to the actual unit. In the example below, the namespace refers to the [http://www.xml-cml.org/unit/nonSi/ non-si unit dictionary] and the id links to the entry for the [http://www.xml-cml.org/unit/nonSi/#hartree hartree].
+ * **addUnits** - this will add a **units** attribute to the element with the value specified in the **value** argument. The value should be of the form **namespace:id**, where namespace refers to one of the [[http://www.xml-cml.org/dictionary/|units dictionaries]] and the id points to the actual unit. In the example below, the namespace refers to the [[http://www.xml-cml.org/unit/nonSi/|non-si unit dictionary]] and the id links to the entry for the [[http://www.xml-cml.org/unit/nonSi/#hartree|hartree]].
 
 {{{
   <transform process="addUnits"
-  xpath=".//cml:scalar[@dictRef='compchem:total_energy']"
+  xpath=".//cml:scalar[[@dictRef='compchem:total_energy']]"
   value="nonsi:hartree"
   />
 }}}
 
- * '''copy''' - this copies the nodes defined by '''xpath''' to the xpath defined by the '''to''' argument, which is relative to the element being copied. e.g. if '''to''' is ".", then the element and its children will be copied to become children of itself. If the element has an '''id''' attribute, this will have the string ".copy" appended to it, if not, an id of "n.copy" will be created, where n is the index of the node in the original xpath.
+ * **copy** - this copies the nodes defined by **xpath** to the xpath defined by the **to** argument, which is relative to the element being copied. e.g. if **to** is ".", then the element and its children will be copied to become children of itself. If the element has an **id** attribute, this will have the string ".copy" appended to it, if not, an id of "n.copy" will be created, where n is the index of the node in the original xpath.
 
 {{{
 <transform process="copy"
-                xpath="(//cml:list[@cmlx:templateRef='l914_excit2'])[1]"
+                xpath="(//cml:list[[@cmlx:templateRef='l914_excit2']])[[1]]"
                  to="."/>
 }}}
 
- * '''createAngle''' - TODO
+ * **createAngle** - TODO
 
 {{{
 <transform process="createAngle"
-                 xpath=".//cml:list/cml:list[cml:atom]"
-                atomRefs="$string(cml:scalar[3]) $string(cml:scalar[1]) $string(cml:atom/@id)" value="$string(cml:scalar[4])" />
+                 xpath=".//cml:list/cml:list[[cml:atom]]"
+                atomRefs="$string(cml:scalar[[3]]) $string(cml:scalar[[1]]) $string(cml:atom/@id)" value="$string(cml:scalar[[4]])" />
 }}}
 
- * '''createArray''' - this will create a cml:array at each of the nodes in the '''xpath''' query from the cml:scalar nodes generated by the '''from''' xpath query. If only one node is supplied, the contents of the node will be separated by whitespace and the array created from these. Arrays can only be created for integer or double data types. The scalar nodes with then be discarded.
+ * **createArray** - this will create a cml:array at each of the nodes in the **xpath** query from the cml:scalar nodes generated by the **from** xpath query. If only one node is supplied, the contents of the node will be separated by whitespace and the array created from these. Arrays can only be created for integer or double data types. The scalar nodes with then be discarded.
 
 {{{
    <transform process="createArray"
                    xpath="."
-                  from="./cml:list[@cmlx:templateRef='length']/cml:scalar[@dictRef='g:symbol']"/>
+                  from="./cml:list[[@cmlx:templateRef='length']]/cml:scalar[[@dictRef='g:symbol']]"/>
 }}}
 
- * '''createAtom''' - TODO
+ * **createAtom** - TODO
 
 {{{
   <transform process="createAtom"
-                  xpath=".//cml:scalar[@dictRef='cc:elementType']" />
+                  xpath=".//cml:scalar[[@dictRef='cc:elementType']]" />
 }}}
 
- * '''createDate''' - TODO
+ * **createDate** - TODO
 
 {{{
  <transform process="createDate"
-                 xpath=".//cml:list[@dictRef='g:archive1']/cml:scalar[9]"
+                 xpath=".//cml:list[[@dictRef='g:archive1']]/cml:scalar[[9]]"
                  format="dd-MMM-yyyy"
                  dictRef="cc:date"/>
 }}}
 
- * '''createDouble''' - TODO
+ * **createDouble** - TODO
 
 {{{
  <transform process="createDouble"
-                 xpath=".//cml:list[@dictRef='g:archive.namevalue']/cml:scalar[@dictRef='x:HF']"
+                 xpath=".//cml:list[[@dictRef='g:archive.namevalue']]/cml:scalar[[@dictRef='x:HF']]"
                  dictRef="cc:hfenergy" />
 }}}
 
- * '''createForumla''' - TODO
+ * **createForumla** - TODO
 
 {{{
   <transform process="createFormula"
-                  xpath=".//cml:list[@dictRef='g:archive1']/cml:scalar[7]"/>
+                  xpath=".//cml:list[[@dictRef='g:archive1']]/cml:scalar[[7]]"/>
 }}}
 
- * '''createLength''' - TODO
+ * **createLength** - TODO
 
 {{{
   <transform process="createLength"
-                  xpath=".//cml:list/cml:list[cml:atom]"
-                  atomRefs="$string(cml:scalar[1]) $string(cml:atom/@id)" value="$string(cml:scalar[2])"/>
+                  xpath=".//cml:list/cml:list[[cml:atom]]"
+                  atomRefs="$string(cml:scalar[[1]]) $string(cml:atom/@id)" value="$string(cml:scalar[[2]])"/>
 }}}
 
- * '''createList''' - this will take a list of nodes from the '''xpath''' and, if they are cml modules, it will convert them to cml lists.
+ * **createList** - this will take a list of nodes from the **xpath** and, if they are cml modules, it will convert them to cml lists.
 
 {{{
    <transform process="createList"
-                    xpath=".//cml:module[@cmlx:templateRef='multipole']"/>
+                    xpath=".//cml:module[[@cmlx:templateRef='multipole']]"/>
 }}}
 
- * '''createMatrix''' - TODO
+ * **createMatrix** - TODO
 
 {{{
       <transform process="createMatrix33"
                       xpath="." dictRef="g:axis"
-                      from=".//cml:scalar[contains(@dictRef,':x.') or contains(@dictRef,':y.') or contains(@dictRef,':z.')]" />
+                      from=".//cml:scalar[[contains(@dictRef,':x.')|or contains(@dictRef,':y.') or contains(@dictRef,':z.')]]" />
 }}}
 
- * '''createMatrix33''' - TODO
+ * **createMatrix33** - TODO
 
 {{{
       <transform process="createMatrix33" xpath="."
                        dictRef="g:axis"
-                       from=".//cml:scalar[contains(@dictRef,':x.') or contains(@dictRef,':y.') or contains(@dictRef,':z.')]" />
+                       from=".//cml:scalar[[contains(@dictRef,':x.')|or contains(@dictRef,':y.') or contains(@dictRef,':z.')]]" />
 }}}
 
- * '''createMolecule''' - this will create a molecule from the list of cml:arrays generated by the 'xpath' query. The length of the arrays indicates the number of atoms, and the '''dictRef''' attribute of each array determines the property of the atom it will be used for. Supported types are: '''x3''', '''y3''', '''z3''' for the coordinates, '''id''', '''elementType''', '''label''' and '''atomTypeRef'''. The molecule will be created as a child of the parent of the first array, and the arrays will then be discarded. The gaussian template [https://bitbucket.org/wwmm/jumbo-converters/src/9aa183a356dd/jumbo-converters-compchem/jumbo-converters-compchem-gaussian/src/main/resources/org/xmlcml/cml/converters/compchem/gaussian/log/templates/l202/l202.orient.xml l202.orient.xml] is shown below as an example.
+ * **createMolecule** - this will create a molecule from the list of cml:arrays generated by the 'xpath' query. The length of the arrays indicates the number of atoms, and the **dictRef** attribute of each array determines the property of the atom it will be used for. Supported types are: **x3**, **y3**, **z3** for the coordinates, **id**, **elementType**, **label** and **atomTypeRef**. The molecule will be created as a child of the parent of the first array, and the arrays will then be discarded. The gaussian template [[https://bitbucket.org/wwmm/jumbo-converters/src/9aa183a356dd/jumbo-converters-compchem/jumbo-converters-compchem-gaussian/src/main/resources/org/xmlcml/cml/converters/compchem/gaussian/log/templates/l202/l202.orient.xml|l202.orient.xml]] is shown below as an example.
 
 {{{
 <template id="l202.orient" name="input or standard orientation" repeat="*"
@@ -482,7 +482,7 @@ Various miscellaneous notes will be added in the section below, which will be me
   <record repeat="*" makeArray="true" id="atom">{I,cc:serial}{I,cc:elementType}{I,g:atomicType}{F,cc:x3}{F,cc:y3}{F,cc:z3}</record>
   <record/>
 
-  <transform process="createMolecule" xpath="./cml:list[@cmlx:templateRef='atom']/cml:array" id="mol.l202.orient"/>
+  <transform process="createMolecule" xpath="./cml:list[[@cmlx:templateRef='atom']]/cml:array" id="mol.l202.orient"/>
   <transform process="pullupSingleton" xpath="./cml:list"/>
 
   <comment class="example.output" id="l202.orient">
@@ -533,47 +533,47 @@ Various miscellaneous notes will be added in the section below, which will be me
 </template>
 }}}
 
- * '''createNameValue''' - TODO
+ * **createNameValue** - TODO
 
 {{{
   <transform process="createNameValue"
                   xpath="./cml:list/cml:list"
-                  name=".//cml:scalar[@dictRef='x:name']"
-                 value=".//cml:scalar[@dictRef='x:value']" />
+                  name=".//cml:scalar[[@dictRef='x:name']]"
+                 value=".//cml:scalar[[@dictRef='x:value']]" />
 }}}
 
- * '''createString''' - if '''xpath''' returns a list arrays, then each array will be converted into a cml:scalar with a dataType xsd:string, with the value of the scalar being the values in the array, concatentated as strings and separated by whitespace. If '''xpath''' returns a list of cml:scalars, the the first scalar will be converted to type xsd:string, the value of which will be the concatenation of all the values in the remaining scalar nodes. The remaining scalar nodes will then be deleted. If a single node is returned by '''xpath''' and it is of instance text, then  a new cml:scalar node will be created in its place with an optional id attribute as specified in the '''id''' argument.
+ * **createString** - if **xpath** returns a list arrays, then each array will be converted into a cml:scalar with a dataType xsd:string, with the value of the scalar being the values in the array, concatentated as strings and separated by whitespace. If **xpath** returns a list of cml:scalars, the the first scalar will be converted to type xsd:string, the value of which will be the concatenation of all the values in the remaining scalar nodes. The remaining scalar nodes will then be deleted. If a single node is returned by **xpath** and it is of instance text, then  a new cml:scalar node will be created in its place with an optional id attribute as specified in the **id** argument.
 
 {{{
   <transform process="createString"
                   xpath="./cml:list/cml:scalar"/>
 }}}
 
- * '''createTable''' - TODO
+ * **createTable** - TODO
 
 {{{
   <transform process="createTable"
-                   xpath=".//cml:list[@cmlx:templateRef='symmadapt']" />
+                   xpath=".//cml:list[[@cmlx:templateRef='symmadapt']]" />
 }}}
 
- * '''createTorsion''' - TODO
+ * **createTorsion** - TODO
 
 {{{
  <transform process="createTorsion"
-                 xpath=".//cml:list/cml:list[cml:atom]"
-                atomRefs="$string(cml:scalar[5]) $string(cml:scalar[3]) $string(cml:scalar[1]) $string(cml:atom/@id)" value="$string(cml:scalar[6])" />
+                 xpath=".//cml:list/cml:list[[cml:atom]]"
+                atomRefs="$string(cml:scalar[[5]]) $string(cml:scalar[[3]]) $string(cml:scalar[[1]]) $string(cml:atom/@id)" value="$string(cml:scalar[[6]])" />
 }}}
 
- * '''createVector3''' - for each node specified in the '''xpath''' this will take the nodes listed in the '''to''' argument and create a cml:vector from them, and give it the specified '''dictRef'''. The '''to''' argument must return 3 cml:scalar nodes for this to work.
+ * **createVector3** - for each node specified in the **xpath** this will take the nodes listed in the **to** argument and create a cml:vector from them, and give it the specified **dictRef**. The **to** argument must return 3 cml:scalar nodes for this to work.
 
 {{{
 <transform process="createVector3"
                  xpath="."
                 dictRef="g:coupling.ten"
-                from="./cml:list/cml:list/cml:scalar[contains(@dictRef,'.a.t') or contains(@dictRef,'.b.t') or contains(@dictRef,'.c.t')]"  />
+                from="./cml:list/cml:list/cml:scalar[[contains(@dictRef,'.a.t')|or contains(@dictRef,'.b.t') or contains(@dictRef,'.c.t')]]"  />
 }}}
 
- * '''createWrapper''' - for each node in the '''xpath''' nodeset, this will create an enveloping element of type '''elementName''' that will become the child of the node's parent, and hold the node and all of its children. '''id''' and '''dictRef''' arguments are supported.
+ * **createWrapper** - for each node in the **xpath** nodeset, this will create an enveloping element of type **elementName** that will become the child of the node's parent, and hold the node and all of its children. **id** and **dictRef** arguments are supported.
 
 {{{
 <transform process="createWrapper"
@@ -581,7 +581,7 @@ Various miscellaneous notes will be added in the section below, which will be me
                 elementName="UNPARSED"/>
 }}}
 
- * '''createWrapperMetadata''' - for each node in the '''xpath''' nodelist, if the node is one of a cml:scalar, cml:array, cml:list, cml:table or cml:matrix, and has a "dictRef" attribute, it will remove the dictRef attribute and instead wrap the element in a cml:metadata element, so that, e.g. '''{{{<scalar dataType="xsd:string" dictRef="n:basis_type">ao basis</scalar>}}}''' becomes:
+ * **createWrapperMetadata** - for each node in the **xpath** nodelist, if the node is one of a cml:scalar, cml:array, cml:list, cml:table or cml:matrix, and has a "dictRef" attribute, it will remove the dictRef attribute and instead wrap the element in a cml:metadata element, so that, e.g. **{{{<scalar dataType="xsd:string" dictRef="n:basis_type">ao basis</scalar>}}}** becomes:
 
 {{{
 <metadata name="n:basis_type">
@@ -596,7 +596,7 @@ Various miscellaneous notes will be added in the section below, which will be me
                            @dictRef='cc:title']"/>
 }}}
 
- * '''createWrapperParameter''' - this performs the same operation as createWrapperMetadata, but wraps the element in a cml:parameter with the dictRef of the target element.
+ * **createWrapperParameter** - this performs the same operation as createWrapperMetadata, but wraps the element in a cml:parameter with the dictRef of the target element.
 
 {{{
   <transform process="createWrapperParameter"
@@ -606,7 +606,7 @@ Various miscellaneous notes will be added in the section below, which will be me
                            @dictRef='cc:basis' ]"/>
 }}}
 
- * '''createWrapperProperty''' - - this performs the same operation as createWrapperMetadata, but wraps the element in a cml:property with the dictRef of the target element.
+ * **createWrapperProperty** - - this performs the same operation as createWrapperMetadata, but wraps the element in a cml:property with the dictRef of the target element.
 
 {{{
   <transform process="createWrapperProperty"
@@ -620,110 +620,110 @@ Various miscellaneous notes will be added in the section below, which will be me
                            @dictRef='cc:rmsf']"/>
 }}}
 
- * '''createZMatrix''' - TODO
+ * **createZMatrix** - TODO
 
 {{{
  <transform process="createZMatrix"
                  xpath="." id="zinitial"/>
 }}}
 
- * '''delete''' - this will delete the list of nodes defined by the xpath, along with all of their child nodes.
+ * **delete** - this will delete the list of nodes defined by the xpath, along with all of their child nodes.
 
 {{{
   <transform process="delete"
-                   xpath="(//cml:list[@cmlx:templateRef='l914_excit2'])[1]"/>
+                   xpath="(//cml:list[[@cmlx:templateRef='l914_excit2']])[[1]]"/>
 }}}
 
- * '''debugNodes''' - this just prints out the nodes selected by the xpath and is only useful for developing and debugging the transforms.
+ * **debugNodes** - this just prints out the nodes selected by the xpath and is only useful for developing and debugging the transforms.
 
 {{{
   <transform process="debugNodes"
-                   xpath=".//cml:module[not(cml:array)]"/>
+                   xpath=".//cml:module[[not(cml:array)]]"/>
 }}}
 
- * '''groupSiblings''' - TODO
+ * **groupSiblings** - TODO
 
 {{{
  <transform process="groupSiblings"
-                 xpath=".//cml:module[@id='l202.group']" />
+                 xpath=".//cml:module[[@id='l202.group']]" />
 }}}
 
- * '''joinArrays''' - with a single '''xpath''' argument, this will take the first array in the nodelist and join all the others to it, deleting the other arrays and leaving a single array with the dictRef of the original array. With an additional '''key''' argument, SOMETHING ELSE HAPPENS. With an additional '''from''' argument, SOMETHING ELSE HAPPENS.
+ * **joinArrays** - with a single **xpath** argument, this will take the first array in the nodelist and join all the others to it, deleting the other arrays and leaving a single array with the dictRef of the original array. With an additional **key** argument, SOMETHING ELSE HAPPENS. With an additional **from** argument, SOMETHING ELSE HAPPENS.
 
 {{{
  <transform process="joinArrays"
-                 xpath=".//cml:list[@cmlx:templateRef='atom']/cml:array"   />
+                 xpath=".//cml:list[[@cmlx:templateRef='atom']]/cml:array"   />
 }}}
 
- * '''move''' - this takes one or more nodes, and moves them into the node defined by the '''to''' argument. The '''to''' argument is an xpath that must just return a single element. The '''position''' argument indicates where in the children of the target, the element will be moved to. "1" makes the element the first, "2" makes it the second etc.
+ * **move** - this takes one or more nodes, and moves them into the node defined by the **to** argument. The **to** argument is an xpath that must just return a single element. The **position** argument indicates where in the children of the target, the element will be moved to. "1" makes the element the first, "2" makes it the second etc.
 
 {{{
 <transform process="move"
                  to="."
-                 xpath=".//*[contains(@dictRef,':serial') or contains(@dictRef,':elementType') or contains(@dictRef,':isotop') or contains(@dictRef,':coupling')]" />
+                 xpath=".//*[[contains(@dictRef,':serial')|or contains(@dictRef,':elementType') or contains(@dictRef,':isotop') or contains(@dictRef,':coupling')]]" />
 }}}
 
- * '''moveRelative''' - this is similar to move, but the '''to''' argument is a xpath that is relative to the element being moved, so that if the '''xpath''' returns a list of elements scattered from throughout the document, each will be moved to the '''to''' relative to itself.
+ * **moveRelative** - this is similar to move, but the **to** argument is a xpath that is relative to the element being moved, so that if the **xpath** returns a list of elements scattered from throughout the document, each will be moved to the **to** relative to itself.
 
 {{{
 <transform process="moveRelative"
-                 xpath="//cml:module[@cmlx:templateRef='l4601.virtual']"
+                 xpath="//cml:module[[@cmlx:templateRef='l4601.virtual']]"
                  to="parent::*/parent::*/parent::*"/>
 }}}
 
- * '''pullup''' - this takes one or more elements defined by an xpath and moves them up out of their current containing element, so that they become children of their current grandparent. The only argument required is the xpath of the nodes to be pulled up.
+ * **pullup** - this takes one or more elements defined by an xpath and moves them up out of their current containing element, so that they become children of their current grandparent. The only argument required is the xpath of the nodes to be pulled up.
 
 {{{
 <transform process="pullup"
-                xpath=".//cml:module[@cmlx:templateRef='l1.version']/cml:*"/>
+                xpath=".//cml:module[[@cmlx:templateRef='l1.version']]/cml:*"/>
 }}}
 
- * '''pullupSingleton''' - this takes one or more elements defined by an xpath and, if the element only has one child, replaces the element with the child, thereby deleting the original element and "pulling up" the child.
+ * **pullupSingleton** - this takes one or more elements defined by an xpath and, if the element only has one child, replaces the element with the child, thereby deleting the original element and "pulling up" the child.
 
 {{{
   <transform process="pullupSingleton"
                   xpath=".//cml:list"/>
 }}}
 
- * '''reparse''' - TODO
+ * **reparse** - TODO
 
 {{{
  <transform process="reparse"
-                  xpath=".//cml:scalar[@id='scraped']"
-                  regexPath=".//record[@id='natoms']"/>
+                  xpath=".//cml:scalar[[@id='scraped']]"
+                  regexPath=".//record[[@id='natoms']]"/>
 }}}
 
- * '''setDataType''' - sets the dataType attribute of the nodes in the '''xpath''' to the string given as '''value'''. This can be useful if {{{<record>}}} initially extracted data as {{{xsd:string}}}, that should actually contains data of type {{{xsd:integer}}} or {{{xsd:double}}}.
+ * **setDataType** - sets the dataType attribute of the nodes in the **xpath** to the string given as **value**. This can be useful if {{{<record>}}} initially extracted data as {{{xsd:string}}}, that should actually contains data of type {{{xsd:integer}}} or {{{xsd:double}}}.
 
 {{{
   <transform process="setDataType" value="xsd:integer"
-    xpath=".//cml:scalar[@dictRef='x:formalCharge']" />
+    xpath=".//cml:scalar[[@dictRef='x:formalCharge']]" />
 }}}
 
- * '''setValue''' - with just a simple string as an argument (e.g. value="foo") to the value argument, this will set the value of all nodes in the '''xpath''' to be equal to this string. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by '''xpath''', in string or number form. With a map argument ...TODO
+ * **setValue** - with just a simple string as an argument (e.g. value="foo") to the value argument, this will set the value of all nodes in the **xpath** to be equal to this string. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by **xpath**, in string or number form. With a map argument ...TODO
 
 {{{
  <transform process="setValue"
-                 xpath=".//cml:list/cml:scalar[2] |
-                            .//cml:list/cml:scalar[4] |
-                            .//cml:list/cml:scalar[6]"
-               map="//cml:map[@id='variableMap']"
+                 xpath=".//cml:list/cml:scalar[[2]] |
+                            .//cml:list/cml:scalar[[4]] |
+                            .//cml:list/cml:scalar[[6]]"
+               map="//cml:map[[@id='variableMap']]"
                value="$string(.)"/>
 }}}
 
- * '''split''' - this will take the nodes in the '''xpath''' and split them (in places) according to their type - a scalar will be split by whitespace and turned into a list, a 1D array will be split into a cml list, and 2D arrays will be split into a list of separate arrays.
+ * **split** - this will take the nodes in the **xpath** and split them (in places) according to their type - a scalar will be split by whitespace and turned into a list, a 1D array will be split into a cml list, and 2D arrays will be split into a list of separate arrays.
 
 {{{
- <transform process="split" xpath=".//cml:array[@dictRef='cc:mulliken']"/>
+ <transform process="split" xpath=".//cml:array[[@dictRef='cc:mulliken']]"/>
 }}}
 
 
 === Notes on Transforms ===
 
- * where possible, '''id''''s should always be added to nodesets to facilitate later operations.
+ * where possible, **id**'s should always be added to nodesets to facilitate later operations.
  * the < and > symbols should not be used in xpath comparisons, however &lt; and &gt; can be used, as shown below:
 {{{
-<transform process="debugNodes" xpath=".//cml:array[position() &gt; 1 and position() &lt; 4]"/>
+<transform process="debugNodes" xpath=".//cml:array[[position()|&gt; 1 and position() &lt; 4]]"/>
 }}}
 
  * use "..." for quoting attribute values
@@ -759,7 +759,7 @@ jumboconverters-compchem/
      target/
 }}}
 
-The second one is where the final compiled Java classes are located ('''any more stuff?''') and we will not care about it for the moment. The {{{src}}} subfolder, as its name indicates, contains the source code associated to the compchem part of JUMBOconverters (i.e., the one most related to the Quixote project). Inside the {{{src}}} subfolder, we have the following chain of folders, at the bottom of which all Java source code is located:
+The second one is where the final compiled Java classes are located (**any more stuff?**) and we will not care about it for the moment. The {{{src}}} subfolder, as its name indicates, contains the source code associated to the compchem part of JUMBOconverters (i.e., the one most related to the Quixote project). Inside the {{{src}}} subfolder, we have the following chain of folders, at the bottom of which all Java source code is located:
 
 {{{
 jumboconverters-compchem/
@@ -791,7 +791,7 @@ jumbo-converters/
 
 The most specific compchem code is in {{{compchem}}} (as you might have guessed!) ordered by the name of the compchem package ({{{gamessus}}}, {{{gaussian}}}, {{{nwchem}}}, etc.), and {{{marker}}} contains more general source code to support the former.
 
-If you are Java-savy, you might want to check these folders and read the code, but one of the great things about the declarative approach that [http://www-pmr.ch.cam.ac.uk/wiki/Main_Page PMR] has created into JUMBOconverters and we describe in this page is that you don't need to! If you know [http://en.wikipedia.org/wiki/Regular_expression regular expressions] and some very basic [http://www.w3.org/TR/xpath/ XPath] (both of which you could even infer from already made examples), that should be sufficient.
+If you are Java-savy, you might want to check these folders and read the code, but one of the great things about the declarative approach that [[http://www-pmr.ch.cam.ac.uk/wiki/Main_Page|PMR]] has created into JUMBOconverters and we describe in this page is that you don't need to! If you know [[http://en.wikipedia.org/wiki/Regular_expression|regular expressions]] and some very basic [[http://www.w3.org/TR/xpath/|XPath]] (both of which you could even infer from already made examples), that should be sufficient.
 
 One important thing to remember though, even if you don't plan to read the Java source code, is that the above folders structure translates into the names of the classes that do all the magic stuff, so, if you want to call these classes in the command line, like in
 
@@ -874,7 +874,7 @@ jumbo-converters/
               ...
 }}}
 
-A '''general scheme''' summarizing all the details commented above is the following:
+A **general scheme** summarizing all the details commented above is the following:
 
 
 {{{

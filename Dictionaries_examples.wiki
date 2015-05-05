@@ -1,2 +1,2 @@
- * ["CMLX dictionary example 1"]
- * ["Old dictionaries repository"]
+ * [[CMLX_dictionary_example_1]]
+ * [[Old_dictionaries_repository]]

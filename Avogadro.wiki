@@ -2,7 +2,7 @@
 
 == Downloading Avogadro ==
 
-There are binaries available on Sourceforge for Avogadro 1.0.1: [http://sourceforge.net/projects/avogadro/files/avogadro/1.0.1/]
+There are binaries available on Sourceforge for Avogadro 1.0.1: [[http://sourceforge.net/projects/avogadro/files/avogadro/1.0.1/]]
 
 These are for Windows (32 bit) and Mac OS X (Universal). This is packaged in most Linux distributions too.
 
@@ -17,4 +17,4 @@ cd avogadro-build
 cmake ../avogadro-squared
 }}}
 
-You would need CMake ([http://www.cmake.org/]) and Qt ([http://qt.nokia.com/]).
+You would need CMake ([[http://www.cmake.org/]]) and Qt ([[http://qt.nokia.com/]]).

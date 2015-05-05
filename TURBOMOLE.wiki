@@ -1,11 +1,11 @@
- * '''Homepage:''' http://www.turbomole.com/
- * '''Contact:''' TBC
+ * **Homepage:** http://www.turbomole.com/
+ * **Contact:** TBC
 
 ==Datafiles structure==
 
- * ["TURBOMOLE.inp"]
- * ["TURBOMOLE.punch"]
- * ["TURBOMOLE.log"]
+ * [[TURBOMOLE.inp]]
+ * [[TURBOMOLE.punch]]
+ * [[TURBOMOLE.log]]
 
 ==Example files==
 

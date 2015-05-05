@@ -1,4 +1,4 @@
-I have created a repository of OLD dictionaries at: [https://bitbucket.org/petermr/dictionary/src/26cad5cdfde9]
+I have created a repository of OLD dictionaries at: [[https://bitbucket.org/petermr/dictionary/src/26cad5cdfde9]]
 
 This includes scientific units of measurement.
 

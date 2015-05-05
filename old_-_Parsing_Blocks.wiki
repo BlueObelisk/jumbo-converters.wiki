@@ -1,10 +1,10 @@
-'''WARNING''': I believe this to be old now. It should be modified or maybe eliminated.
+**WARNING**: I believe this to be old now. It should be modified or maybe eliminated.
 
 ----
 
 This describes how a typical Block parser works. It is illustrated with GAMESS-UK
 
-The file to be parsed can be seen here ["Block"]
+The file to be parsed can be seen here [[Block]]
 
 The software components are:
 
@@ -190,8 +190,8 @@ public class GamessUKPunchProcessor extends LegacyProcessor {
 			if (bits.length != 2) {
 				throw new RuntimeException("bad block heading "+token);
 			}
-			String name = bits[0];
-			String value = bits[1];
+			String name = bits[[0]];
+			String value = bits[[1]];
 			if (nvMap.containsKey(name)) {
 				throw new RuntimeException("Map already contains name: "+name);
 			}
@@ -304,18 +304,18 @@ Utility to read matrix (we'll provide more of these
 		int rows = records/linesPerRow;
 		int row = 0;
 		int col = 0;
-		double[][] mat = new double[rows][cols];
+		double[][] mat = new double[[rows]][[cols]];
 		int fieldsLeft = cols;
-		mat[row] = new double[cols];
+		mat[[row]] = new double[[cols]];
 		for (int irecord = 0; irecord < records; irecord++) {
 			String line = lines.get(irecord);
 			double[] fieldsFound = getDoubles(line, fieldsPerLine, fieldsLeft, charsPerField);
 			fieldsLeft -= fieldsFound.length;
-			System.arraycopy(fieldsFound, 0, mat[row], col, fieldsFound.length);
+			System.arraycopy(fieldsFound, 0, mat[[row]], col, fieldsFound.length);
 			col += fieldsFound.length;
 			if (fieldsLeft <= 0 && irecord < records-1) {
 				fieldsLeft = cols;
-				mat[++row] = new double[cols];
+				mat[[++row]] = new double[[cols]];
 				col = 0;
 			}
 		}
@@ -331,11 +331,11 @@ more utility
 		if (fieldsToRead * charsPerField > line.length()) {
 			throw new RuntimeException("matrix: line too short :"+line+":");
 		}
-		double[] fields = new double[fieldsToRead];
+		double[] fields = new double[[fieldsToRead]];
 		int start = 0;
 		int end = start+charsPerField;
 		for (int i = 0; i < fieldsToRead; i++) {
-			fields[i] = new Double(line.substring(start, end));
+			fields[[i]] = new Double(line.substring(start, end));
 			start += charsPerField;
 			end += charsPerField;
 		}
@@ -374,9 +374,9 @@ utility
 		if (records == 0) {
 			throw new RuntimeException(local+" expects multiple records");
 		}
-		double[] arr = new double[records];
+		double[] arr = new double[[records]];
 		for (int i = 0; i < records; i++) {
-			arr[i] = new Double(lines.get(i));
+			arr[[i]] = new Double(lines.get(i));
 		}
 		CMLArray array = new CMLArray(arr);
 		array.setDictRef(dictRef);
@@ -390,9 +390,9 @@ utility to create array
 		if (records == 0) {
 			throw new RuntimeException(local+" expects multiple records");
 		}
-		String[] arr = new String[records];
+		String[] arr = new String[[records]];
 		for (int i = 0; i < records; i++) {
-			arr[i] = lines.get(i);
+			arr[[i]] = lines.get(i);
 		}
 		CMLArray array = new CMLArray(arr, CMLConstants.S_PIPE);
 		array.setDictRef(dictRef);
@@ -422,7 +422,7 @@ create atoms
 {{{
 	private void makeCoordinates() {
 		// don't know whether it's formatted - guess so
-		Pattern pattern = Pattern.compile("( [a-z\\s][a-z])\\s{8}(\\s+\\-?\\d*\\.\\d{7})(\\s+\\-?\\d*\\.\\d{7})(\\s+\\-?\\d*\\.\\d{7})");
+		Pattern pattern = Pattern.compile("( [[a-z\\s]][[a-z]])\\s{8}(\\s+\\-?\\d*\\.\\d{7})(\\s+\\-?\\d*\\.\\d{7})(\\s+\\-?\\d*\\.\\d{7})");
 		if (records == 0) {
 			throw new RuntimeException("Coordinates expect multiple records");
 		}

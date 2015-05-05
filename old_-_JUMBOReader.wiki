@@ -1,10 +1,10 @@
-'''WARNING''': I believe this to be old now. It should be modified or maybe eliminated.
+**WARNING**: I believe this to be old now. It should be modified or maybe eliminated.
 
 ----
 
 A set of Java routines to parse flat ASCII into rawCML
 
-see also ["Examples of CML"]
+see also [[Examples_of_CML]]
 
 The code is currently in:
 {{{org.xmlcml.cml.converters.util.JumboReader.java}}}
@@ -63,13 +63,13 @@ Can be described either as{{{
 }}}
 or
 {{{
-"\\s*([^\\=]*)\\s*\\=\\s*(.*)"
+"\\s*([[^\\=]]*)\\s*\\=\\s*(.*)"
 }}}
 In some cases the FORTRAN may be easier (e.g. if there is a minus directly after the =) and in some cases the regex.
 
 ==Data types and Data Structures ==
 CML and JUMBO currently recognizes the following dataTypes. They are supported by XSD Schema DataTypes
-||<tableborder="1">''type''||''description''||''XSD''||''CMLConstants''||''Java''||
+||<tableborder="1">//type//||//description//||//XSD//||//CMLConstants//||//Java//||
 ||string|| any set of Unicode characters||xsd:string||XSD_STRING||String||
 ||integer||any positive/negative/zerointeger||xsd:integer||XSD_INTEGER||Integer||
 ||double||any real number or integer||xsd:double||XSD_DOUBLE||Double||
@@ -87,7 +87,7 @@ Data structures are:
 Note that numeric quantities can have error estimates, error ranges, etc,
 
 ==Dictionaries==
-'''All quantities must have resolvable references to a dictionary.''' This maps well onto the URI approach where all URIs should point to something useful. A typical usage is:{{{
+**All quantities must have resolvable references to a dictionary.** This maps well onto the URI approach where all URIs should point to something useful. A typical usage is:{{{
 <scalar xmlns="http://www.xml-cml.org/schema" dictRef="foo:bar" dataType="xsd:double">1.23</scalar>
 }}}
 This requires a "foo" dictionary known to a validating program which contains an entry with id="bar", like:{{{

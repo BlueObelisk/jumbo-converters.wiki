@@ -1,8 +1,8 @@
 a FORTRAN95 library for adding XML and CML semantics to compchem codes
 
-[http://www.uszla.me.uk/FoX/WCML_tutorial.html Tutorial]
+[[http://www.uszla.me.uk/FoX/WCML_tutorial.html|Tutorial]]
 
-[http://www.uszla.me.uk/FoX/DoX/ Documentation]
+[[http://www.uszla.me.uk/FoX/DoX/|Documentation]]
 
 
 Typical use (from tutorial)

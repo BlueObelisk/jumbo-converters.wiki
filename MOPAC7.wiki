@@ -1,11 +1,11 @@
- * '''Homepage:''' http://sourceforge.net/projects/mopac7/
- * '''Contact:''' TBC
+ * **Homepage:** http://sourceforge.net/projects/mopac7/
+ * **Contact:** TBC
 
 ==Datafiles structure==
 
- * ["MOPAC7.inp"]
- * ["MOPAC7.punch"]
- * ["MOPAC7.log"]
+ * [[MOPAC7.inp]]
+ * [[MOPAC7.punch]]
+ * [[MOPAC7.log]]
 
 ==Example files==
 

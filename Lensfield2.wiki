@@ -6,11 +6,11 @@ Lensfield2 is designed to run workflow steps written in Java and build using Apa
 
 ==Usage==
 
- * ["Lensfield2 build steps"]
- * ["Lensfield2 API"]
- * ["Lensfield2 build file definitions"]
+ * [[Lensfield2_build_steps]]
+ * [[Lensfield2_API]]
+ * [[Lensfield2_build_file_definitions]]
 
 ==Tutorials and installation==
 
- * To install, see [http://quixote.wikispot.org/Tutorials_and_problems#Lensfield1 Lensfield-JUMBO tutorial 1]
- * [http://quixote.wikispot.org/Tutorials_and_problems#Tut1 Tutorial 1]
+ * To install, see [[http://quixote.wikispot.org/Tutorials_and_problems#Lensfield1|Lensfield-JUMBO tutorial 1]]
+ * [[http://quixote.wikispot.org/Tutorials_and_problems#Tut1|Tutorial 1]]

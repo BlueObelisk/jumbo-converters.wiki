@@ -1,7 +1,7 @@
-[[TableOfContents]]
+<<toc>>
 
 
-"JUMBO" is a collective term for CML-aware software components. They are intended to be definitive for the CML language, and provide validation and examples. CMLXOM and JUMBO are under SCM at [http://cml.svn.sourceforge.net/viewvc/cml/ http://cml.svn.sourceforge.net/viewvc/cml/] on Sourceforge
+"JUMBO" is a collective term for CML-aware software components. They are intended to be definitive for the CML language, and provide validation and examples. CMLXOM and JUMBO are under SCM at [[http://cml.svn.sourceforge.net/viewvc/cml/|http://cml.svn.sourceforge.net/viewvc/cml/]] on Sourceforge
 
 =CMLXOM=
 
@@ -36,7 +36,7 @@ A large set of modular components for carrying out 1:1 transformations. The simp
 
 There are gaps but many of these are due to the unclear nature of the legacy. It took me a long day to write most of a GAMESSUK2CMLConverter but some have taken longer, especially where bonding algorithms, geometry, etc. are required
 
-See also ["JUMBO-Converters"]
+See also [[JUMBO-Converters]]
 
 
 =Sourceforge=
@@ -44,13 +44,13 @@ See also ["JUMBO-Converters"]
 The subtrees at SF (20101008) are described below with a star rating as to their current importance (* = used but specialist, ** = widely used, *** almost essential if using JUMBO for CML, - no longer used but may be mined)
 
 {{{
- *   chemdraw/ 	 1444 	 3 months 	 petermr 	 [Used in JUMBOConverters]
+ *   chemdraw/ 	 1444 	 3 months 	 petermr 	 [[Used|in JUMBOConverters]]
  *   cifdom/ 	 510 	 3 years 	 jimdowning 	 Crystallography only
  *   cifxml/ 	 1447 	 3 months 	 petermr 	 Crystallography only
  *** cmlxom/ 	 1478 	 16 hours 	 dmj30 	 Used everywhere
  *   euclidnew/ 	 1473 	 8 days 	 petermr 	 devlopment
  *   inchi/ 	 1474 	 8 days 	 petermr 	 not sure I use this
- - jumbo-converters/ 	 1371 	 8 months 	 petermr 	 [USE bitbucket]
+ - jumbo-converters/ 	 1371 	 8 months 	 petermr 	 [[USE|bitbucket]]
  *   jumbo-testutils/ 	 1475 	 8 days 	 petermr 	 for developers
  *     jumbo-units/ 	 1328 	 8 months 	 jimdowning 	 useful for the future
  *** jumbo5/ 	 1476 	 8 days 	 petermr 	 essential for everything
@@ -73,7 +73,7 @@ As at 20101008 on bitbucket/petermr
   *** ChemicalTagger (created 11 months ago) Used for chemical language processing
  ? compchem (created 9 days ago) Lensfield-type processors for the Quixote project (see also lensfieldJumbo)
 
- crystaleye-moieties (created 6 months ago) primarily concerned with processing the geometry of moieties in crystaleye (Explanded to a general chemistry taskflow engine) [?replaced by Lensfield2]
+ crystaleye-moieties (created 6 months ago) primarily concerned with processing the geometry of moieties in crystaleye (Explanded to a general chemistry taskflow engine) [[?replaced|by Lensfield2]]
 
  * crystaleyeTestData (created 2 months ago) about 250 folders for testing crystaleye
    curly (created 3 months ago) Curly arrows (development)

@@ -1,11 +1,11 @@
- * '''Homepage:''' http://www.teokem.lu.se/molcas/
- * '''Contact:''' TBC
+ * **Homepage:** http://www.teokem.lu.se/molcas/
+ * **Contact:** TBC
 
 ==Datafiles structure==
 
- * ["MOLCAS.inp"]
- * ["MOLCAS.punch"]
- * ["MOLCAS.log"]
+ * [[MOLCAS.inp]]
+ * [[MOLCAS.punch]]
+ * [[MOLCAS.log]]
 
 ==Example files==
 

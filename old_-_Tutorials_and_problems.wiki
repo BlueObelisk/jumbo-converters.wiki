@@ -25,11 +25,11 @@ If I were to set LF_HOME, I would do:
 export LF_HOME=$HOME/lensfieldjumbo/lensfield2-0.1.1
 }}}
 
-See also [http://quixote.wikispot.org/Tutorials_and_problems#PabloMac] if you use a Mac.
+See also [[http://quixote.wikispot.org/Tutorials_and_problems#PabloMac]] if you use a Mac.
 
 ==What we are going to do==
 
-Through Lensfield2 implementation for JUMBO [http://bitbucket.org/petermr/lensfieldjumbo http://bitbucket.org/petermr/lensfieldjumbo], we'll start with a Gaussian archive example:
+Through Lensfield2 implementation for JUMBO [[http://bitbucket.org/petermr/lensfieldjumbo|http://bitbucket.org/petermr/lensfieldjumbo]], we'll start with a Gaussian archive example:
 
 In this case, we have
 {{{
@@ -60,7 +60,7 @@ by using a converter from *.gau to *.cml
 
 ==Steps==
 
- * First you need to be sure that the basic components in [http://quixote.wikispot.org/Tutorials_and_problems#First] are properly installed on your system, and also you need to have ["JUMBO-Converters"] installed (see [http://quixote.wikispot.org/Tutorials_and_problems#JUMBO1] for instructions on how to do so.
+ * First you need to be sure that the basic components in [[http://quixote.wikispot.org/Tutorials_and_problems#First]] are properly installed on your system, and also you need to have [[JUMBO-Converters]] installed (see [[http://quixote.wikispot.org/Tutorials_and_problems#JUMBO1]] for instructions on how to do so.
  * Then you install Lensfield-JUMBO as described above
  * Go to the example directory:
 {{{
@@ -87,7 +87,7 @@ cd lensfieldjumbo/examples/gau
 Notes:
  * The {{{source}}} directive identifies ("globs") all files in and below the current directory of the form {{{*.gau}}}.  This can go as deep as you like - you could, in principle, traverse your whole machine.
  * The {{{build}}} directive creates a corresponding set of globbed output files. (There are clever things that can be done with globbing, but for now we note that it creates a sibling *.cml file for each *.gau.)
- * The {{{ org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter/convert}}} indicates the class/method to use. Because we have created a standard interface {{{convert}}} for all converters you don't need to worry about what is happening. [If you are worried, convert takes an InStream and converts it to an OutStream and there is still a bit of magic involved.]
+ * The {{{ org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter/convert}}} indicates the class/method to use. Because we have created a standard interface {{{convert}}} for all converters you don't need to worry about what is happening. [[If|you are worried, convert takes an InStream and converts it to an OutStream and there is still a bit of magic involved.]]
  * {{{input}}} indicates to use the files glob as input
  * {{{output}}} indicates to gllob the output as *.cml
  * The build step depends on the jumbo-converters-compchem maven project. If any code in this is changed, this step (and all downstream steps) will be re-run. Note also that if any *.gau are changed or their generation process is changed (e.g. a new version of the code) then this step will also be triggered.
@@ -103,32 +103,32 @@ which should give an output something like:
 D:\workspace\lensfieldjumbo\examples\gau>lf gaussianArchive2Cml.lf
 Lensfield2 (0.1.1)
 ----------------------------------------
-[INFO]  Checking build steps
-[INFO]  Resolving build order
-[DEBUG]  - files
-[DEBUG]  - cml
-[INFO]  Resolving dependencies
-[DEBUG] Resolving global dependencies
-[DEBUG] Resolving dependencies for: cml
-[INFO]  Initialising workspace
-[INFO]  Previous build log not found
-[INFO]  Starting build log
-[INFO]  Processing source: files
-[DEBUG] (files) adding a/a.gau
-[DEBUG] (files) adding a/a1/C2H5.gau
-[DEBUG] (files) adding b/nh2.gau
-[INFO]  Processing build step: cml
+[[INFO]]  Checking build steps
+[[INFO]]  Resolving build order
+[[DEBUG]]  - files
+[[DEBUG]]  - cml
+[[INFO]]  Resolving dependencies
+[[DEBUG]] Resolving global dependencies
+[[DEBUG]] Resolving dependencies for: cml
+[[INFO]]  Initialising workspace
+[[INFO]]  Previous build log not found
+[[INFO]]  Starting build log
+[[INFO]]  Processing source: files
+[[DEBUG]] (files) adding a/a.gau
+[[DEBUG]] (files) adding a/a1/C2H5.gau
+[[DEBUG]] (files) adding b/nh2.gau
+[[INFO]]  Processing build step: cml
 LOADING CLASS: org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter
 ----------
-[DEBUG] (cml) reading a/a.gau
+[[DEBUG]] (cml) reading a/a.gau
 **/*.cml        <0>/<1>.cml     {*=a, **=a/}
-[DEBUG] (cml) writing a/a.cml
-[DEBUG] (cml) reading a/a1/C2H5.gau
+[[DEBUG]] (cml) writing a/a.cml
+[[DEBUG]] (cml) reading a/a1/C2H5.gau
 **/*.cml        <0>/<1>.cml     {*=C2H5, **=a/a1/}
-[DEBUG] (cml) writing a/a1/C2H5.cml
-[DEBUG] (cml) reading b/nh2.gau
+[[DEBUG]] (cml) writing a/a1/C2H5.cml
+[[DEBUG]] (cml) reading b/nh2.gau
 **/*.cml        <0>/<1>.cml     {*=nh2, **=b/}
-[DEBUG] (cml) writing b/nh2.cml
+[[DEBUG]] (cml) writing b/nh2.cml
 ----------------------------------------
 BUILD COMPLETE
 }}}
@@ -145,26 +145,26 @@ You should now get:
 D:\workspace\lensfieldjumbo\examples\gau>lf gaussianArchive2Cml.lf
 Lensfield2 (0.1.1)
 ----------------------------------------
-[INFO]  Checking build steps
-[INFO]  Resolving build order
-[DEBUG]  - files
-[DEBUG]  - cml
-[INFO]  Resolving dependencies
-[DEBUG] Resolving global dependencies
-[DEBUG] Resolving dependencies for: cml
-[INFO]  Initialising workspace
-[INFO]  Loading last build log
+[[INFO]]  Checking build steps
+[[INFO]]  Resolving build order
+[[DEBUG]]  - files
+[[DEBUG]]  - cml
+[[INFO]]  Resolving dependencies
+[[DEBUG]] Resolving global dependencies
+[[DEBUG]] Resolving dependencies for: cml
+[[INFO]]  Initialising workspace
+[[INFO]]  Loading last build log
 INFO  org.lensfield.log.BuildStateReader - Reading task: cml / org.xmlcml.cml.co
 nverters.compchem.gaussian.GaussianArchive2CMLConverter/convert
-[INFO]  Comparing tasks to previous state
-[DEBUG] Task files: up-to-date
-[DEBUG] Task cml: up-to-date
-[INFO]  Starting build log
-[INFO]  Processing source: files
-[DEBUG] (files) adding a/a.gau
-[DEBUG] (files) adding a/a1/C2H5.gau
-[DEBUG] (files) adding b/nh2.gau
-[INFO]  Processing build step: cml
+[[INFO]]  Comparing tasks to previous state
+[[DEBUG]] Task files: up-to-date
+[[DEBUG]] Task cml: up-to-date
+[[INFO]]  Starting build log
+[[INFO]]  Processing source: files
+[[DEBUG]] (files) adding a/a.gau
+[[DEBUG]] (files) adding a/a1/C2H5.gau
+[[DEBUG]] (files) adding b/nh2.gau
+[[INFO]]  Processing build step: cml
 LOADING CLASS: org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter
 ----------
 ----------------------------------------
@@ -182,15 +182,15 @@ which gives
 D:\workspace\lensfieldjumbo\examples\gau>lf gaussianArchive2Cml.lf clean
 Lensfield2 (0.1.1)
 ----------------------------------------
-[INFO]  Checking build steps
-[INFO]  Resolving build order
-[DEBUG]  - files
-[DEBUG]  - cml
-[INFO]  Resolving dependencies
-[DEBUG] Resolving global dependencies
-[DEBUG] Resolving dependencies for: cml
-[INFO]  Initialising workspace
-[INFO]  Loading last build log
+[[INFO]]  Checking build steps
+[[INFO]]  Resolving build order
+[[DEBUG]]  - files
+[[DEBUG]]  - cml
+[[INFO]]  Resolving dependencies
+[[DEBUG]] Resolving global dependencies
+[[DEBUG]] Resolving dependencies for: cml
+[[INFO]]  Initialising workspace
+[[INFO]]  Loading last build log
 INFO  org.lensfield.log.BuildStateReader - Reading task: cml / org.xmlcml.cml.co
 nverters.compchem.gaussian.GaussianArchive2CMLConverter/convert
 deleting a/a.cml
@@ -229,20 +229,20 @@ And a .zip and .tar.gz will be generated in the target/ directory.
 
 This uses Pablo's data on conformations of an amino acid carried out at different levels of theory.
 
-Pablo's data are at ["Pablo Echenique's dataset"]. There are about 80,000 calculations and we'll just select one:
+Pablo's data are at [[Pablo_Echenique's_dataset]]. There are about 80,000 calculations and we'll just select one:
 
-[http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G/ http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/]
+[[http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G/|http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/]]
 
 This directory contains about 400 files:
 
 Index of /files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G:
 
 {{{
-    [ICO]	Name	                     Last modified	    Size	Description
-    [DIR]	Parent Directory 	 	-
-    [TXT]	MP2_6-31G.gaudir 	14-Nov-2006 18:00 	812
+    [[ICO]]	Name	                     Last modified	    Size	Description
+    [[DIR]]	Parent Directory 	 	-
+    [[TXT]]	MP2_6-31G.gaudir 	14-Nov-2006 18:00 	812
     [ ]	        f-15_p-15.com 	        14-Nov-2006 17:59 	2.7K
-    [TXT]	f-15_p-15.log 	        14-Nov-2006 17:59 	308K
+    [[TXT]]	f-15_p-15.log 	        14-Nov-2006 17:59 	308K
     [ ]	        f-15_p-45.com 	        14-Nov-2006 17:59 	2.7K
 }}}
 
@@ -354,26 +354,26 @@ This is the standard Gaussian output file. We shall convert part of it to CML.
 ==Downloading the files==
 
  * You need to have installed everything in:
-   1. [http://quixote.wikispot.org/Tutorials_and_problems#First First of all]
-   1. [http://quixote.wikispot.org/Tutorials_and_problems#JUMBO1 JUMBO-Converters tutorial 1]
-   1. [http://quixote.wikispot.org/Tutorials_and_problems#Lensfield1 Lensfield-JUMBO tutorial 1]
+   1. [[http://quixote.wikispot.org/Tutorials_and_problems#First|First of all]]
+   1. [[http://quixote.wikispot.org/Tutorials_and_problems#JUMBO1|JUMBO-Converters tutorial 1]]
+   1. [[http://quixote.wikispot.org/Tutorials_and_problems#Lensfield1|Lensfield-JUMBO tutorial 1]]
 
 
-''Note (Jorge): I did the {{{mvn install}}} in my Linux machine. If I didn't, I would get the following error when executing the download command in a later step''
-{{{[ERROR] BUILD ERROR
-[INFO] ------------------------------------------------------------------------
-[INFO] An exception occured while executing the Java class. org.xmlcml.cml.rest.Client}}}
+//Note (Jorge): I did the {{{mvn install}}} in my Linux machine. If I didn't, I would get the following error when executing the download command in a later step//
+{{{[[ERROR]] BUILD ERROR
+[[INFO]] ------------------------------------------------------------------------
+[[INFO]] An exception occured while executing the Java class. org.xmlcml.cml.rest.Client}}}
 
-''Note (Jorge): This is the {{{mvn install}}} command, in my Linux machine, that makes the rest of the tutorial to run smoothly''
+//Note (Jorge): This is the {{{mvn install}}} command, in my Linux machine, that makes the rest of the tutorial to run smoothly//
 Using the same shell environment as the one used when installing Lensfield (JAVA_HOME, PATH with Lensfield on it), run:
 
-''Note (Marcus): You will need to set JAVA_HOME on the Mac - export JAVA_HOME=/System/Library/Frameworks/JavaVM.framework/Home''
+//Note (Marcus): You will need to set JAVA_HOME on the Mac - export JAVA_HOME=/System/Library/Frameworks/JavaVM.framework/Home//
 
 {{{$ mvn install}}}
 
 Then, go to the {{{examples/pablo/homolevel/MP2/6-31G/}}} directory (you can skip the following creation step, since this directory already exists). Then go on with the next steps.
 
-''Note (Jorge): The rest of the tutorial goes on as before.''
+//Note (Jorge): The rest of the tutorial goes on as before.//
 
 
 Let's make an output directory:
@@ -395,17 +395,17 @@ exec:java -Dexec.mainClass=org.xmlcml.cml.rest.Client
 
 And you should get:
 {{{
-[INFO] Scanning for projects...
-[INFO] Searching repository for plugin with prefix: 'exec'.
-[INFO] ------------------------------------------------------------------------
-[INFO] Building Unnamed - wwmm:lensfield-jumbo:jar:0.0.1
-[INFO]    task-segment: [exec:java]
-[INFO] ------------------------------------------------------------------------
-[INFO] Preparing exec:java
-[INFO] No goals needed for project - skipping
-[INFO] [exec:java {execution: default-cli}]
+[[INFO]] Scanning for projects...
+[[INFO]] Searching repository for plugin with prefix: 'exec'.
+[[INFO]] ------------------------------------------------------------------------
+[[INFO]] Building Unnamed - wwmm:lensfield-jumbo:jar:0.0.1
+[[INFO]]    task-segment: [[exec:java]]
+[[INFO]] ------------------------------------------------------------------------
+[[INFO]] Preparing exec:java
+[[INFO]] No goals needed for project - skipping
+[[INFO]] [[exec:java|{execution: default-cli}]]
 args: 5
-0    [org.xmlcml.cml.rest.Client.main()] INFO  org.xmlcml.cml.rest.Client  -
+0    [[org.xmlcml.cml.rest.Client.main()]] INFO  org.xmlcml.cml.rest.Client  -
 downloading url http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G/ to directory .
 >> http://neptuno.unizar.es/files/public/datasets/HCO-L-Ala-NH2_g03_BIFIcluster_2007/calcs/homolevel/MP2/6-31G/
 org.restlet.engine.http.connector.HttpClientHelper start
@@ -485,41 +485,41 @@ The output looks like:
 d:\workspace\lensfieldjumbo\examples\pablo>lf gaussianArchive2Cml.lf
 Lensfield2 (0.1.1)
 ----------------------------------------
-[INFO]  Checking build steps
-[INFO]  Resolving build order
-[DEBUG]  - files
-[DEBUG]  - cml
-[INFO]  Resolving dependencies
-[DEBUG] Resolving global dependencies
-[DEBUG] Resolving dependencies for: cml
-[INFO]  Initialising workspace
-[INFO]  Loading last build log
+[[INFO]]  Checking build steps
+[[INFO]]  Resolving build order
+[[DEBUG]]  - files
+[[DEBUG]]  - cml
+[[INFO]]  Resolving dependencies
+[[DEBUG]] Resolving global dependencies
+[[DEBUG]] Resolving dependencies for: cml
+[[INFO]]  Initialising workspace
+[[INFO]]  Loading last build log
 INFO  org.lensfield.log.BuildStateReader - Reading task: cml / org.xmlcml.cml.co
 nverters.compchem.gaussian.GaussianArchive2CMLConverter/convert
-[INFO]  Comparing tasks to previous state
-[DEBUG] Task files: up-to-date
-[DEBUG] Task cml: up-to-date
-[INFO]  Starting build log
-[INFO]  Processing source: files
-[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-105.log
-[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-135.log
-[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-15.log
-[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-165.log
-[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-45.log
-[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p-75.log
-[DEBUG] (files) adding homolevel/MP2/6-31G/f-105_p105.log
+[[INFO]]  Comparing tasks to previous state
+[[DEBUG]] Task files: up-to-date
+[[DEBUG]] Task cml: up-to-date
+[[INFO]]  Starting build log
+[[INFO]]  Processing source: files
+[[DEBUG]] (files) adding homolevel/MP2/6-31G/f-105_p-105.log
+[[DEBUG]] (files) adding homolevel/MP2/6-31G/f-105_p-135.log
+[[DEBUG]] (files) adding homolevel/MP2/6-31G/f-105_p-15.log
+[[DEBUG]] (files) adding homolevel/MP2/6-31G/f-105_p-165.log
+[[DEBUG]] (files) adding homolevel/MP2/6-31G/f-105_p-45.log
+[[DEBUG]] (files) adding homolevel/MP2/6-31G/f-105_p-75.log
+[[DEBUG]] (files) adding homolevel/MP2/6-31G/f-105_p105.log
 ...
 and ...
-[INFO]  Processing build step: cml
+[[INFO]]  Processing build step: cml
 LOADING CLASS: org.xmlcml.cml.converters.compchem.gaussian.GaussianArchive2CMLConverter
 ----------
-[DEBUG] (cml) reading homolevel/MP2/6-31G/f-105_p-105.log
+[[DEBUG]] (cml) reading homolevel/MP2/6-31G/f-105_p-105.log
 **/6-31G/cml/{*}/archive.cml    <0>/6-31G/cml/<1>/archive.cml   {*=f-105_p-105,**=homolevel/MP2/}
-[DEBUG] (cml) writing homolevel/MP2/6-31G/cml/f-105_p-105/archive.cml
-[DEBUG] (cml) reading homolevel/MP2/6-31G/f-105_p-135.log
+[[DEBUG]] (cml) writing homolevel/MP2/6-31G/cml/f-105_p-105/archive.cml
+[[DEBUG]] (cml) reading homolevel/MP2/6-31G/f-105_p-135.log
 **/6-31G/cml/{*}/archive.cml    <0>/6-31G/cml/<1>/archive.cml   {*=f-105_p-135,**=homolevel/MP2/}
-[DEBUG] (cml) writing homolevel/MP2/6-31G/cml/f-105_p-135/archive.cml
-[DEBUG] (cml) reading homolevel/MP2/6-31G/f-105_p-15.log
+[[DEBUG]] (cml) writing homolevel/MP2/6-31G/cml/f-105_p-135/archive.cml
+[[DEBUG]] (cml) reading homolevel/MP2/6-31G/f-105_p-15.log
 **/6-31G/cml/{*}/archive.cml    <0>/6-31G/cml/<1>/archive.cml   {*=f-105_p-15, **=homolevel/MP2/}
 ... and lots more ...
 }}}
@@ -575,15 +575,15 @@ ent -Dexec.args="-upload -url http://greenchain.ch.cam.ac.uk/patents/quixote/pmr
 }}}
 should upload everything in cml/ to the server
 {{{
-[INFO] Scanning for projects...
-[INFO] Searching repository for plugin with prefix: 'exec'.
-[INFO] ------------------------------------------------------------------------
-[INFO] Building Unnamed - wwmm:lensfield-jumbo:jar:0.0.1
-[INFO]    task-segment: [exec:java]
-[INFO] ------------------------------------------------------------------------
-[INFO] Preparing exec:java
-[INFO] No goals needed for project - skipping
-[INFO] [exec:java {execution: default-cli}]
+[[INFO]] Scanning for projects...
+[[INFO]] Searching repository for plugin with prefix: 'exec'.
+[[INFO]] ------------------------------------------------------------------------
+[[INFO]] Building Unnamed - wwmm:lensfield-jumbo:jar:0.0.1
+[[INFO]]    task-segment: [[exec:java]]
+[[INFO]] ------------------------------------------------------------------------
+[[INFO]] Preparing exec:java
+[[INFO]] No goals needed for project - skipping
+[[INFO]] [[exec:java|{execution: default-cli}]]
 args: 5
 16-Oct-2010 16:43:50 org.restlet.engine.http.connector.HttpClientHelper start
 INFO: Starting the default HTTP client
@@ -616,7 +616,7 @@ I run a Mac with Snow Leopard 10.6.4 and use the latest version of maven and mer
 
 ==Installing and running Lensfield (success)==
 
-Steps followed (similar to those in [http://quixote.wikispot.org/Tutorials_and_problems#Lensfield1]):
+Steps followed (similar to those in [[http://quixote.wikispot.org/Tutorials_and_problems#Lensfield1]]):
 
  * Clone the Lensfield repository issuing: hg clone http://bitbucket.org/petermr/lensfieldjumbo
  * cd lensfieldjumbo/
@@ -633,7 +633,7 @@ Steps followed (similar to those in [http://quixote.wikispot.org/Tutorials_and_p
 ==Downloading files (success)==
 
  * First, install lensfieldjumbo as above, including setting up JAVA_HOME.
- * Then I issue 'mvn clean install' as suggested in [http://quixote.wikispot.org/Tutorials_and_problems#Tut1], and the building succeeds.
+ * Then I issue 'mvn clean install' as suggested in [[http://quixote.wikispot.org/Tutorials_and_problems#Tut1]], and the building succeeds.
  * I do (from the lensfieldjumbo directory):
 
 {{{
@@ -651,7 +651,7 @@ This describes how to create a JumboConverter for GAMESS-US logfiles based on Ju
 
 {{{jumbo-converters-compchem}}} project
 {{{package org.xmlcml.cml.converters.compchem.gamessus.log;}}}
-'''NOTE: I am now renaming all packages to reflect the type of the file being parsed'''
+**NOTE: I am now renaming all packages to reflect the type of the file being parsed**
 
 == source files ==
 under {{{src/main/java}}}

@@ -1,10 +1,10 @@
 This page is for sorting out the data we will be extracting from the log files for the prototype.
 
-This is put together from: [http://okfnpad.org/quixote-data]
+This is put together from: [[http://okfnpad.org/quixote-data]]
 
 The first section lists the data we need and there are two sections examining an NWChem and a Gaussian log file to see where that information is to be found.
 
-[[TableOfContents]]
+<<toc>>
 
 
 = Required data =
@@ -13,80 +13,80 @@ The first section lists the data we need and there are two sections examining an
 
 These are not likely to be in the output file but should be added:
 
- * '''identifier''' [SINGLE STRING] See sec. 4.14 at http://dublincore.org/documents/usageguide/elements.shtml...  It's critical that all calculations have an identifier and we should think out a semi-semantic scheme for general use - based on domain-names and URIs
+ * **identifier** [[SINGLE|STRING]] See sec. 4.14 at http://dublincore.org/documents/usageguide/elements.shtml...  It's critical that all calculations have an identifier and we should think out a semi-semantic scheme for general use - based on domain-names and URIs
 
- * '''url/location of original log file'''  [SINGLE STRING]  -- I WOULD SAY THIS IS NOT ESSENTIAL FOR SEARCHING, BUT IT IS VERY USEFUL DATA. It's very useful for those creating and maintaining the files locally. Until the files are publicly posted this is the primary address of the data
+ * **url/location of original log file**  [[SINGLE|STRING]]  -- I WOULD SAY THIS IS NOT ESSENTIAL FOR SEARCHING, BUT IT IS VERY USEFUL DATA. It's very useful for those creating and maintaining the files locally. Until the files are publicly posted this is the primary address of the data
 
- * '''name of submitter'''  [SINGLE STRING] This will be critical for publication
+ * **name of submitter**  [[SINGLE|STRING]] This will be critical for publication
 
- * '''name of creator''' [SINGLE STRING] and this
+ * **name of creator** [[SINGLE|STRING]] and this
 
- * '''email/contact details of submitter'''  [STRING - POSSIBLY MULTIPLE]  -- I WOULD SAY THIS IS NOT ESSENTIAL FOR SEARCHING, BUT IT IS VERY USEFUL DATA again for publication. CIFs carry all the above
+ * **email/contact details of submitter**  [[STRING|- POSSIBLY MULTIPLE]]  -- I WOULD SAY THIS IS NOT ESSENTIAL FOR SEARCHING, BUT IT IS VERY USEFUL DATA again for publication. CIFs carry all the above
 
- * '''date of submission''' [STRING] highly desirable
+ * **date of submission** [[STRING]] highly desirable
 
- * '''associated publications''' (if any)  [STRING - POSSIBLY MULTIPLE] yes - this is harder as it represents the whole scholarly environment. It's the sort of thing we have tackled in OREChem
+ * **associated publications** (if any)  [[STRING|- POSSIBLY MULTIPLE]] yes - this is harder as it represents the whole scholarly environment. It's the sort of thing we have tackled in OREChem
 
- * '''rights''' [STRING] See http://creativecommons.org/science and the Open Data section at the wiki (http://quixote.wikispot.org/Related_and_links) Critically important
+ * **rights** [[STRING]] See http://creativecommons.org/science and the Open Data section at the wiki (http://quixote.wikispot.org/Related_and_links) Critically important
 
- * '''subject''' [STRING] Subject, keywords, classification codes, or key phrases describing the resource. (see the isCitedBy article) This would be for motivation and environment. We should be ale to extract the actual compchem keywords automatically
+ * **subject** [[STRING]] Subject, keywords, classification codes, or key phrases describing the resource. (see the isCitedBy article) This would be for motivation and environment. We should be ale to extract the actual compchem keywords automatically
 
- * '''description''' [STRING]
+ * **description** [[STRING]]
 
 
 == Internal metadata ==
 
 This should be contained in the file
 
- * '''program''' what was used to run the calculation  [STRING]
+ * **program** what was used to run the calculation  [[STRING]]
 
- * '''program version'''  [STRING] Essential
+ * **program version**  [[STRING]] Essential
 
- * '''date run'''  [STRING] essential
+ * **date run**  [[STRING]] essential
 
- * '''title''' (often gives reason for calculation)  [STRING - POSSIBLY MULTIPLE] This is really important - won't be easy as it should reference related calculations
+ * **title** (often gives reason for calculation)  [[STRING|- POSSIBLY MULTIPLE]] This is really important - won't be easy as it should reference related calculations
 
- * '''OS''' [STRING]
- * '''no of cores''' [INT]
- * '''no of cores''' [INT]
- * '''architecture''' [STRING] (Intel, etc.)
- * '''memory''' [INT]
+ * **OS** [[STRING]]
+ * **no of cores** [[INT]]
+ * **no of cores** [[INT]]
+ * **architecture** [[STRING]] (Intel, etc.)
+ * **memory** [[INT]]
 
 
 == Definition of the system ==
 
- * Molecular structure (connection tables) [CMLMolecule]
- * '''chemical formula''' [CMLFormula] (compositional formula).
+ * Molecular structure (connection tables) [[CMLMolecule]]
+ * **chemical formula** [[CMLFormula]] (compositional formula).
 
- * '''charge''' [INTEGER] CML has formal charge. We can also use heuristics for organic molecules to check
+ * **charge** [[INTEGER]] CML has formal charge. We can also use heuristics for organic molecules to check
 
- * '''multiplicity''' [INTEGER] (maybe this is more logically included in the provenance section, since it is a constraint on the wavefunction, and therefore part of the method) again CML can hold this
+ * **multiplicity** [[INTEGER]] (maybe this is more logically included in the provenance section, since it is a constraint on the wavefunction, and therefore part of the method) again CML can hold this
 
- * '''geometry/structure/nuclear coordinates'''  [ARRAY OF DOUBLES, POSSIBLY MULTIPLE] NB - for the prototype we ignore z-matricies - just need coordinates
+ * **geometry/structure/nuclear coordinates**  [[ARRAY|OF DOUBLES, POSSIBLY MULTIPLE]] NB - for the prototype we ignore z-matricies - just need coordinates
 
 
 == Provenance (type of calculation) ==
 
- * '''basis set''' (either with an agreed-upon name from EMSL BSE, or noted as a custom basis set) [SINGLE STRING] Yes - we should probably use EMSL if possible
+ * **basis set** (either with an agreed-upon name from EMSL BSE, or noted as a custom basis set) [[SINGLE|STRING]] Yes - we should probably use EMSL if possible
 
- * '''level of the theory''' (RHF, DFT, MP2, AM1, CC, MRCI, SDCI, CCSD CCSD(T), etc.) [SINGLE STRING].
+ * **level of the theory** (RHF, DFT, MP2, AM1, CC, MRCI, SDCI, CCSD CCSD(T), etc.) [[SINGLE|STRING]].
 
- * '''additional theory details''' (DFT functional, frozen core, etc.)  [STRING - POSSIBLY MULTIPLE] Does EMSL do this? If not we need to come up with a normalized representation. They don't and we do.
+ * **additional theory details** (DFT functional, frozen core, etc.)  [[STRING|- POSSIBLY MULTIPLE]] Does EMSL do this? If not we need to come up with a normalized representation. They don't and we do.
 
- * '''calculation type''' (single point, optimisation, frequency, etc) [SINGLE STRING]
+ * **calculation type** (single point, optimisation, frequency, etc) [[SINGLE|STRING]]
 
- * '''list of properties''' (e.g. energy, spectra...) [LIST OF STRINGS]
+ * **list of properties** (e.g. energy, spectra...) [[LIST|OF STRINGS]]
 
 
 = NWChem =
 
 This is based on the nwchem output:
 
-[https://bitbucket.org/wwmm/jumbo-converters/src/df04a8b0be7f/jumbo-converters-compchem/src/test/resources/compchem/nwchem/log/in/test1.out]
+[[https://bitbucket.org/wwmm/jumbo-converters/src/df04a8b0be7f/jumbo-converters-compchem/src/test/resources/compchem/nwchem/log/in/test1.out]]
 
 and the parsed output:
 
-[https://bitbucket.org/wwmm/jumbo-converters/src/df04a8b0be7f/jumbo-converters-compchem/src/test/resources/compchem/nwchem/log/ref/test1.xml]
+[[https://bitbucket.org/wwmm/jumbo-converters/src/df04a8b0be7f/jumbo-converters-compchem/src/test/resources/compchem/nwchem/log/ref/test1.xml]]
 
 NB: in retrospect, this isn't an ideal example, as it's a single file with multiple jobs in it, and a DFT calculation, which is one of the hardest ones to quantify, but it should as least serve to highlight some of the issues we'll encounter.
 
@@ -95,7 +95,7 @@ Where the data is already captured in the xml, the identifier is listed.
 
 == NWChem internal metadata ==
 
- * '''program'''
+ * **program**
 
 Will have to infer code from the header e.g.:
 
@@ -103,15 +103,15 @@ Will have to infer code from the header e.g.:
 Northwest Computational Chemistry Package (NWChem) 6.0
 }}}
 
- * '''program version'''
+ * **program version**
 
-Captured by: '''nwchem:nwchem_branch'''
+Captured by: **nwchem:nwchem_branch**
 
- * '''date run'''
+ * **date run**
 
-Captured by:  '''nwchem:date'''
+Captured by:  **nwchem:date**
 
- * '''title'''
+ * **title**
 
 Within NWChem, a title is optional, and each module can have it's own title, and there can also be a general title for the calculation.
 The title is printed beneath each module header, e.g.:
@@ -138,28 +138,28 @@ If there is a "general" title it is printed by the input module:
 
 == NWChem definition of the system ==
 
- * '''chemical formula'''
+ * **chemical formula**
 
 Unfortunately (by default at least) NWChem doesn't print out the chemical formula, so it would have to be determined from the structure (see below).
 
- * '''charge'''
+ * **charge**
 
 Each module prints out the charge in it's own way.
 
-For the test1.out calculation, the DFT module charge is captured in: '''nwchem:Charge'''
+For the test1.out calculation, the DFT module charge is captured in: **nwchem:Charge**
 
- * '''multiplicity'''
+ * **multiplicity**
 
-Again - printed by each module. Captured by: '''nwchem:Spin_multiplicity'''
+Again - printed by each module. Captured by: **nwchem:Spin_multiplicity**
 
- * '''geometry/structure/nuclear coordinates'''
+ * **geometry/structure/nuclear coordinates**
 
-This is captured by the block associated with: '''nwchem:geom'''
+This is captured by the block associated with: **nwchem:geom**
 
 
 == NWChem provenance (type of calculation) ==
 
- * '''basis set'''
+ * **basis set**
 
 NWChem can have multiple basis sets defined within an input file, any of which can be used by a particular module.
 
@@ -185,7 +185,7 @@ If the same basis set is applied to each atom, the the "Description" field shoul
 
 If different basis sets are used on different atoms, then there is no single string that can be used to label the basis set.
 
- * '''level of the theory'''
+ * **level of the theory**
 
 This will usually be determined by the name of the module running the type of calculation, together with the options specified for that module.
 
@@ -193,7 +193,7 @@ For test1.out, the module (for  all calculations) is:
 
 "NWChem DFT Module" i.e. the DFT module, so theory is DFT.
 
- * '''additional theory details'''
+ * **additional theory details**
 
 The functional in use is specified by the block:
 
@@ -204,13 +204,13 @@ The functional in use is specified by the block:
                       VWN V Correlation Functional  1.000 local
 }}}
 
-In this case, this defines the default, which to quote the [http://www.nwchem-sw.org/index.php/DFT#XC_and_DECOMP_--_Exchange-Correlation_Potentials manual] is:
+In this case, this defines the default, which to quote the [[http://www.nwchem-sw.org/index.php/DFT#XC_and_DECOMP_--_Exchange-Correlation_Potentials|manual]] is:
 
-''The default exchange-correlation functional is defined as the local density approximation (LDA) for closed shell systems and its counterpart the local spin-density (LSD) approximation for open shell systems. Within this approximation the exchange functional is the Slater ρ1 / 3 functional (from J.C. Slater, Quantum Theory of Molecules and Solids, Vol. 4: The Self-Consistent Field for Molecules and Solids (McGraw-Hill, New York, 1974)), and the correlation functional is the Vosko-Wilk-Nusair (VWN) functional (functional V) (S.J. Vosko, L. Wilk and M. Nusair, Can. J. Phys. 58, 1200 (1980)). The parameters used in this formula are obtained by fitting to the Ceperley and Alder Quantum Monte-Carlo solution of the homogeneous electron gas. ''
+//The default exchange-correlation functional is defined as the local density approximation (LDA) for closed shell systems and its counterpart the local spin-density (LSD) approximation for open shell systems. Within this approximation the exchange functional is the Slater ρ1 / 3 functional (from J.C. Slater, Quantum Theory of Molecules and Solids, Vol. 4: The Self-Consistent Field for Molecules and Solids (McGraw-Hill, New York, 1974)), and the correlation functional is the Vosko-Wilk-Nusair (VWN) functional (functional V) (S.J. Vosko, L. Wilk and M. Nusair, Can. J. Phys. 58, 1200 (1980)). The parameters used in this formula are obtained by fitting to the Ceperley and Alder Quantum Monte-Carlo solution of the homogeneous electron gas. //
 
 For DFT you could also specify the grid etc, but it won't be needed for the prototype.
 
- * '''calculation type'''
+ * **calculation type**
 
 This job is a series of single-point calculations with DFT. If it were an optimisation, this would be indicated by a block starting with:
 
@@ -229,7 +229,7 @@ A frequency run would start with the block
 }}}
 
 
- * '''list of properties'''
+ * **list of properties**
 
 For the prototype, just the energy should suffice.
 
@@ -244,7 +244,7 @@ Total DFT energy =    -1823.680196170071
 
 This is based on the Gaussian output:
 
-[https://bitbucket.org/wwmm/jumbo-converters/src/bcdeceeed021/jumbo-converters-compchem/src/test/resources/compchem/gaussian/log/in/pablo_formyl-alanyl-amide_nohashP.log]
+[[https://bitbucket.org/wwmm/jumbo-converters/src/bcdeceeed021/jumbo-converters-compchem/src/test/resources/compchem/gaussian/log/in/pablo_formyl-alanyl-amide_nohashP.log]]
 
 The parsers are currently being developed so there is no xml to check against at the moment.
 
@@ -253,9 +253,9 @@ The parsers are currently being developed so there is no xml to check against at
 
 This should be contained in the file
 
- * '''program'''
+ * **program**
 
- * '''program version'''
+ * **program version**
 
 The best place to get both data is from a piece of text close to the beginning of the logfile, reading in this case:
 
@@ -266,7 +266,7 @@ The best place to get both data is from a piece of text close to the beginning o
  ******************************************
 }}}
 
- * '''date run'''
+ * **date run**
 
 The last line of the logfile reads:
 
@@ -274,7 +274,7 @@ The last line of the logfile reads:
  Normal termination of Gaussian 03 at Sun Jul  2 19:25:04 2006.
 }}}
 
- * '''title'''
+ * **title**
 
 After the version bit
 
@@ -295,7 +295,7 @@ Gaussian echoes some input directives:
  ----------------------------------------------------------------------
 }}}
 
-and then some numerical values corresponding to the so called [http://www.gaussian.com/g_tech/g_ur/k_iop.htm IOp's]:
+and then some numerical values corresponding to the so called [[http://www.gaussian.com/g_tech/g_ur/k_iop.htm|IOp's]]:
 
 {{{
  1/1=2048,7=100,10=7,18=40,38=1/1,3;
@@ -335,14 +335,14 @@ The next thing is the title, in this case:
 
 == Gaussian definition of the system ==
 
- * '''chemical formula'''
+ * **chemical formula**
 
 This can be extracted from many places:
 
  1. It can be deduced from the geometry, nuclear coordinates (see below).
  1. At the end of the file, in the "archive" part, we can read:
 {{{
-\PG=C01 [X(C4H8N2O2)]\
+\PG=C01 [[X(C4H8N2O2)]]\
 }}}
 which apparently is the information about the point group and the type and quantity of the atoms.
  1.#3 This example file is a geometry optimization in which each step begins by
@@ -352,12 +352,12 @@ which apparently is the information about the point group and the type and quant
 In each one of these blocks, we can find the text
 {{{
  Stoichiometry    C4H8N2O2
- Framework group  C1[X(C4H8N2O2)]
+ Framework group  C1[[X(C4H8N2O2)]]
 }}}
 
- * '''charge'''
+ * **charge**
 
- * '''multiplicity'''
+ * **multiplicity**
 
 When Gaussian echoes the input (see above), after
 
@@ -376,7 +376,7 @@ it prints
 
 where the two last bits of data can be extracted.
 
- * '''geometry/structure/nuclear coordinates'''
+ * **geometry/structure/nuclear coordinates**
 
 As mentioned, this example is a geometry optimization in which the structure is changed at each step.
 
@@ -461,7 +461,7 @@ Both tables are found after the corresponding Grad blocks.
 
 == Gaussian provenance (type of calculation) ==
 
- * '''basis set'''
+ * **basis set**
 
 This information can be taxen from several places:
 
@@ -484,7 +484,7 @@ where the first line contains the basis set in the method/basisset notation.
  PUT MAXDISK=16GB\\HCO-L-Ala-NH2\\
 }}}
 
- * '''level of the theory'''
+ * **level of the theory**
 
 The simplest place to get this is from the echoed input at the beginning of the logfile:
 {{{
@@ -502,11 +502,11 @@ or from the archive section:
 
 It is MP2 in this case.
 
- * '''additional theory details'''
+ * **additional theory details**
 
-This is really scattered all over the place, and many details are not even printed. Probably the best place to pick them if one wants to be precise is from the [http://www.gaussian.com/g_tech/g_ur/k_iop.htm IOp's] mentioned before. Parsing the theory details without interpreting the manual, i.e., using only information in the logfile itself, is probably impossible.
+This is really scattered all over the place, and many details are not even printed. Probably the best place to pick them if one wants to be precise is from the [[http://www.gaussian.com/g_tech/g_ur/k_iop.htm|IOp's]] mentioned before. Parsing the theory details without interpreting the manual, i.e., using only information in the logfile itself, is probably impossible.
 
- * '''calculation type'''
+ * **calculation type**
 
 The fact that this is an optimization is signalled by the Opt keyword in the echoed input:
 {{{
@@ -523,7 +523,7 @@ We have this repeated in the archive section:
  PUT MAXDISK=16GB\\HCO-L-Ala-NH2\\
 }}}
 
- * '''list of properties'''
+ * **list of properties**
 
 In this example there are two energies that are useful: the RHF and the MP2 ones. We can read them from
 {{{
@@ -538,7 +538,7 @@ At the end of the archive part, we can find the final energies again:
 {{{
  N13C7C5N3=-15.\\Version=IA32L-G03RevC.02\State=1-A\HF=-414.5733265\MP2
  -415.4104139\RMSD=8.365e-11\RMSF=7.492e-04\Dipole=0.6728603,0.2541519
- ,-1.4819117\PG=C01 [X(C4H8N2O2)]\\@
+ ,-1.4819117\PG=C01 [[X(C4H8N2O2)]]\\@
 }}}
 
 ===Gaussian Archive Files ===
@@ -576,7 +576,7 @@ Here is the parse of a simple Gaussian Archive File (\1\1GINC...)
   <array dataType="xsd:double" size="3" dictRef="cc:dipole" units="nonsi:debye">0.0 0.0 0.0</array>
   <array dataType="xsd:double" size="45" dictRef="cc:dipolederiv" units="nonsi:unknown">7.872E-4...0.0488271</array>
   <array dataType="xsd:double" size="6" dictRef="cc:polarizability" units="nonsi:unknown">12.3528403 0.0 12.3528403 0.0 0.0 12.3528403</array>
-  <scalar dataType="xsd:string" dictRef="cc:pointgroup">TD [O(C1),4C3(H1)]</scalar>
+  <scalar dataType="xsd:string" dictRef="cc:pointgroup">TD [[O(C1),4C3(H1)]]</scalar>
   <array dataType="xsd:double" size="120" dictRef="x:unknown">0.55936081 ... 0.0803923</array>
   <array dataType="xsd:double" size="15" dictRef="x:unknown">0.0 0.0 ... -5.0E-8</array>
 
@@ -584,4 +584,4 @@ Here is the parse of a simple Gaussian Archive File (\1\1GINC...)
 
 = Conventions, Dictionaries and CML =
 
-The information that was previously here concerning conventions and dictionaries has now been integrated into the [http://www.xml-cml.org/convention/ convention] and [http://www.xml-cml.org/dictionary/compchem/ dictionary]
+The information that was previously here concerning conventions and dictionaries has now been integrated into the [[http://www.xml-cml.org/convention/|convention]] and [[http://www.xml-cml.org/dictionary/compchem/|dictionary]]

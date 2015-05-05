@@ -1,4 +1,4 @@
-[[TableOfContents]]
+<<toc>>
 
 
 = A list of the Quixote people =
@@ -6,97 +6,97 @@
 In this page we include the people participating in the project.
 Please add/modify the line corresponding to you.
 
- * Pablo Echenique [http://www.pabloechenique.com]
- * Peter Murray-Rust [http://www.ch.cam.ac.uk/staff/pm.html]
+ * Pablo Echenique [[http://www.pabloechenique.com]]
+ * Peter Murray-Rust [[http://www.ch.cam.ac.uk/staff/pm.html]]
  * Jorge Estrada
- * Joe Townsend [http://www-pmr.ch.cam.ac.uk/wiki/Joe_Townsend]  for CMLSchemas including CMLLite and CMLComp
- * Sam Adams [http://www-pmr.ch.cam.ac.uk/wiki/Sam_Adams] for Lensfield2]
- * Marcus D. Hanwell [http://www.kitware.com/company/team/hanwell.html]
+ * Joe Townsend [[http://www-pmr.ch.cam.ac.uk/wiki/Joe_Townsend]]  for CMLSchemas including CMLLite and CMLComp
+ * Sam Adams [[http://www-pmr.ch.cam.ac.uk/wiki/Sam_Adams]] for Lensfield2]
+ * Marcus D. Hanwell [[http://www.kitware.com/company/team/hanwell.html]]
  * Jens Thomas - STFC Daresbury Laboratory, Warrington, U.K.
 
 = Related tools, projects and meetings =
 
- * [http://scienceonlinelondon.wikidot.com/topics:green-chain-reaction Green Chain Reaction]
- * [http://como.cheng.cam.ac.uk/index.php?Page=cmcc The Computational Modelling Group's thermochemistry database @ Cambridge]
- * [http://blueobelisk.sourceforge.net/wiki/Main_Page The Blue Obelisk group]
- * [http://www.cecam.org/workshop-0-50.html CECAM Workshop: Data representation and code interoperability for computational materials physics and chemistry]
- * [http://www.nesc.ac.uk/esi/events/394/ NESC Meeting: Toward a common data and command representation for quantum chemistry]
- * [http://www.ukoln.ac.uk/projects/ebank-uk/ eBank UK and eCrystals projects of digital repositories for crystallographic data]
- * [http://sonexworkgroup.blogspot.com/ Scholarly Output Notification and Exchange (SONEX)]. See also [http://sonexworkgroup.blogspot.com/2010/12/preliminary-list-of-discipline-specific_717.html their blog entry mentioning Quixote].
- * [http://tardis.edu.au/ TARDIS (Federated Diffraction Image Publication Repository)]
- * [http://www-pmr.ch.cam.ac.uk/wiki/Visions_of_a_(Semantic)_Molecular_Future Visions of a (Semantic) Molecular Future]. Hackfest and symposium to celebrate the ideas of Peter Murray-Rust.
- * [https://sites.google.com/site/beyondthepdf/home Beyond The PDF workshop]
+ * [[http://scienceonlinelondon.wikidot.com/topics:green-chain-reaction|Green Chain Reaction]]
+ * [[http://como.cheng.cam.ac.uk/index.php?Page=cmcc|The Computational Modelling Group's thermochemistry database @ Cambridge]]
+ * [[http://blueobelisk.sourceforge.net/wiki/Main_Page|The Blue Obelisk group]]
+ * [[http://www.cecam.org/workshop-0-50.html|CECAM Workshop: Data representation and code interoperability for computational materials physics and chemistry]]
+ * [[http://www.nesc.ac.uk/esi/events/394/|NESC Meeting: Toward a common data and command representation for quantum chemistry]]
+ * [[http://www.ukoln.ac.uk/projects/ebank-uk/|eBank UK and eCrystals projects of digital repositories for crystallographic data]]
+ * [[http://sonexworkgroup.blogspot.com/|Scholarly Output Notification and Exchange (SONEX)]]. See also [[http://sonexworkgroup.blogspot.com/2010/12/preliminary-list-of-discipline-specific_717.html|their blog entry mentioning Quixote]].
+ * [[http://tardis.edu.au/|TARDIS (Federated Diffraction Image Publication Repository)]]
+ * [[http://www-pmr.ch.cam.ac.uk/wiki/Visions_of_a_(Semantic)_Molecular_Future|Visions of a (Semantic) Molecular Future]]. Hackfest and symposium to celebrate the ideas of Peter Murray-Rust.
+ * [[https://sites.google.com/site/beyondthepdf/home|Beyond The PDF workshop]]
 
 = Already existing QC databases =
 
- * [http://como.cheng.cam.ac.uk/index.php?Page=cmcc The Computational Modelling Group's thermochemistry database @ Cambridge]
- * [http://cccbdb.nist.gov/ Computational Chemistry Comparison and Benchmark DataBase @ NIST]
- * [http://www.begdb.com/ Benchmark Energy & Geometry DataBase @ Czech Republic Academy of Sciences]
- * [https://bse.pnl.gov/bse/portal Basis Set Exchange @ EMSL]
- * QCRNA 1.0: a database of quantum calculations for RNA catalysis [http://www.ncbi.nlm.nih.gov/pubmed/16580853 PubMed]
- * [http://neptuno.unizar.es/events/qcdatabases2010/files/David_Dixon.ppt Regional Computational Chemistry Collaboratory @ The University of Alabama]
- * [http://www.cse.scitech.ac.uk/ccg/dft/ Density Functional Repository] not  a database of calculations, but of interest nonetheless.
+ * [[http://como.cheng.cam.ac.uk/index.php?Page=cmcc|The Computational Modelling Group's thermochemistry database @ Cambridge]]
+ * [[http://cccbdb.nist.gov/|Computational Chemistry Comparison and Benchmark DataBase @ NIST]]
+ * [[http://www.begdb.com/|Benchmark Energy & Geometry DataBase @ Czech Republic Academy of Sciences]]
+ * [[https://bse.pnl.gov/bse/portal|Basis Set Exchange @ EMSL]]
+ * QCRNA 1.0: a database of quantum calculations for RNA catalysis [[http://www.ncbi.nlm.nih.gov/pubmed/16580853|PubMed]]
+ * [[http://neptuno.unizar.es/events/qcdatabases2010/files/David_Dixon.ppt|Regional Computational Chemistry Collaboratory @ The University of Alabama]]
+ * [[http://www.cse.scitech.ac.uk/ccg/dft/|Density Functional Repository]] not  a database of calculations, but of interest nonetheless.
 
 = Links for reading and reference =
 
 == Quixote-project tools and links ==
 
- * [http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2619 A quixotic approach to an Open knowledgebase for Computational Chemistry]
- * [http://en.wikipedia.org/wiki/WorldWide_Molecular_Matrix WorldWide_Molecular_Matrix]
+ * [[http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2619|A quixotic approach to an Open knowledgebase for Computational Chemistry]]
+ * [[http://en.wikipedia.org/wiki/WorldWide_Molecular_Matrix|WorldWide_Molecular_Matrix]]
 
 == OpenData readings and news in general ==
 
- * [http://www.opendefinition.org/ Open definition]
- * [http://pantonprinciples.org/ Principles for Open Data in Science]
- * [http://opensource.com/business/10/8/barriers-open-science-big-business-watson-and-crick Barriers to open science: From big business to Watson and Crick]
- * [http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2620 The Why, When, Where and How of publishing data]
- * [http://groups.google.com/group/quixote-qcdb/browse_thread/thread/036adcacd0c68011# Discussion about the openness of data collections and compilations]
+ * [[http://www.opendefinition.org/|Open definition]]
+ * [[http://pantonprinciples.org/|Principles for Open Data in Science]]
+ * [[http://opensource.com/business/10/8/barriers-open-science-big-business-watson-and-crick|Barriers to open science: From big business to Watson and Crick]]
+ * [[http://wwmm.ch.cam.ac.uk/blogs/murrayrust/?p=2620|The Why, When, Where and How of publishing data]]
+ * [[http://groups.google.com/group/quixote-qcdb/browse_thread/thread/036adcacd0c68011#|Discussion about the openness of data collections and compilations]]
 
 == Data management links ==
 
- * [http://libraries.mit.edu/guides/subjects/data-management/index.html Guide to Data Management and Publishing @ MIT]
- * [http://www.dlib.org/dlib/january11/01contents.html D-Lib Magazine special issue on ''Research Data'']
- * [http://fascinator.usq.edu.au/ The Fascinator platform for managing digital objetcs], with a [http://fascinator.usq.edu.au/data/developer.htm subproject on research data management]
- * [http://www.arl.org/rtl/eresearch/escien/nsf/index.shtml Guide for Research Libraries: The NSF Data Sharing Policy] by the Association of Research Libraries
- * [http://ukcorr.blogspot.com/2010/12/oai-pmh-aggregation.html OAI-PMH aggregation?], blog entry by Nick Sheppard of UKCoRR
- * [http://www.cdlib.org/services/uc3/ University of California Curation Center] and their [http://www.cdlib.org/services/uc3/ezid/index.html EZID] service
+ * [[http://libraries.mit.edu/guides/subjects/data-management/index.html|Guide to Data Management and Publishing @ MIT]]
+ * [[http://www.dlib.org/dlib/january11/01contents.html|D-Lib Magazine special issue on //Research Data//]]
+ * [[http://fascinator.usq.edu.au/|The Fascinator platform for managing digital objetcs]], with a [[http://fascinator.usq.edu.au/data/developer.htm|subproject on research data management]]
+ * [[http://www.arl.org/rtl/eresearch/escien/nsf/index.shtml|Guide for Research Libraries: The NSF Data Sharing Policy]] by the Association of Research Libraries
+ * [[http://ukcorr.blogspot.com/2010/12/oai-pmh-aggregation.html|OAI-PMH aggregation?]], blog entry by Nick Sheppard of UKCoRR
+ * [[http://www.cdlib.org/services/uc3/|University of California Curation Center]] and their [[http://www.cdlib.org/services/uc3/ezid/index.html|EZID]] service
 
 == QC readings ==
 
- * [http://www.iupac.org/publications/pac/1998/pdf/7004x1015.pdf IUPAC guidelines for presentation of methodological choices in the publication of computational results]
- * [http://www.chemicalvision2020.org/pdfs/compchem.pdf ''Technology Roadmap for Computational Chemistry'' by the Council of Chemical Research (1999)]
+ * [[http://www.iupac.org/publications/pac/1998/pdf/7004x1015.pdf|IUPAC guidelines for presentation of methodological choices in the publication of computational results]]
+ * [[http://www.chemicalvision2020.org/pdfs/compchem.pdf|//Technology Roadmap for Computational Chemistry// by the Council of Chemical Research (1999)]]
 
 == Miscelanea ==
 
- * [http://neptuno.unizar.es/events/qcdatabases2010/ The workshop where it-all/some-of-it started]
- * [http://en.wikipedia.org/wiki/Celestial_Emporium_of_Benevolent_Knowledge's_Taxonomy Borge's Celestial Emporium of Benevolent Knowledge's Taxonomy]
- * [http://www.bbc.co.uk/news/world-europe-11449510 YouTube drive to 'crowd-read' Spain classic Don Quixote]
+ * [[http://neptuno.unizar.es/events/qcdatabases2010/|The workshop where it-all/some-of-it started]]
+ * [[http://en.wikipedia.org/wiki/Celestial_Emporium_of_Benevolent_Knowledge's_Taxonomy|Borge's Celestial Emporium of Benevolent Knowledge's Taxonomy]]
+ * [[http://www.bbc.co.uk/news/world-europe-11449510|YouTube drive to 'crowd-read' Spain classic Don Quixote]]
 
 = General help for editing and using the wiki =
 
 == Default pages of the wiki ==
 
-   * ["All Pages"] is an automatically generated list of all the pages in your wiki.
-   * ["Bookmarks"] is for your bookmarks on this wiki. Every user has his/her own bookmarks page based on what they choose to bookmark on this wiki.  To bookmark a page, simply click "Bookmark" at the bottom of the page!  ([wiki:wikispot:"Interwiki Bookmarks"] on wikispot shows you all of your bookmarks on all wikis.)
-   * ["Front Page"] is the page you're currently viewing.
-   * ["Events Board"] is a page where anyone can post events in the community.
-   * ["Help"] links to the main help pages on wikispot -- useful for reference.
-   * ["Interwiki Map"] -- link to non-Wiki Spot wikis using  [wiki:wikispot:"interwiki links"] by adding names and URLs of wikis to this page.
-   * ["Orphaned Pages"] contains an automatically generated list of pages with no links to them.  Ideally, this page should be empty -- keep your wiki well-linked!
-   * ["Outgoing Links"] lists all pages sorted by the number outgoing links on each page. This provides a good place to start if you're feeling [wiki:c2:"WikiGnome" gnomeish] and want to link-up some pages with few to no links.
-   * ["Quick Wiki Tips"] -- At the top of ["Recent Changes"] shows randomly selected tips from this page.
-   * ["Recent Changes"] shows all the recent activity on the wiki in a given time period. This page lets everybody see what's happening in your wiki! ([wiki:wikispot:"Interwiki Recent Changes"] on wikispot shows you the recent changes on all the wikis you're watching.)
-   * ["Random Pages"] is a randomly generated list of twenty-five pages.  Good for finding pages to edit once your wiki grows large.
-   * ["Site Organization"] has links to pages that help you keep your wiki well organized.
-   * ["Templates"] is a user created list of template pages -- pages that you can use as starting blocks for making new pages.  ["Templates/Business"] is there just to give you an idea of what a template should be.
-   * ["User Statistics"] is a page that displays statistics, such as the number of edits, for each person who's edited your wiki.
-   * ["Wanted Pages"] contains all the pages that are linked to, but do not yet exist. This is another good place to start [wiki:c2:"WikiGnome" gnomeing].
-   * ["Wiki Sandbox"] is a place for users to play around with the wiki without disturbing your content.
-   * ["Wiki Settings"] contains the administrative settings for your wiki.
-      *  ["Wiki Settings/CSS"] is the page where you can upload different style sheets that change your wiki's appearance.
-      *  ["Wiki Settings/General"] contains general settings for your wiki.
-      *  ["Wiki Settings/Images"] allows you to customize images on your wiki, such as your logos.
-      *  ["Wiki Settings/Security"] lets you change the default security settings of your wiki and create user groups to control access.
+   * [[All_Pages]] is an automatically generated list of all the pages in your wiki.
+   * [[Bookmarks]] is for your bookmarks on this wiki. Every user has his/her own bookmarks page based on what they choose to bookmark on this wiki.  To bookmark a page, simply click "Bookmark" at the bottom of the page!  ([wiki:wikispot:"Interwiki Bookmarks"] on wikispot shows you all of your bookmarks on all wikis.)
+   * [[Front_Page]] is the page you're currently viewing.
+   * [[Events_Board]] is a page where anyone can post events in the community.
+   * [[Help]] links to the main help pages on wikispot -- useful for reference.
+   * [[Interwiki_Map]] -- link to non-Wiki Spot wikis using  [wiki:wikispot:"interwiki links"] by adding names and URLs of wikis to this page.
+   * [[Orphaned_Pages]] contains an automatically generated list of pages with no links to them.  Ideally, this page should be empty -- keep your wiki well-linked!
+   * [[Outgoing_Links]] lists all pages sorted by the number outgoing links on each page. This provides a good place to start if you're feeling [wiki:c2:"WikiGnome" gnomeish] and want to link-up some pages with few to no links.
+   * [[Quick_Wiki_Tips]] -- At the top of [[Recent_Changes]] shows randomly selected tips from this page.
+   * [[Recent_Changes]] shows all the recent activity on the wiki in a given time period. This page lets everybody see what's happening in your wiki! ([wiki:wikispot:"Interwiki Recent Changes"] on wikispot shows you the recent changes on all the wikis you're watching.)
+   * [[Random_Pages]] is a randomly generated list of twenty-five pages.  Good for finding pages to edit once your wiki grows large.
+   * [[Site_Organization]] has links to pages that help you keep your wiki well organized.
+   * [[Templates]] is a user created list of template pages -- pages that you can use as starting blocks for making new pages.  [[Templates/Business]] is there just to give you an idea of what a template should be.
+   * [[User_Statistics]] is a page that displays statistics, such as the number of edits, for each person who's edited your wiki.
+   * [[Wanted_Pages]] contains all the pages that are linked to, but do not yet exist. This is another good place to start [wiki:c2:"WikiGnome" gnomeing].
+   * [[Wiki_Sandbox]] is a place for users to play around with the wiki without disturbing your content.
+   * [[Wiki_Settings]] contains the administrative settings for your wiki.
+      *  [[Wiki_Settings/CSS]] is the page where you can upload different style sheets that change your wiki's appearance.
+      *  [[Wiki_Settings/General]] contains general settings for your wiki.
+      *  [[Wiki_Settings/Images]] allows you to customize images on your wiki, such as your logos.
+      *  [[Wiki_Settings/Security]] lets you change the default security settings of your wiki and create user groups to control access.
 
 == Making new pages! ==
 

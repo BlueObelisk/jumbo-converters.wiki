@@ -1,7 +1,7 @@
 Peter is a chemist specialising in informatics with a background in chemical crystallography. He is familiar with mainstream QC codes and has attended a number of CECAM and COST meetings. He is co-developer of chemical markup language (CML).
 
-[http://wwmm.ch.cam.ac.uk Home page]
+[[http://wwmm.ch.cam.ac.uk|Home page]]
 
-[http://wwmm.ch.cam.ac.uk/blogs/murrayrust Blog]
+[[http://wwmm.ch.cam.ac.uk/blogs/murrayrust|Blog]]
 
-[http://en.wikipedia.org/wiki/Peter_Murray-Rust Wikipedia Page]
+[[http://en.wikipedia.org/wiki/Peter_Murray-Rust|Wikipedia Page]]

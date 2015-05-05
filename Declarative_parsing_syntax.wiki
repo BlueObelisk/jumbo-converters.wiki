@@ -1,12 +1,12 @@
-[[TableOfContents]]
+<<toc>>
 
-General convention: important rules are written '''in bold face'''.
+General convention: important rules are written **in bold face**.
 
 = topTemplate.xml =
 
-The file called {{{topTemplate.xml}}}, which is located at the top folder for each filetype, e.g.,[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/templates/topTemplate.xml topTemplate.xml]
+The file called {{{topTemplate.xml}}}, which is located at the top folder for each filetype, e.g.,[[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/templates/topTemplate.xml|topTemplate.xml]]
 
-is the first one which is read by ["JUMBO-Converters"] when the file is to be parsed; an NWChem logfile in this case.
+is the first one which is read by [[JUMBO-Converters]] when the file is to be parsed; an NWChem logfile in this case.
 
 It contains a list of subtemplates that will be tried to be matched in the whole logfile using the following format:
 
@@ -65,9 +65,9 @@ It contains a list of subtemplates that will be tried to be matched in the whole
 
 = List of templates parsing and general order of precedence =
 
-As we will see later, each template will match (or not if it fails) with a chunk in the logfile. When it does, the template will '''eat up the chunk''' and it will no longer be available for the following templates in the list, only to the one that actually matched. This process '''begins by the first template''' in the list and it tries to match it '''in the whole logfile''' a specified number of times.
+As we will see later, each template will match (or not if it fails) with a chunk in the logfile. When it does, the template will **eat up the chunk** and it will no longer be available for the following templates in the list, only to the one that actually matched. This process **begins by the first template** in the list and it tries to match it **in the whole logfile** a specified number of times.
 
-For example, in the case of the list in the previous section, the list includes the file [https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/templates/environment.xml environment.xml], together with several other template files related to the environment link.
+For example, in the case of the list in the previous section, the list includes the file [[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/templates/environment.xml|environment.xml]], together with several other template files related to the environment link.
 
 This subtemplate file contains the following code:
 
@@ -113,7 +113,7 @@ which matches the lines in the logfile that read:
               ------------------------------------------------------
 }}}
 
-A '''very important point''' is that most of the parsing proceeds line by line.
+A **very important point** is that most of the parsing proceeds line by line.
 
 The ending pattern that defines the end of the chunk is indicated in the option
 
@@ -128,7 +128,7 @@ which matches the line in the logfile that reads
                                 -------------------
 }}}
 
-Everything between these two lines, '''excluding the last one''', is eaten up by this template and included into the module identified by the '''id''':
+Everything between these two lines, **excluding the last one**, is eaten up by this template and included into the module identified by the **id**:
 
 {{{
 environment
@@ -150,6 +150,6 @@ repeatCount="*"
 
 means that this chunk will try to be matched any number the times in the logfile, and, everytime it matches, it will be eaten up in a module as described.
 
-When no further match is found, the parser will proceed to the next item in the list, in this case [https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/templates/nwchem.job.xml nwchem.job.xml], which will do the same process but '''without having access''' to the already captured modules.
+When no further match is found, the parser will proceed to the next item in the list, in this case [[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/templates/nwchem.job.xml|nwchem.job.xml]], which will do the same process but **without having access** to the already captured modules.
 
-The final important point is that this process can be nested, i.e., there can be modules inside modules inside modules, as you can see in the contents of [https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/templates/environment.xml environment.xml], where a deeper list  of templates appear. Of course, its items will only be matched against the chunk that was matched in the parent module.
+The final important point is that this process can be nested, i.e., there can be modules inside modules inside modules, as you can see in the contents of [[https://bitbucket.org/wwmm/jumboconverters-compchem/src/693ba1b572b8/jc-compchem-nwchem/src/main/resources/org/xmlcml/cml/converters/compchem/nwchem/log/templates/environment.xml|environment.xml]], where a deeper list  of templates appear. Of course, its items will only be matched against the chunk that was matched in the parent module.

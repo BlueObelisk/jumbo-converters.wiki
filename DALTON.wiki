@@ -1,11 +1,11 @@
- * '''Homepage:''' http://www.kjemi.uio.no/software/dalton/
- * '''Contact:''' TBC
+ * **Homepage:** http://www.kjemi.uio.no/software/dalton/
+ * **Contact:** TBC
 
 ==Datafiles structure==
 
- * ["DALTON.inp"]
- * ["DALTON.punch"]
- * ["DALTON.log"]
+ * [[DALTON.inp]]
+ * [[DALTON.punch]]
+ * [[DALTON.log]]
 
 ==Example files==
 
@@ -13,4 +13,4 @@
 
 ==Existing parsers==
 
- * some support in the [http://sourceforge.net/projects/ccp1gui/ CCP1GUI] (Python)
+ * some support in the [[http://sourceforge.net/projects/ccp1gui/|CCP1GUI]] (Python)

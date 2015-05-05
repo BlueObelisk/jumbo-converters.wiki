@@ -1,14 +1,14 @@
-'''WARNING''': I believe this to be old now. It should be modified or maybe eliminated.
+**WARNING**: I believe this to be old now. It should be modified or maybe eliminated.
 
 ----
 
 The chunk output from Gaussian depends on the version, the machine and the keywords. Gaussian uses "links" as its top-level module structure. If the keyword {{{#p}}} is used we should get information about when the program enters and leaves links: Typical messages (with exit and entry bold):
 
-'''{{{ Entering Gaussian System, Link 0=g03}}}'''{{{
+**{{{ Entering Gaussian System, Link 0=g03}}}**{{{
  Input=./(CH3)3SiOH.gau
  Output=./(CH3)3SiOH.log
  Initial command:}}}
-'''{{{ /opt//g03/l1.exe /scratch/Gau-20775.inp -scrdir=/scratch/}}}'''
+**{{{ /opt//g03/l1.exe /scratch/Gau-20775.inp -scrdir=/scratch/}}}**
 {{{ Entering Link 1 = /opt//g03/l1.exe PID=     20794.
 
  Copyright (c) 1988,1990,1992,1993,1995,1998,2003,2004,2007, Gaussian, Inc.
@@ -25,16 +25,16 @@ The chunk output from Gaussian depends on the version, the machine and the keywo
 
  PrsmSu:  requested number of processors reduced to:   6 ShMem   1 Linda.
  No NMR shielding tensors so no spin-rotation constants.
-}}}'''{{{ Leave Link  601 at Thu Apr 16 14:59:57 2009, MaxMem=    6291456 cpu:       9.8}}}'''{{{
-}}}'''{{{ (Enter /opt//g03/l701.exe)}}}'''{{{
+}}}**{{{ Leave Link  601 at Thu Apr 16 14:59:57 2009, MaxMem=    6291456 cpu:       9.8}}}**{{{
+}}}**{{{ (Enter /opt//g03/l701.exe)}}}**{{{
  Compute integral second derivatives.
  ... and contract with generalized density number  0.
  PrsmSu:  requested number of processors reduced to:   6 ShMem   1 Linda.
-}}}'''{{{ Leave Link  701 at Thu Apr 16 14:59:58 2009, MaxMem=    6291456 cpu:       2.7}}}'''{{{
-}}}'''{{{ (Enter /opt//g03/l702.exe)}}}'''{{{
+}}}**{{{ Leave Link  701 at Thu Apr 16 14:59:58 2009, MaxMem=    6291456 cpu:       2.7}}}**{{{
+}}}**{{{ (Enter /opt//g03/l702.exe)}}}**{{{
  L702 exits ... SP integral derivatives will be done elsewhere.
-}}}'''{{{ Leave Link  702 at Thu Apr 16 14:59:58 2009, MaxMem=    6291456 cpu:       0.0}}}'''{{{
-}}}'''{{{ (Enter /opt//g03/l703.exe)}}}'''{{{
+}}}**{{{ Leave Link  702 at Thu Apr 16 14:59:58 2009, MaxMem=    6291456 cpu:       0.0}}}**{{{
+}}}**{{{ (Enter /opt//g03/l703.exe)}}}**{{{
  Compute integral second derivatives, UseDBF=F.
  Integral derivatives from FoFDir, PRISM(SPDF).
  Symmetry not used in FoFDir.
@@ -42,8 +42,8 @@ The chunk output from Gaussian depends on the version, the machine and the keywo
  IRaf=       0 NMat=   1 IRICut=       1 DoRegI=T DoRafI=F ISym2E= 0 JSym2E=0.
  PrsmSu:  requested number of processors reduced to:   1 ShMem   1 Linda.
  CalDSu:  requested number of processors reduced to:   3 ShMem   1 Linda.
-}}}'''{{{ Leave Link  703 at Thu Apr 16 15:10:38 2009, MaxMem=    6291456 cpu:    2481.1}}}'''{{{
-}}}'''{{{ (Enter /opt//g03/l716.exe)}}}'''{{{
+}}}**{{{ Leave Link  703 at Thu Apr 16 15:10:38 2009, MaxMem=    6291456 cpu:    2481.1}}}**{{{
+}}}**{{{ (Enter /opt//g03/l716.exe)}}}**{{{
  Dipole        =-5.06459489D-01-1.66894658D-05-2.95864885D-01
  Polarizability= 6.75957370D+01 3.88886787D-05 6.70327063D+01
                  1.01014530D-01 3.06698300D-04 6.13903673D+01
@@ -67,7 +67,7 @@ The chunked output (which will be further cleaned and tidied) looks like:
  Copyright (c) 1988,1990,1992,1993,1995,1998,2003,2004,2007, Gaussian, Inc.
                   All Rights Reserved.
 
-[...]
+[[...]]
  ---------------------------------------------------------------------------------
 
  PrsmSu:  requested number of processors reduced to:   6 ShMem   1 Linda.
@@ -96,7 +96,7 @@ The chunked output (which will be further cleaned and tidied) looks like:
  Dipole        =-5.06459489D-01-1.66894658D-05-2.95864885D-01
  Polarizability= 6.75957370D+01 3.88886787D-05 6.70327063D+01
                  1.01014530D-01 3.06698300D-04 6.13903673D+01
-[...]
+[[...]]
 </scalar>
 </cml>
 }}}
@@ -104,7 +104,7 @@ Note that the leaveLink has been deleted and that each module retains the origin
 
 ======
 
-Gaussian also has an overall summary of the structure (in some versions only) like [NOT the job above]:
+Gaussian also has an overall summary of the structure (in some versions only) like [[NOT|the job above]]:
 {{{
  ----------------------------------------------------------------------
  #p uB971/6-311+G(d,p) opt=(Tight, NewEstmFC, MaxCyc = 200) freq #GFInp
