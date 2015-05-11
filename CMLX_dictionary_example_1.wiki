@@ -41,6 +41,6 @@
 
  * Syntax constraint
 {{{
-<entry id="statevalue" cmlx:name="statevalue" cmlx:type="xsd:string" pattern="[[1-9]][[1-9]]?\-(A|B|SG)[[1-9]]?(U|G)?('|")?.*" cmlx:definition="electronic state of system" cmlx:description="of form 2-A1G'" cmlx:superclass="property" />
+<entry id="statevalue" cmlx:name="statevalue" cmlx:type="xsd:string" pattern="[1-9][1-9]?\-(A|B|SG)[1-9]?(U|G)?('|")?.*" cmlx:definition="electronic state of system" cmlx:description="of form 2-A1G'" cmlx:superclass="property" />
 </entry>
 }}}

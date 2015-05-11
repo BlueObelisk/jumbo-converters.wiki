@@ -291,7 +291,7 @@ etree = ET.parse(response)
 root = etree.getroot()
 
 # Sparql query always returns 2 elements: head and results
-head,results = root[[:]]
+head,results = root[:]
 
 # Get head and create dictionary for variables
 resultsDict = {}
@@ -305,8 +305,8 @@ for result in results:
     for binding in result:
         # One element for each binding of type: uri, literal or label
         # currently only deal with uri
-        if ( len(binding) == 1 and binding[[0]].tag == "{%s}uri" % namespace ):
-            resultsDict[binding.get("name")].append(binding[[0]].text)
+        if ( len(binding) == 1 and binding[0].tag == "{%s}uri" % namespace ):
+            resultsDict[binding.get("name")].append(binding[0].text)
         else:
             raise RuntimeError("Results only supported for uri!")
 
@@ -321,7 +321,7 @@ rfile.write(",".join(headers)+"\n")
 for i in range(nresults):
     newline=[]
     for header in headers:
-        newline.append(resultsDict[[header]][[i]])
+        newline.append(resultsDict[header][i])
     rfile.write(",".join(newline)+"\n")
 
 rfile.close()
@@ -551,7 +551,7 @@ This file contains the following:
           <!--
           <Call name="setContextAttribute">
             <Arg>org.eclipse.jetty.server.webapp.ContainerIncludeJarPattern</Arg>
-            <Arg>.*/servlet-api-[[^/]]*\.jar$</Arg>
+            <Arg>.*/servlet-api-[^/]*\.jar$</Arg>
           </Call>
           -->
         </New>
@@ -653,7 +653,7 @@ log4j.rootLogger = WARN, A
 
 log4j.appender.A = org.apache.log4j.ConsoleAppender
 log4j.appender.A.layout = org.apache.log4j.PatternLayout
-log4j.appender.A.layout.ConversionPattern = %-4r [[%t]] %-5p %c %x - %m%n
+log4j.appender.A.layout.ConversionPattern = %-4r [%t] %-5p %c %x - %m%n
 log4j.appender.A.target = System.err
 }}}
 
@@ -664,7 +664,7 @@ log4j.rootLogger = INFO, A
 
 log4j.appender.A = org.apache.log4j.ConsoleAppender
 log4j.appender.A.layout = org.apache.log4j.PatternLayout
-log4j.appender.A.layout.ConversionPattern = %-4r [[%t]] %-5p %c %x - %m%n
+log4j.appender.A.layout.ConversionPattern = %-4r [%t] %-5p %c %x - %m%n
 log4j.appender.A.target = System.err
 
 log4j.logger.uk.ac.cam.ch.wwmm.chempound.compchem.CmlComp2RdfConverter=DEBUG

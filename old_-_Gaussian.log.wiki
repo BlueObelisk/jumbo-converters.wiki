@@ -67,7 +67,7 @@ The chunked output (which will be further cleaned and tidied) looks like:
  Copyright (c) 1988,1990,1992,1993,1995,1998,2003,2004,2007, Gaussian, Inc.
                   All Rights Reserved.
 
-[[...]]
+[...]
  ---------------------------------------------------------------------------------
 
  PrsmSu:  requested number of processors reduced to:   6 ShMem   1 Linda.
@@ -96,7 +96,7 @@ The chunked output (which will be further cleaned and tidied) looks like:
  Dipole        =-5.06459489D-01-1.66894658D-05-2.95864885D-01
  Polarizability= 6.75957370D+01 3.88886787D-05 6.70327063D+01
                  1.01014530D-01 3.06698300D-04 6.13903673D+01
-[[...]]
+[...]
 </scalar>
 </cml>
 }}}
@@ -104,7 +104,7 @@ Note that the leaveLink has been deleted and that each module retains the origin
 
 ======
 
-Gaussian also has an overall summary of the structure (in some versions only) like [[NOT|the job above]]:
+Gaussian also has an overall summary of the structure (in some versions only) like [NOT the job above]:
 {{{
  ----------------------------------------------------------------------
  #p uB971/6-311+G(d,p) opt=(Tight, NewEstmFC, MaxCyc = 200) freq #GFInp

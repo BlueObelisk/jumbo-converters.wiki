@@ -63,7 +63,7 @@ Can be described either as{{{
 }}}
 or
 {{{
-"\\s*([[^\\=]]*)\\s*\\=\\s*(.*)"
+"\\s*([^\\=]*)\\s*\\=\\s*(.*)"
 }}}
 In some cases the FORTRAN may be easier (e.g. if there is a minus directly after the =) and in some cases the regex.
 

@@ -238,7 +238,7 @@ However, we will not try to parse now this obscure information about the 1-elect
 ...
     16  H    0.000000
  Stoichiometry    C4H8N2O2
- Framework group  C1[[X(C4H8N2O2)]]
+ Framework group  C1[X(C4H8N2O2)]
  Deg. of freedom    42
  Full point group                 C1
  Largest Abelian subgroup         C1      NOp   1
@@ -284,8 +284,8 @@ jumbo-converters/jumbo-converters-compchem/src/main/resources/org/xmlcml/cml/con
 and whose contents are:
 
 {{{
- <template id="l202" repeatCount="*" pattern=".*Enter.*l202[[^\d]].*"
-     endPattern=".*Leave Link +202[[^\d]].*">
+ <template id="l202" repeatCount="*" pattern=".*Enter.*l202[^\d].*"
+     endPattern=".*Leave Link +202[^\d].*">
      <comment>
        ...
      </comment>
@@ -349,7 +349,7 @@ which now contains the expected XML tagging:
 <scalar dataType="xsd:string" dictRef="g:molformula">C4H8N2O2</scalar>
 </list>
 </module>
- Framework group  C1[[X(C4H8N2O2)]]
+ Framework group  C1[X(C4H8N2O2)]
  Deg. of freedom    42
  Full point group                 C1
  Largest Abelian subgroup         C1      NOp   1
@@ -444,33 +444,33 @@ mvn clean install
  * This produces a lot of output, a final report with SUCCESS in all components
 
 {{{
-[[INFO]] ------------------------------------------------------------------------
-[[INFO]] Reactor Summary:
-[[INFO]]
-[[INFO]] jumbo-converters-compchem-common .................. SUCCESS [[1:31.458s]]
-[[INFO]] jumbo-converters-compchem-testutils ............... SUCCESS [[0.853s]]
-[[INFO]] jumbo-converters-compchem-amber ................... SUCCESS [[1.184s]]
-[[INFO]] jumbo-converters-compchem-cml ..................... SUCCESS [[0.951s]]
-[[INFO]] jumbo-converters-compchem-dalton .................. SUCCESS [[0.829s]]
-[[INFO]] jumbo-converters-compchem-gamessuk ................ SUCCESS [[0.826s]]
-[[INFO]] jumbo-converters-compchem-gamessus ................ SUCCESS [[1.251s]]
-[[INFO]] jumbo-converters-compchem-gaussian ................ SUCCESS [[19.494s]]
-[[INFO]] jumbo-converters-compchem-jaguar .................. SUCCESS [[1.138s]]
-[[INFO]] jumbo-converters-compchem-molcas .................. SUCCESS [[1.057s]]
-[[INFO]] jumbo-converters-compchem-mopac ................... SUCCESS [[0.976s]]
-[[INFO]] jumbo-converters-compchem-nwchem .................. SUCCESS [[19.956s]]
-[[INFO]] jumbo-converters-compchem-qespresso ............... SUCCESS [[1.155s]]
-[[INFO]] jumbo-converters-compchem-turbomole ............... SUCCESS [[0.795s]]
-[[INFO]] jumbo-converters-compchem-all ..................... SUCCESS [[0.026s]]
-[[INFO]] jumbo-converters-compchem-misc .................... SUCCESS [[12.102s]]
-[[INFO]] jumbo-converters-compchem ......................... SUCCESS [[0.012s]]
-[[INFO]] ------------------------------------------------------------------------
-[[INFO]] BUILD SUCCESS
-[[INFO]] ------------------------------------------------------------------------
-[[INFO]] Total time: 2:35.630s
-[[INFO]] Finished at: Tue Aug 23 12:58:45 CEST 2011
-[[INFO]] Final Memory: 17M/81M
-[[INFO]] ------------------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO]
+[INFO] jumbo-converters-compchem-common .................. SUCCESS [1:31.458s]
+[INFO] jumbo-converters-compchem-testutils ............... SUCCESS [0.853s]
+[INFO] jumbo-converters-compchem-amber ................... SUCCESS [1.184s]
+[INFO] jumbo-converters-compchem-cml ..................... SUCCESS [0.951s]
+[INFO] jumbo-converters-compchem-dalton .................. SUCCESS [0.829s]
+[INFO] jumbo-converters-compchem-gamessuk ................ SUCCESS [0.826s]
+[INFO] jumbo-converters-compchem-gamessus ................ SUCCESS [1.251s]
+[INFO] jumbo-converters-compchem-gaussian ................ SUCCESS [19.494s]
+[INFO] jumbo-converters-compchem-jaguar .................. SUCCESS [1.138s]
+[INFO] jumbo-converters-compchem-molcas .................. SUCCESS [1.057s]
+[INFO] jumbo-converters-compchem-mopac ................... SUCCESS [0.976s]
+[INFO] jumbo-converters-compchem-nwchem .................. SUCCESS [19.956s]
+[INFO] jumbo-converters-compchem-qespresso ............... SUCCESS [1.155s]
+[INFO] jumbo-converters-compchem-turbomole ............... SUCCESS [0.795s]
+[INFO] jumbo-converters-compchem-all ..................... SUCCESS [0.026s]
+[INFO] jumbo-converters-compchem-misc .................... SUCCESS [12.102s]
+[INFO] jumbo-converters-compchem ......................... SUCCESS [0.012s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 2:35.630s
+[INFO] Finished at: Tue Aug 23 12:58:45 CEST 2011
+[INFO] Final Memory: 17M/81M
+[INFO] ------------------------------------------------------------------------
 }}}
 
 and it ends the installation of jumbo-converters-compchem in my machine.
