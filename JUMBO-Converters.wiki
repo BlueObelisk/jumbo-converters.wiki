@@ -617,7 +617,14 @@ Various miscellaneous notes will be added in the section below, which will be me
                 elementName="UNPARSED"/>
 }}}
 
- * **createWrapperMetadata** - for each node in the **xpath** nodelist, if the node is one of a cml:scalar, cml:array, cml:list, cml:table or cml:matrix, and has a "dictRef" attribute, it will remove the dictRef attribute and instead wrap the element in a cml:metadata element, so that, e.g. **{{{<scalar dataType="xsd:string" dictRef="n:basis_type">ao basis</scalar>}}}** becomes:
+ * **createWrapperMetadata** - for each node in the **xpath** nodelist, if the node is one of a cml:scalar, cml:array, cml:list, cml:table or cml:matrix, and has a "dictRef" attribute, it will remove the dictRef attribute and instead wrap the element in a cml:metadata element, so that, e.g. :
+
+{{{
+#!xml
+<scalar dataType="xsd:string" dictRef="n:basis_type">ao basis</scalar>
+}}}
+
+becomes:
 
 {{{
 #!xml
@@ -626,12 +633,13 @@ Various miscellaneous notes will be added in the section below, which will be me
 </metadata>
 }}}
 
+
 {{{
 #!xml
  <transform process="createWrapperMetadata"
-                  xpath=".//cml:scalar[@dictRef='cc:version' or
-                           @dictRef='cc:date' or
-                           @dictRef='cc:title']"/>
+            xpath=".//cml:scalar[@dictRef='cc:version' or
+                     @dictRef='cc:date' or
+                     @dictRef='cc:title']"/>
 }}}
 
  * **createWrapperParameter** - this performs the same operation as createWrapperMetadata, but wraps the element in a cml:parameter with the dictRef of the target element.
@@ -639,10 +647,10 @@ Various miscellaneous notes will be added in the section below, which will be me
 {{{
 #!xml
   <transform process="createWrapperParameter"
-                  xpath=".//cml:scalar[@dictRef='cc:hostname' or
-                           @dictRef='cc:jobname' or
-                           @dictRef='cc:method' or
-                           @dictRef='cc:basis' ]"/>
+             xpath=".//cml:scalar[@dictRef='cc:hostname' or
+                      @dictRef='cc:jobname' or
+                      @dictRef='cc:method' or
+                      @dictRef='cc:basis' ]"/>
 }}}
 
  * **createWrapperProperty** - - this performs the same operation as createWrapperMetadata, but wraps the element in a cml:property with the dictRef of the target element.
