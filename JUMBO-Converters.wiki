@@ -700,12 +700,22 @@ becomes:
                  xpath=".//cml:module[@id='l202.group']" />
 }}}
 
- * **joinArrays** - with a single **xpath** argument, this will take the first array in the nodelist and join all the others to it, deleting the other arrays and leaving a single array with the dictRef of the original array. With an additional **key** argument, SOMETHING ELSE HAPPENS. With an additional **from** argument, SOMETHING ELSE HAPPENS.
+ * **joinArrays** - with a single **xpath** argument, this will take the first array in the nodelist and join all the others to it, deleting the other arrays and leaving a single array with the dictRef of the original array. With an additional **key** argument, arrays with the same value of the specified attribute will be merged (and the specified attribute will be discarded thereafter). With an additional **from** argument, SOMETHING ELSE HAPPENS.
 
 {{{
 #!xml
  <transform process="joinArrays"
                  xpath=".//cml:list[@cmlx:templateRef='atom']/cml:array"   />
+
+ <transform process="joinArrays" xpath=".//cml:array[@cmlx:row]" key="$string(@cmlx:row)" />
+<!--  
+For example, in the following case:
+
+<array dataType="xsd:double" size="6" dictRef="cc:distance.matrix" cmlx:row="10">3.377865 2.137556 1.074905 2.137556 3.377865 3.833741</array>
+<array dataType="xsd:double" size="3" dictRef="cc:distance.matrix" cmlx:row="10">5.57874 4.270361 2.465264</array>
+
+the transform will join the two arrays as they have the same value for the specified attribute of "cmlx:row", and discard the attribute after merging.
+-->
 }}}
 
  * **move** - this takes one or more nodes, and moves them into the node defined by the **to** argument. The **to** argument is an xpath that must just return a single element. The **position** argument indicates where in the children of the target, the element will be moved to. "1" makes the element the first, "2" makes it the second etc.
