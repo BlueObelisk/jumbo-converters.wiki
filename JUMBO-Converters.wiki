@@ -781,12 +781,33 @@ the transform will join the two arrays as they have the same value for the speci
                value="$string(.)"/>
 }}}
 
- * **split** - this will take the nodes in the **xpath** and split them (in places) according to their type - a scalar will be split by whitespace and turned into a list, a 1D array will be split into a cml list, and 2D arrays will be split into a list of separate arrays.
+ * **split** - this will take the nodes in the **xpath** and split them (in places) according to a specified splitter attribute, which is defined by a regular expression. With no splitter attribute specified, a scalar will be split by whitespace and turned into a list, a 1D array will be split into a cml list, and 2D arrays will be split into a list of separate arrays.
 
 {{{
+#!xml
  <transform process="split" xpath=".//cml:array[@dictRef='cc:mulliken']"/>
 }}}
 
+{{{
+#!xml
+
+<!-- Example using splitter: -->
+<scalar dataType="xsd:string" dictRef="q:occupiedOrbitalSymmetries">1 A1    2 A1    1 T2    1 T2    1 T2</scalar> 
+
+<!-- The above scalar is split into a list of scalars by using the following transform: -->
+
+<transform process="split" xpath=".//cml:scalar[@dictRef='q:occupiedOrbitalSymmetries']" splitter="(^| +)\d " /> 
+
+<!-- And the following is generated as a result: -->
+
+<list dictRef="q:occupiedOrbitalSymmetries">
+    <scalar dataType="xsd:string">A1</scalar>
+    <scalar dataType="xsd:string">A1</scalar>
+    <scalar dataType="xsd:string">T2</scalar>
+    <scalar dataType="xsd:string">T2</scalar>
+    <scalar dataType="xsd:string">T2</scalar>
+</list>
+}}}
 
 === Notes on Transforms ===
 
