@@ -389,7 +389,7 @@ Various miscellaneous notes will be added in the section below, which will be me
   />
 }}}
 
- * **copy** - this copies the nodes defined by **xpath** to the xpath defined by the **to** argument, which is relative to the element being copied. e.g. if **to** is ".", then the element and its children will be copied to become children of itself. If the element has an **id** attribute, this will have the string ".copy" appended to it, if not, an id of "n.copy" will be created, where n is the index of the node in the original xpath.
+ * **copy** - this copies the nodes defined by **xpath** to the xpath defined by the **to** argument, which is relative to the element being copied. e.g. if **to** is ".", then the element and its children will be copied to become children of itself. If the element has an **id** attribute, this will have the string ".copy" appended to it, if not, an id of "copy.n" will be created, where n is the index of the node in the original xpath.
 
 {{{
 #!xml
