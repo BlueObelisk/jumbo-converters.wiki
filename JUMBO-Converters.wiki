@@ -753,13 +753,17 @@ the transform will join the two arrays as they have the same value for the speci
                   xpath=".//cml:list"/>
 }}}
 
- * **reparse** - TODO
+ * **reparse** - this reparses a scalar specified by an xpath and must have either a '''regexPath''' attribute whose value points to a record element containing the desired regular expression, or a '''regex''' attribute whose value is the regular expression to be used for reparsing.
 
 {{{
 #!xml
  <transform process="reparse"
                   xpath=".//cml:scalar[@id='scraped']"
                   regexPath=".//record[@id='natoms']"/>
+
+<transform process="reparse"
+                    xpath=".//cml:scalar[@id='copy.0' and contains(text(),'JOBTYPE')]"
+                    regex="\s*JOBTYPE\s*=?\s*{A,q:jobType}\s*" />
 }}}
 
  * **setDataType** - sets the dataType attribute of the nodes in the **xpath** to the string given as **value**. This can be useful if {{{<record>}}} initially extracted data as {{{xsd:string}}}, that should actually contains data of type {{{xsd:integer}}} or {{{xsd:double}}}.
