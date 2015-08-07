@@ -91,14 +91,14 @@ Classes and jars for tests can be defined as
 {{{
 <scope>test</scope>
 }}}
-and most of the time {{junit}} is so defined. However sometimes the classes with the test routines (e.g. {{org.junit.Assert}})  are used to build test utilities and will need the
+and most of the time {{{junit}}}is so defined. However sometimes the classes with the test routines (e.g. {{{org.junit.Assert}}})  are used to build test utilities and will need the
 {{{
 <scope>compile</scope>
 }}}
 
 == Maven and Eclipse ==
 
-Eclipse can do a lot of "smart" things such as caching classes and rebuilding the {{target}} immediately after deleting it. If Eclipse is giving problems (unresolved classes) I then run Maven to clean things. Maven is much stricter about the order of dependencies and you should always run Maven to verify that your code is clean (Hudson will insist on it anyway).
+Eclipse can do a lot of "smart" things such as caching classes and rebuilding the {{{target}}} immediately after deleting it. If Eclipse is giving problems (unresolved classes) I then run Maven to clean things. Maven is much stricter about the order of dependencies and you should always run Maven to verify that your code is clean (Hudson will insist on it anyway).
 
 If Eclipse is Open, then sometimes it will (at least on Windows) stop classes being deleted and crash Maven. I usually close Eclipse before running Maven.
 
@@ -191,7 +191,8 @@ Note: 'mvn install' performs the following steps : resolve dependencies, downloa
 
 Maven generates the following output:
 
-{{{you really don't seem to be
+{{{
+you really don't seem to be
 Scanning for projects...
 ------------------------------------------------------------------------
 Building My Application
@@ -262,5 +263,5 @@ exec:java \
 
  * The -o flag runs maven in offline mode, so it doesn't check for any updates to dependencies
  * [[http://mojo.codehaus.org/exec-maven-plugin/java-mojo.html|exec:java]] sets the maven goal to execute some java code
- * **-Dexec.mainClass** defines the variable **exec.mainClass**, which specifies the main class to execute. In the cmllite-validator code example, the class we wish to execute is the CmlLiteValidator class, which lives in the directory: <project_root>/src/main/java/org/xmlcml/www/CmlLiteValidator.java In the maven convention, the class path for the file is therefore **org.xmlcml.www.CmlLiteValidator**, so this is what we pass in using the mainClass argument. The main class of this file will then be executed/
+ * **-Dexec.mainClass** defines the variable **exec.mainClass**, which specifies the main class to execute. In the cmllite-validator code example, the class we wish to execute is the CmlLiteValidator class, which lives in the directory: {{{<project_root>/src/main/java/org/xmlcml/www/CmlLiteValidator.java}}} In the maven convention, the class path for the file is therefore {{{org.xmlcml.www.CmlLiteValidator}}}, so this is what we pass in using the mainClass argument. The main class of this file will then be executed/
  * -Dexec.args - this specifies a list of space-separated arguments that will be passed to the main method.
