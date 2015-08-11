@@ -28,7 +28,11 @@ Here's a basis set. The "c" indicates the atomType.
 
   5 P  4.83456000E-01  1.000000
 }}}
-and here's the raw CML. PMR's annotations are in <!-- --> {{{
+
+and here's the raw CML. PMR's annotations are in <!-- --> 
+
+{{{
+#!xml
   <module role="nwchem" dictRef="nwchem:unknown">
 <!-- the first line. I think atomType is better than elsym. -->
     <list>
@@ -131,6 +135,7 @@ and here's the raw CML. PMR's annotations are in <!-- --> {{{
 ...
 
 }}}
+
 We have to see how this maps onto GAMESS-US and others .
 
 == GAMESS-US==
