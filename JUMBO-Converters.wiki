@@ -2,7 +2,7 @@
 
 JUMBO-Converters are modules that transform inputs into outputs, usually 1:1 such as Foo2CML and CML2Foo.
 
-Primary site: [[https://bitbucket.org/wwmm/jumboconverters-compchem]]
+Primary site: [[https://bitbucket.org/wwmm/jumbo-converters]]
 
 = Running the converters =
 
