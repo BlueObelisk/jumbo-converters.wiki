@@ -305,7 +305,7 @@ Various miscellaneous notes will be added in the section below, which will be me
 
 === Key Transforms ===
 
- * **addAttribute** - add an attribute of type **name** and value **value** to all nodes in the **xpath** nodeset. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH, then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by **xpath**, in string or number form. If **name** consists of two strings separated by a colon, SOMETHING EXCITING HAPPENS...
+ * **addAttribute** - add an attribute of type **name** and value **value** to all nodes in the **xpath** nodeset. If value is a string of the form "$string(XPATH)" or $number(XPATH), where XPATH is a valid XPATH (and is relative to the node defined in the xpath attribute), then the value will be the result of evaluating the XPATH relative to the current node in the nodeset evaluated by **xpath**, in string or number form. If **name** consists of two strings separated by a colon, SOMETHING EXCITING HAPPENS...
 
 {{{
 #!xml
