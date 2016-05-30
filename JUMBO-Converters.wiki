@@ -473,7 +473,7 @@ Various miscellaneous notes will be added in the section below, which will be me
 
 {{{
 #!xml
-  <transform process="createMatrix33"
+  <transform process="createMatrix"
              xpath="." dictRef="g:axis"
              from=".//cml:scalar[contains(@dictRef,':x.') or contains(@dictRef,':y.') or contains(@dictRef,':z.')]"
   />
