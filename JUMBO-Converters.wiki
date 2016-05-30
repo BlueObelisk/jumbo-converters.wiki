@@ -469,14 +469,11 @@ Various miscellaneous notes will be added in the section below, which will be me
               xpath=".//cml:module[@cmlx:templateRef='multipole']"/>
 }}}
 
- * **createMatrix** - TODO
+ * **createMatrix** - this takes an array from the **xpath** and creates a matrix in return.
 
 {{{
 #!xml
-  <transform process="createMatrix"
-             xpath="." dictRef="g:axis"
-             from=".//cml:scalar[contains(@dictRef,':x.') or contains(@dictRef,':y.') or contains(@dictRef,':z.')]"
-  />
+   <transform process="createMatrix" xpath="." dictRef='cc:mulliken' from=".//cml:array[@dictRef='x:floatArr']" />
 }}}
 
  * **createMatrix33** - TODO
