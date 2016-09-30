@@ -600,7 +600,7 @@ will become:
 {{{
 #!xml
   <transform process="createTable"
-                   xpath=".//cml:list[@cmlx:templateRef='symmadapt']" />
+                   xpath=".//cml:list[@cmlx:templateRef='mulliken.charges']" />
   <!-- 
   e.g.:
   <list cmlx:lineCount="4" cmlx:templateRef="mulliken.charges">
