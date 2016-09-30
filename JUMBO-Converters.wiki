@@ -596,12 +596,27 @@ will become:
                   xpath="./cml:list/cml:scalar"/>
 }}}
 
- * **createTable** - TODO
-
+ * **createTable** - creates a table in the root node. Only need to specify **xpath** attribute that points to a **list** containing **only arrays**. If anything other than an array is present in the list, the transform will fail.
 {{{
 #!xml
   <transform process="createTable"
                    xpath=".//cml:list[@cmlx:templateRef='symmadapt']" />
+  <!-- 
+  e.g.:
+  <list cmlx:lineCount="4" cmlx:templateRef="mulliken.charges">
+    <array dataType="xsd:integer" dictRef="cc:serial" size="4">1 2 3 4</array>
+    <array dataType="xsd:string" dictRef="cc:elementType" size="4">O H H H</array>
+    <array dataType="xsd:double" dictRef="cc:mulliken" size="4">-0.221449 0.40715 0.40715 0.40715</array>
+  </list>
+  will become:
+  <table tableType="columnBased">
+    <arrayList>
+      <array dataType="xsd:integer" dictRef="cc:serial" size="4">1 2 3 4</array>
+      <array dataType="xsd:string" dictRef="cc:elementType" size="4">O H H H</array>
+      <array dataType="xsd:double" dictRef="cc:mulliken" size="4">-0.221449 0.40715 0.40715 0.40715</array>
+    </arrayList>
+  </table>
+-->
 }}}
 
  * **createTorsion** - TODO
